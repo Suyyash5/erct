@@ -1,0 +1,866 @@
+[
+  {
+    "originalNumber": 29,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A monitoring alert has sensitivity 90%, false-positive rate 5%, and event prevalence 1%. Approximate P(event given alert)?",
+    "options": [
+      { "label": "A", "text": "90%" },
+      { "label": "B", "text": "64.3%" },
+      { "label": "C", "text": "1%" },
+      { "label": "D", "text": "15.4%" }
+    ],
+    "answers": ["D"],
+    "hint": "Bayes: .009/(.009+.0495).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 30,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "A reliability team claims independent redundant servers have 0.9 uptime each. Which statements are correct?",
+    "options": [
+      { "label": "A", "text": "At least one up probability is 0.81" },
+      { "label": "B", "text": "Both down probability is 0.01" },
+      { "label": "C", "text": "At least one up probability is 0.99" },
+      { "label": "D", "text": "Both up probability is 0.81" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Multiply independent component probabilities.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 31,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A support center receives an average of 3 independent calls per minute at a steady rate. Which count model is natural?",
+    "options": [
+      { "label": "A", "text": "Poisson" },
+      { "label": "B", "text": "Bernoulli with one trial only" },
+      { "label": "C", "text": "Normal exactly for any interval" },
+      { "label": "D", "text": "Uniform" }
+    ],
+    "answers": ["A"],
+    "hint": "Poisson models event counts in a fixed interval.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 32,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A sensor fails with constant hazard rate. Which lifetime distribution fits this assumption?",
+    "options": [
+      { "label": "A", "text": "Uniform over a fixed range" },
+      { "label": "B", "text": "Binomial" },
+      { "label": "C", "text": "Categorical" },
+      { "label": "D", "text": "Exponential" }
+    ],
+    "answers": ["D"],
+    "hint": "Exponential has constant hazard and memorylessness.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 33,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "For independent Bernoulli conversions with probability p, which claims about X among n visits are true?",
+    "options": [
+      { "label": "A", "text": "P(X=0)=p**n" },
+      { "label": "B", "text": "E[X]=np" },
+      { "label": "C", "text": "Var(X)=np(1-p)" },
+      { "label": "D", "text": "X is binomial" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Binomial moments follow independent Bernoulli trials.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 34,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A page converts at 20% per independent visit. Probability the first conversion occurs on visit 3 is:",
+    "options": [
+      { "label": "A", "text": "0.128" },
+      { "label": "B", "text": "0.20" },
+      { "label": "C", "text": "0.512" },
+      { "label": "D", "text": "0.032" }
+    ],
+    "answers": ["A"],
+    "hint": "Two failures then a success: .8**2*.2.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 35,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A call center measures average wait 8 minutes for exponential waiting time. Its rate per minute is:",
+    "options": [
+      { "label": "A", "text": "64" },
+      { "label": "B", "text": "1/64" },
+      { "label": "C", "text": "1/8" },
+      { "label": "D", "text": "8" }
+    ],
+    "answers": ["C"],
+    "hint": "Exponential mean equals reciprocal of rate.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 36,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A batch has mean defect count 5 and variance 5 across equal intervals. Which model is a plausible starting point?",
+    "options": [
+      { "label": "A", "text": "Normal with variance zero" },
+      { "label": "B", "text": "Bernoulli(5)" },
+      { "label": "C", "text": "Uniform(0,5)" },
+      { "label": "D", "text": "Poisson(5)" }
+    ],
+    "answers": ["D"],
+    "hint": "Poisson has equal mean and variance.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 37,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "A modeler samples X and Y independently. Which claims must hold if finite second moments exist?",
+    "options": [
+      { "label": "A", "text": "Var(X+Y)=Var(X)+Var(Y)" },
+      { "label": "B", "text": "Cov(X,Y)=0" },
+      { "label": "C", "text": "E[XY]=E[X]E[Y]" },
+      { "label": "D", "text": "X and Y necessarily have identical distributions" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Independence removes the covariance term.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 38,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "In a Monte Carlo estimate of a fixed mean with finite variance, increasing independent sample count from 100 to 400 changes standard error by a factor of:",
+    "options": [
+      { "label": "A", "text": "1/4" },
+      { "label": "B", "text": "1/2" },
+      { "label": "C", "text": "2" },
+      { "label": "D", "text": "4" }
+    ],
+    "answers": ["B"],
+    "hint": "Standard error scales as 1/sqrt(n).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 39,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A simulation has 10,000 independent draws and a rare failure occurs 100 times. Estimated failure probability is:",
+    "options": [
+      { "label": "A", "text": "0.001" },
+      { "label": "B", "text": "0.01" },
+      { "label": "C", "text": "0.1" },
+      { "label": "D", "text": "1" }
+    ],
+    "answers": ["B"],
+    "hint": "Frequency estimate is 100/10,000.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 40,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "A risk simulator needs runs that are exactly reproducible given the same software and environment. Which records directly enable this?",
+    "options": [
+      { "label": "A", "text": "Keep only the most favorable run" },
+      { "label": "B", "text": "Record random seed" },
+      { "label": "C", "text": "Discard model version information" },
+      { "label": "D", "text": "Record distribution assumptions" }
+    ],
+    "answers": ["B", "D"],
+    "hint": "Seed and model assumptions are necessary audit inputs.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 41,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A binary symbol is equally likely 0 or 1. Its Shannon entropy is:",
+    "options": [
+      { "label": "A", "text": "0 bits" },
+      { "label": "B", "text": "0.5 bits" },
+      { "label": "C", "text": "2 bits" },
+      { "label": "D", "text": "1 bit" }
+    ],
+    "answers": ["D"],
+    "hint": "H=-2*(.5 log2 .5)=1.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 42,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A deterministic binary label always equals 1. Entropy in bits is:",
+    "options": [
+      { "label": "A", "text": "1" },
+      { "label": "B", "text": "0" },
+      { "label": "C", "text": "0.5" },
+      { "label": "D", "text": "2" }
+    ],
+    "answers": ["B"],
+    "hint": "No uncertainty means zero entropy.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 43,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "An engineer compares distributions P and Q using KL(P||Q). Which are true?",
+    "options": [
+      { "label": "A", "text": "KL need not be symmetric" },
+      { "label": "B", "text": "KL can be infinite if Q=0 where P>0" },
+      { "label": "C", "text": "KL is always bounded by 1 bit" },
+      { "label": "D", "text": "KL is nonnegative" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "KL is directional and may diverge.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 44,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A classifier has 75% positives in training and 25% in deployment. Which component of Bayes prediction may need adjustment?",
+    "options": [
+      { "label": "A", "text": "Class prior" },
+      { "label": "B", "text": "Clock frequency" },
+      { "label": "C", "text": "Ethernet MAC" },
+      { "label": "D", "text": "CFG grammar" }
+    ],
+    "answers": ["A"],
+    "hint": "Base-rate change changes posterior odds.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 45,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "Two campaigns show group-level conversion gains but an overall decline due to changed group mix. What is this called?",
+    "options": [
+      { "label": "A", "text": "Memorylessness" },
+      { "label": "B", "text": "Central limit theorem" },
+      { "label": "C", "text": "Huffman coding" },
+      { "label": "D", "text": "Simpson's paradox" }
+    ],
+    "answers": ["D"],
+    "hint": "Aggregated and subgroup trends can reverse.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 46,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "An uptime variable takes values 0 with probability .2 and 10 with probability .8. Its expectation is:",
+    "options": [
+      { "label": "A", "text": "12" },
+      { "label": "B", "text": "2" },
+      { "label": "C", "text": "8" },
+      { "label": "D", "text": "10" }
+    ],
+    "answers": ["C"],
+    "hint": "Weighted mean: .2*0+.8*10.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 47,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "When estimating probabilities by Monte Carlo, which steps reduce interpretive errors?",
+    "options": [
+      { "label": "A", "text": "Treat a single random run as exact truth" },
+      { "label": "B", "text": "State sample size" },
+      { "label": "C", "text": "Check independent sampling assumptions" },
+      { "label": "D", "text": "Provide an uncertainty interval when appropriate" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Sampling noise and assumptions limit precision.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 48,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A uniform random delay lies between 2 and 10 seconds. Its expected delay is:",
+    "options": [
+      { "label": "A", "text": "4" },
+      { "label": "B", "text": "8" },
+      { "label": "C", "text": "2" },
+      { "label": "D", "text": "6" }
+    ],
+    "answers": ["D"],
+    "hint": "Uniform mean is midpoint.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 49,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A uniform random delay lies between 2 and 10 seconds. Probability it exceeds 8 seconds is:",
+    "options": [
+      { "label": "A", "text": "0.20" },
+      { "label": "B", "text": "0.50" },
+      { "label": "C", "text": "0.25" },
+      { "label": "D", "text": "0.10" }
+    ],
+    "answers": ["C"],
+    "hint": "Interval length 2 over total length 8.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 50,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A team samples an independent Bernoulli variable with p=0.3. Its variance is:",
+    "options": [
+      { "label": "A", "text": "0.21" },
+      { "label": "B", "text": "0.09" },
+      { "label": "C", "text": "0.70" },
+      { "label": "D", "text": "0.30" }
+    ],
+    "answers": ["A"],
+    "hint": "p(1-p)=.3*.7.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 51,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "A dashboard reports Pearson correlation 0. Which interpretations are valid?",
+    "options": [
+      { "label": "A", "text": "Zero covariance if standard deviations are finite and nonzero" },
+      { "label": "B", "text": "It does not generally prove independence" },
+      { "label": "C", "text": "It measures linear association" },
+      { "label": "D", "text": "It proves a causal effect is absent" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Nonlinear dependence may remain.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 52,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A normally distributed latency has mean 100 ms and standard deviation 20 ms. What is z for 140 ms?",
+    "options": [
+      { "label": "A", "text": "2" },
+      { "label": "B", "text": "4" },
+      { "label": "C", "text": "7" },
+      { "label": "D", "text": "1" }
+    ],
+    "answers": ["A"],
+    "hint": "z=(140-100)/20.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 53,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A service has independent daily success probability 0.98. Probability of succeeding on two specified days is:",
+    "options": [
+      { "label": "A", "text": "0.98" },
+      { "label": "B", "text": "0.96" },
+      { "label": "C", "text": "0.9604" },
+      { "label": "D", "text": "1.96" }
+    ],
+    "answers": ["C"],
+    "hint": "Multiply .98 by .98.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 54,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "A data analyst invokes the law of large numbers for repeated independent samples with finite mean. Which claims fit?",
+    "options": [
+      { "label": "A", "text": "It does not make every observation equal to the mean" },
+      { "label": "B", "text": "It guarantees exactly normal raw observations" },
+      { "label": "C", "text": "A larger sample may still deviate in one particular trial" },
+      { "label": "D", "text": "Sample average approaches population mean" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "LLN concerns averages, not individual samples.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 55,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCMA",
+    "statement": "A sampler chooses uniformly among four server IDs. Which statements hold?",
+    "options": [
+      { "label": "A", "text": "Entropy is 2 bits" },
+      { "label": "B", "text": "Each ID has probability 1/4" },
+      { "label": "C", "text": "Entropy of one choice is 4 bits" },
+      { "label": "D", "text": "Two independent choices have 16 possible ordered outcomes" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Uniform outcomes contribute log2(4) bits.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 56,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "questionType": "MCSA",
+    "statement": "A production batch has two independent components, each with failure chance .1. Probability both fail is:",
+    "options": [
+      { "label": "A", "text": "0.20" },
+      { "label": "B", "text": "0.19" },
+      { "label": "C", "text": "0.10" },
+      { "label": "D", "text": "0.01" }
+    ],
+    "answers": ["D"],
+    "hint": "Multiply independent failure probabilities.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 57,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "An app encrypts many payroll records with AES-GCM. What must be unique under each encryption key?",
+    "options": [
+      { "label": "A", "text": "Ciphertext length" },
+      { "label": "B", "text": "Nonce" },
+      { "label": "C", "text": "Database table name" },
+      { "label": "D", "text": "Employee name" }
+    ],
+    "answers": ["B"],
+    "hint": "Repeating a GCM nonce under one key can catastrophically break security.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 58,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A team designs a secure file-transfer system. Which protections are appropriate?",
+    "options": [
+      { "label": "A", "text": "Certificate validation for server identity" },
+      { "label": "B", "text": "DES as the modern default" },
+      { "label": "C", "text": "Fresh unpredictable keys from a secure RNG" },
+      { "label": "D", "text": "Authenticated encryption for confidentiality and integrity" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Use current authenticated primitives and validate identity.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 59,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A developer hashes user passwords with plain SHA-256. Which change best defends against offline guessing?",
+    "options": [
+      { "label": "A", "text": "Use the email as an encryption key" },
+      { "label": "B", "text": "Use a salted memory-hard password KDF" },
+      { "label": "C", "text": "Truncate hashes to 8 bits" },
+      { "label": "D", "text": "Send hashes in URLs" }
+    ],
+    "answers": ["B"],
+    "hint": "Salted slow password hashing raises guessing cost.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 60,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A signed software update is modified in transit. What security property should signature verification catch?",
+    "options": [
+      { "label": "A", "text": "IPv4 subnet mismatch" },
+      { "label": "B", "text": "Integrity failure" },
+      { "label": "C", "text": "Increased throughput" },
+      { "label": "D", "text": "Packet scheduling fairness" }
+    ],
+    "answers": ["B"],
+    "hint": "A valid signature binds message to signer.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 61,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A corporate API uses TLS. Which checks establish the intended server identity?",
+    "options": [
+      { "label": "A", "text": "Validate the server certificate chain" },
+      { "label": "B", "text": "Ignore warnings if the page loads" },
+      { "label": "C", "text": "Ignore certificate expiry" },
+      { "label": "D", "text": "Check the hostname against certificate identity" }
+    ],
+    "answers": ["A", "D"],
+    "hint": "Trust chain and hostname together authenticate the endpoint.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 62,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "An attacker intercepts an unauthenticated Diffie-Hellman exchange and substitutes keys. What attack is possible?",
+    "options": [
+      { "label": "A", "text": "Man-in-the-middle" },
+      { "label": "B", "text": "CRC correction" },
+      { "label": "C", "text": "Only replay without substitution" },
+      { "label": "D", "text": "A guaranteed hash collision" }
+    ],
+    "answers": ["A"],
+    "hint": "DH alone does not authenticate peers.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 63,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A cloud backup needs to verify that data is unchanged when retrieved, without revealing plaintext to an untrusted observer. Which combination is best?",
+    "options": [
+      { "label": "A", "text": "Only a checksum printed on the same untrusted channel" },
+      { "label": "B", "text": "Base64 encoding" },
+      { "label": "C", "text": "Plain ECB mode" },
+      { "label": "D", "text": "Authenticated encryption" }
+    ],
+    "answers": ["D"],
+    "hint": "AEAD protects secrecy and integrity.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 64,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A service uses AES in ECB mode for images and repeated patterns appear in ciphertext. Why?",
+    "options": [
+      { "label": "A", "text": "AES cannot process images" },
+      { "label": "B", "text": "Identical plaintext blocks yield identical ciphertext blocks" },
+      { "label": "C", "text": "Key length is 1 bit" },
+      { "label": "D", "text": "ECB adds a fresh IV per block" }
+    ],
+    "answers": ["B"],
+    "hint": "ECB leaks equality patterns.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 65,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A key-management audit finds keys embedded in source code. Which remedies make sense?",
+    "options": [
+      { "label": "A", "text": "Rotate exposed keys" },
+      { "label": "B", "text": "Rename hard-coded variables without changing their values" },
+      { "label": "C", "text": "Store secrets in a managed secret store" },
+      { "label": "D", "text": "Restrict key access by role" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Reduce exposure and replace compromised material.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 66,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "Two messages are MACed with HMAC-SHA-256 using a shared secret. Which party can verify without receiving a public certificate?",
+    "options": [
+      { "label": "A", "text": "No one ever" },
+      { "label": "B", "text": "A party knowing the shared secret" },
+      { "label": "C", "text": "Anyone knowing only message length" },
+      { "label": "D", "text": "Only a DNS resolver" }
+    ],
+    "answers": ["B"],
+    "hint": "HMAC uses a shared key for generation and verification.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 67,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A bank wants customers to verify software originated from the bank, without sharing a signing secret with customers. Use:",
+    "options": [
+      { "label": "A", "text": "Digital signatures" },
+      { "label": "B", "text": "Plain CRC" },
+      { "label": "C", "text": "Steganography" },
+      { "label": "D", "text": "HMAC with a public secret" }
+    ],
+    "answers": ["A"],
+    "hint": "Asymmetric verification uses a public key.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 68,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A developer selects RSA primes p=11 and q=13. What is phi(pq)?",
+    "options": [
+      { "label": "A", "text": "132" },
+      { "label": "B", "text": "120" },
+      { "label": "C", "text": "143" },
+      { "label": "D", "text": "24" }
+    ],
+    "answers": ["B"],
+    "hint": "(11-1)*(13-1)=120.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 69,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "An RSA key uses n=55 and e=3. Which condition is required for e relative to phi(n)=40?",
+    "options": [
+      { "label": "A", "text": "gcd(e,40)=1" },
+      { "label": "B", "text": "e divides 40" },
+      { "label": "C", "text": "e=40" },
+      { "label": "D", "text": "e must be even" }
+    ],
+    "answers": ["A"],
+    "hint": "A modular inverse exists only when e and phi(n) are coprime.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 70,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A security engineer reviews hash functions. Which properties matter for SHA-256 use as a cryptographic hash?",
+    "options": [
+      { "label": "A", "text": "Built-in encryption of original data" },
+      { "label": "B", "text": "Second-preimage resistance" },
+      { "label": "C", "text": "Preimage resistance" },
+      { "label": "D", "text": "Collision resistance" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Hashing is one-way, not encryption.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 71,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A service accepts an X.509 certificate whose issuer is trusted but hostname is different. What should the client do?",
+    "options": [
+      { "label": "A", "text": "Ignore TLS entirely" },
+      { "label": "B", "text": "Replace the hostname in the certificate" },
+      { "label": "C", "text": "Reject identity verification" },
+      { "label": "D", "text": "Trust it automatically" }
+    ],
+    "answers": ["C"],
+    "hint": "Certificate name must match intended endpoint.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 72,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "An API must detect replay of an otherwise valid signed request. Which addition is best?",
+    "options": [
+      { "label": "A", "text": "Timestamp or nonce checked server-side" },
+      { "label": "B", "text": "Disable authentication" },
+      { "label": "C", "text": "Longer HTTP path" },
+      { "label": "D", "text": "Compress the signature" }
+    ],
+    "answers": ["A"],
+    "hint": "Freshness data prevents old messages being reused.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 73,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "Which controls help with cloud data confidentiality?",
+    "options": [
+      { "label": "A", "text": "Assume TLS alone prevents an authorized account from exfiltrating data" },
+      { "label": "B", "text": "Encrypt in transit" },
+      { "label": "C", "text": "Encrypt stored sensitive data with managed keys" },
+      { "label": "D", "text": "Apply access-control policies" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Layer encryption and authorization.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 74,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "An organization replaces SHA-1 signatures after finding collision weaknesses. The primary concern is:",
+    "options": [
+      { "label": "A", "text": "SHA-1 makes all files the same size" },
+      { "label": "B", "text": "An attacker could construct distinct messages with the same digest" },
+      { "label": "C", "text": "SHA-1 always reveals secret keys" },
+      { "label": "D", "text": "SHA-1 cannot hash a text file" }
+    ],
+    "answers": ["B"],
+    "hint": "Collisions undermine signature message binding.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 75,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A secure messenger uses a fresh ephemeral Diffie-Hellman key for each session. The main benefit if a long-term key is compromised later is:",
+    "options": [
+      { "label": "A", "text": "Removal of all metadata" },
+      { "label": "B", "text": "Forward secrecy for past sessions when properly authenticated" },
+      { "label": "C", "text": "A fixed ciphertext size" },
+      { "label": "D", "text": "No need for randomness" }
+    ],
+    "answers": ["B"],
+    "hint": "Ephemeral session secrets protect past session keys.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 76,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A CSPRNG is used to produce encryption keys. Which source is unsafe if predictable?",
+    "options": [
+      { "label": "A", "text": "Operating-system CSPRNG" },
+      { "label": "B", "text": "Hardware entropy properly conditioned" },
+      { "label": "C", "text": "A managed key generator" },
+      { "label": "D", "text": "System time alone" }
+    ],
+    "answers": ["D"],
+    "hint": "Predictable seeds lead to guessable keys.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 77,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A company protects a Wi-Fi network. Which steps are defensible?",
+    "options": [
+      { "label": "A", "text": "Keep obsolete default admin passwords" },
+      { "label": "B", "text": "Segment sensitive internal systems" },
+      { "label": "C", "text": "Change compromised credentials" },
+      { "label": "D", "text": "Use a modern authenticated wireless security mode" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Protect access and limit lateral movement.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 15
+  },
+  {
+    "originalNumber": 78,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A design proposes RSA encrypting gigabytes directly. Better practice is:",
+    "options": [
+      { "label": "A", "text": "Encrypt data symmetrically and wrap the data key with public-key cryptography" },
+      { "label": "B", "text": "Send private key with data" },
+      { "label": "C", "text": "Replace encryption with Base64" },
+      { "label": "D", "text": "Use a tiny RSA modulus" }
+    ],
+    "answers": ["A"],
+    "hint": "Hybrid encryption is practical for bulk data.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 15
+  },
+  {
+    "originalNumber": 79,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "An application needs to ensure a received record was not modified, and both parties share a secret. Use:",
+    "options": [
+      { "label": "A", "text": "HMAC" },
+      { "label": "B", "text": "A public unkeyed checksum alone" },
+      { "label": "C", "text": "A random filename" },
+      { "label": "D", "text": "Hex encoding" }
+    ],
+    "answers": ["A"],
+    "hint": "HMAC authenticates message integrity to shared-key holders.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 15
+  },
+  {
+    "originalNumber": 80,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A TLS server key is suspected compromised. Which incident actions are appropriate?",
+    "options": [
+      { "label": "A", "text": "Revoke the affected certificate if applicable" },
+      { "label": "B", "text": "Continue using the same private key indefinitely" },
+      { "label": "C", "text": "Investigate affected sessions" },
+      { "label": "D", "text": "Replace the key and certificate" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Rotate compromised credentials and assess exposure.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 15
+  },
+  {
+    "originalNumber": 81,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCMA",
+    "statement": "A service uses AES-GCM with API packets under one encryption key. Which statements hold?",
+    "options": [
+      { "label": "A", "text": "Nonce reuse under one key can compromise security" },
+      { "label": "B", "text": "Associated data is automatically hidden from observers" },
+      { "label": "C", "text": "AEAD makes authorization checks unnecessary" },
+      { "label": "D", "text": "Tampered ciphertext should fail authentication" }
+    ],
+    "answers": ["A", "D"],
+    "hint": "GCM authenticates content and requires unique nonces per key.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 15
+  },
+  {
+    "originalNumber": 82,
+    "subjectSlug": "cryptography-network-security",
+    "questionType": "MCSA",
+    "statement": "A password reset link should contain a token that is:",
+    "options": [
+      { "label": "A", "text": "Unpredictable, short-lived and single-use" },
+      { "label": "B", "text": "Reused indefinitely" },
+      { "label": "C", "text": "Publicly enumerable" },
+      { "label": "D", "text": "Derived only from username" }
+    ],
+    "answers": ["A"],
+    "hint": "Token entropy and expiry reduce takeover risk.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 15
+  }
+]

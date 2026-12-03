@@ -1,0 +1,802 @@
+[
+  {
+    "originalNumber": 1,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "For a sigmoid neuron with z=0, what is d sigmoid(z)/dz?",
+    "options": [
+      { "label": "A", "text": "0" },
+      { "label": "B", "text": "0.25" },
+      { "label": "C", "text": "0.5" },
+      { "label": "D", "text": "1" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 2,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which statements about backpropagation are correct?",
+    "options": [
+      { "label": "A", "text": "It uses the chain rule" },
+      { "label": "B", "text": "It computes gradients of trainable weights" },
+      { "label": "C", "text": "It requires a differentiable path through relevant operations" },
+      { "label": "D", "text": "It guarantees a global minimum" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 3,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "For squared error L=(wx-y)^2/2, what is dL/dw?",
+    "options": [
+      { "label": "A", "text": "wx-y" },
+      { "label": "B", "text": "x(wx-y)" },
+      { "label": "C", "text": "w(wx-y)" },
+      { "label": "D", "text": "x^2" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 4,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "In backpropagation, gradients for an earlier layer are computed using:",
+    "options": [
+      { "label": "A", "text": "only the labels" },
+      { "label": "B", "text": "the chain rule through later layers" },
+      { "label": "C", "text": "only its own activation" },
+      { "label": "D", "text": "a second forward pass with new labels" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 5,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "For batch size 32 and 320 training examples, how many parameter updates occur in one epoch without accumulation?",
+    "options": [
+      { "label": "A", "text": "1" },
+      { "label": "B", "text": "10" },
+      { "label": "C", "text": "32" },
+      { "label": "D", "text": "320" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 6,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which choices are training hyperparameters rather than learned weights?",
+    "options": [
+      { "label": "A", "text": "Learning rate" },
+      { "label": "B", "text": "Batch size" },
+      { "label": "C", "text": "Number of epochs" },
+      { "label": "D", "text": "Bias of an output neuron" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 7,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Nesterov momentum differs from ordinary momentum by evaluating a gradient:",
+    "options": [
+      { "label": "A", "text": "at a look-ahead position" },
+      { "label": "B", "text": "only after convergence" },
+      { "label": "C", "text": "on every test example" },
+      { "label": "D", "text": "without a learning rate" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 8,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Which is a trainable parameter rather than a hyperparameter?",
+    "options": [
+      { "label": "A", "text": "learning rate" },
+      { "label": "B", "text": "mini-batch size" },
+      { "label": "C", "text": "layer weight" },
+      { "label": "D", "text": "number of epochs" }
+    ],
+    "answers": ["C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 9,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "For A of shape (8,1) and B of shape (1,5), the broadcast sum has shape:",
+    "options": [
+      { "label": "A", "text": "(8,5)" },
+      { "label": "B", "text": "(8,1)" },
+      { "label": "C", "text": "(1,5)" },
+      { "label": "D", "text": "invalid" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 10,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "The matrix product of X shape (64,128) and W shape (128,32) has shape:",
+    "options": [
+      { "label": "A", "text": "(128,64)" },
+      { "label": "B", "text": "(64,32)" },
+      { "label": "C", "text": "(32,128)" },
+      { "label": "D", "text": "invalid" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 11,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "For X of shape (16,8) and W of shape (8,4), which statements hold?",
+    "options": [
+      { "label": "A", "text": "XW has shape (16,4)" },
+      { "label": "B", "text": "W has 32 scalar entries" },
+      { "label": "C", "text": "XW has shape (8,16)" },
+      { "label": "D", "text": "A bias of shape (4,) can broadcast across XW rows" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 12,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "If z=wx+b and x is fixed, dz/db equals:",
+    "options": [
+      { "label": "A", "text": "0" },
+      { "label": "B", "text": "x" },
+      { "label": "C", "text": "w" },
+      { "label": "D", "text": "1" }
+    ],
+    "answers": ["D"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 13,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Select all valid remedies for exploding gradients in deep networks.",
+    "options": [
+      { "label": "A", "text": "Gradient clipping" },
+      { "label": "B", "text": "Smaller learning rate" },
+      { "label": "C", "text": "Deliberately larger initialization variance" },
+      { "label": "D", "text": "Appropriate normalization" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 14,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Hebbian learning strengthens a connection when:",
+    "options": [
+      { "label": "A", "text": "pre- and post-synaptic units coactivate" },
+      { "label": "B", "text": "the test loss rises" },
+      { "label": "C", "text": "a label is missing" },
+      { "label": "D", "text": "the output is clamped to zero" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 15,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Competitive learning usually updates:",
+    "options": [
+      { "label": "A", "text": "all prototypes identically" },
+      { "label": "B", "text": "the winner or its neighborhood" },
+      { "label": "C", "text": "only the target label" },
+      { "label": "D", "text": "only the bias of the final unit" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 16,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "For binary cross entropy with sigmoid output p, a confidently wrong prediction usually yields:",
+    "options": [
+      { "label": "A", "text": "near-zero loss" },
+      { "label": "B", "text": "large loss" },
+      { "label": "C", "text": "negative loss" },
+      { "label": "D", "text": "undefined loss for every p" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 17,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A model with low training error but high validation error most likely has:",
+    "options": [
+      { "label": "A", "text": "underfitting" },
+      { "label": "B", "text": "overfitting" },
+      { "label": "C", "text": "perfect calibration" },
+      { "label": "D", "text": "label smoothing" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 18,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which techniques can reduce overfitting when applied appropriately?",
+    "options": [
+      { "label": "A", "text": "Weight decay" },
+      { "label": "B", "text": "Data augmentation" },
+      { "label": "C", "text": "Early stopping" },
+      { "label": "D", "text": "Training longer on the same data in all cases" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 19,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which statements about validation and test splits are correct?",
+    "options": [
+      { "label": "A", "text": "Tune hyperparameters on validation data" },
+      { "label": "B", "text": "Reserve the test set for final unbiased assessment" },
+      { "label": "C", "text": "Fit preprocessing on the training set" },
+      { "label": "D", "text": "Repeatedly choose models using test performance" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 20,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Standard dropout at inference ordinarily:",
+    "options": [
+      { "label": "A", "text": "samples a new mask every pass" },
+      { "label": "B", "text": "uses the full network with appropriate scaling" },
+      { "label": "C", "text": "removes the output layer" },
+      { "label": "D", "text": "doubles the learning rate" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 21,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "He initialization is particularly designed for networks using:",
+    "options": [
+      { "label": "A", "text": "ReLU-type activations" },
+      { "label": "B", "text": "only sigmoid outputs" },
+      { "label": "C", "text": "softmax labels" },
+      { "label": "D", "text": "no nonlinear activation" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 22,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "For a 32x32 input, a 3x3 convolution with stride 1 and no padding yields spatial size:",
+    "options": [
+      { "label": "A", "text": "32x32" },
+      { "label": "B", "text": "30x30" },
+      { "label": "C", "text": "16x16" },
+      { "label": "D", "text": "34x34" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 23,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A 3x3 kernel, stride 2, padding 1 on a 32x32 image produces a spatial output of:",
+    "options": [
+      { "label": "A", "text": "15x15" },
+      { "label": "B", "text": "16x16" },
+      { "label": "C", "text": "17x17" },
+      { "label": "D", "text": "32x32" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 24,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "With 16 input channels and 32 output channels, a 3x3 convolution with one bias per output channel has how many parameters?",
+    "options": [
+      { "label": "A", "text": "4640" },
+      { "label": "B", "text": "4608" },
+      { "label": "C", "text": "512" },
+      { "label": "D", "text": "147456" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 25,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "The receptive field of stacked 3x3 stride-1 convolutions generally:",
+    "options": [
+      { "label": "A", "text": "shrinks by two pixels per layer" },
+      { "label": "B", "text": "grows with depth" },
+      { "label": "C", "text": "stays exactly 3x3" },
+      { "label": "D", "text": "equals the channel count" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 26,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which are reasonable augmentation operations for generic image classification, if labels remain valid?",
+    "options": [
+      { "label": "A", "text": "Random crop" },
+      { "label": "B", "text": "Horizontal flip when class semantics permit" },
+      { "label": "C", "text": "Random rotation when semantics permit" },
+      { "label": "D", "text": "Using validation labels for training" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 27,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Semantic segmentation assigns:",
+    "options": [
+      { "label": "A", "text": "a class to each image" },
+      { "label": "B", "text": "a class to each pixel" },
+      { "label": "C", "text": "a bounding box to each image only" },
+      { "label": "D", "text": "a unique ID to each class in a dataset only" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 28,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Instance segmentation differs from semantic segmentation by:",
+    "options": [
+      { "label": "A", "text": "never predicting masks" },
+      { "label": "B", "text": "distinguishing separate objects of the same class" },
+      { "label": "C", "text": "requiring grayscale images" },
+      { "label": "D", "text": "avoiding object classes" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 29,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which object detection metrics or methods are meaningful?",
+    "options": [
+      { "label": "A", "text": "IoU measures box overlap" },
+      { "label": "B", "text": "Precision depends on false positives" },
+      { "label": "C", "text": "Recall depends on missed objects" },
+      { "label": "D", "text": "NMS changes the ground-truth annotation" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 30,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "At IoU threshold 0.5, which predicted box is a true positive when matched uniquely to a ground truth box?",
+    "options": [
+      { "label": "A", "text": "IoU 0.2" },
+      { "label": "B", "text": "IoU 0.49" },
+      { "label": "C", "text": "IoU 0.7 with correct class" },
+      { "label": "D", "text": "IoU 0.8 with wrong class" }
+    ],
+    "answers": ["C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 31,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Fast R-CNN improves on original R-CNN primarily by:",
+    "options": [
+      { "label": "A", "text": "sharing convolutional features across proposals" },
+      { "label": "B", "text": "eliminating proposals altogether" },
+      { "label": "C", "text": "replacing convolution with recurrence" },
+      { "label": "D", "text": "using a separate CNN for each proposal" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 32,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Faster R-CNN introduces:",
+    "options": [
+      { "label": "A", "text": "a region proposal network" },
+      { "label": "B", "text": "a variational latent variable" },
+      { "label": "C", "text": "only fixed sliding windows" },
+      { "label": "D", "text": "a language decoder" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 33,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "YOLO-style detection primarily performs:",
+    "options": [
+      { "label": "A", "text": "dense single-pass prediction of boxes and classes" },
+      { "label": "B", "text": "separate CNN inference for each proposal" },
+      { "label": "C", "text": "only semantic segmentation" },
+      { "label": "D", "text": "training without annotations" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 34,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Residual connections help train deep ResNets by providing:",
+    "options": [
+      { "label": "A", "text": "an identity path for signals and gradients" },
+      { "label": "B", "text": "a guaranteed convex loss" },
+      { "label": "C", "text": "zero parameter count" },
+      { "label": "D", "text": "a learned data loader" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 35,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Inception or GoogLeNet modules combine:",
+    "options": [
+      { "label": "A", "text": "multiple convolution scales within a block" },
+      { "label": "B", "text": "only recurrent steps" },
+      { "label": "C", "text": "only autoencoder decoders" },
+      { "label": "D", "text": "one global scalar kernel" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 36,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "RetinaNet focal loss is chiefly used to address:",
+    "options": [
+      { "label": "A", "text": "class imbalance between easy background and foreground examples" },
+      { "label": "B", "text": "gradient calculation without labels" },
+      { "label": "C", "text": "sequence exposure bias" },
+      { "label": "D", "text": "vanishing gradients in a plain RNN" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 37,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "For transfer learning with limited labeled images, which steps are defensible?",
+    "options": [
+      { "label": "A", "text": "Start from related pretrained weights" },
+      { "label": "B", "text": "Replace the task-specific classifier" },
+      { "label": "C", "text": "Use a validation set for model selection" },
+      { "label": "D", "text": "Fit preprocessing statistics on the entire held-out test set" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 38,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A vanilla RNN unrolled over T steps shares:",
+    "options": [
+      { "label": "A", "text": "the same recurrent weights across time" },
+      { "label": "B", "text": "different weights at every step" },
+      { "label": "C", "text": "no parameters across time" },
+      { "label": "D", "text": "only the labels across time" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 39,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Vanishing gradients in long RNN sequences make it difficult to learn:",
+    "options": [
+      { "label": "A", "text": "long-range dependencies" },
+      { "label": "B", "text": "the input dimension" },
+      { "label": "C", "text": "the number of classes" },
+      { "label": "D", "text": "the output activation type" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 6
+  },
+  {
+    "originalNumber": 40,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which statements about recurrent models are true?",
+    "options": [
+      { "label": "A", "text": "Shared recurrent weights process successive time steps" },
+      { "label": "B", "text": "An LSTM has gates controlling information flow" },
+      { "label": "C", "text": "A plain RNN may suffer vanishing gradients" },
+      { "label": "D", "text": "A plain RNN always retains arbitrarily old information perfectly" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 41,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A recursive neural network is especially suited to:",
+    "options": [
+      { "label": "A", "text": "tree-structured inputs" },
+      { "label": "B", "text": "only fixed-size images" },
+      { "label": "C", "text": "only independent scalar samples" },
+      { "label": "D", "text": "unordered test labels" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 42,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "The tanh activation has output range:",
+    "options": [
+      { "label": "A", "text": "[0,1]" },
+      { "label": "B", "text": "(-1,1)" },
+      { "label": "C", "text": "(-infinity,infinity)" },
+      { "label": "D", "text": "{0,1}" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 43,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A VAE encoder typically outputs parameters of:",
+    "options": [
+      { "label": "A", "text": "a latent probability distribution" },
+      { "label": "B", "text": "an object proposal list" },
+      { "label": "C", "text": "a deterministic class label only" },
+      { "label": "D", "text": "a discriminator score only" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 44,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "The KL term in a standard VAE objective encourages approximate posterior distributions toward:",
+    "options": [
+      { "label": "A", "text": "a chosen prior" },
+      { "label": "B", "text": "the test label frequencies" },
+      { "label": "C", "text": "a zero reconstruction loss" },
+      { "label": "D", "text": "the discriminator output" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 45,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "In a GAN, the discriminator learns to:",
+    "options": [
+      { "label": "A", "text": "distinguish real from generated samples" },
+      { "label": "B", "text": "minimize KL divergence to a Gaussian prior" },
+      { "label": "C", "text": "decode a sequence autoregressively" },
+      { "label": "D", "text": "assign a pixel class map" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 46,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Mode collapse in a GAN means the generator:",
+    "options": [
+      { "label": "A", "text": "produces too little diversity" },
+      { "label": "B", "text": "has too many output dimensions" },
+      { "label": "C", "text": "always predicts the correct label" },
+      { "label": "D", "text": "uses all training modes equally" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 47,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Scaled dot-product attention divides QK transpose by:",
+    "options": [
+      { "label": "A", "text": "sqrt(d_k)" },
+      { "label": "B", "text": "d_k squared" },
+      { "label": "C", "text": "batch size" },
+      { "label": "D", "text": "sequence length squared" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 7
+  },
+  {
+    "originalNumber": 48,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "Without positional information, self-attention alone has no inherent knowledge of:",
+    "options": [
+      { "label": "A", "text": "token order" },
+      { "label": "B", "text": "token similarity" },
+      { "label": "C", "text": "learned projections" },
+      { "label": "D", "text": "batch processing" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 49,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "Which components are commonly present in a transformer encoder block?",
+    "options": [
+      { "label": "A", "text": "Multi-head self-attention" },
+      { "label": "B", "text": "Positionwise feed-forward network" },
+      { "label": "C", "text": "Residual connections" },
+      { "label": "D", "text": "Recurrent hidden-state update required at each token" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 50,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "If precision is 0.8 and recall is 0.5, F1 is approximately:",
+    "options": [
+      { "label": "A", "text": "0.615" },
+      { "label": "B", "text": "0.65" },
+      { "label": "C", "text": "0.8" },
+      { "label": "D", "text": "1.3" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  }
+]

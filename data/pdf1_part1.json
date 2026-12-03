@@ -1,0 +1,450 @@
+[
+  {
+    "originalNumber": 1,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A factory defect model's validation loss rises while its training loss falls. Which intervention best targets the cause?",
+    "options": [
+      { "label": "A", "text": "Apply regularization or stronger label-preserving augmentation" },
+      { "label": "B", "text": "Remove the validation split" },
+      { "label": "C", "text": "Increase network depth" },
+      { "label": "D", "text": "Select checkpoints using test labels" }
+    ],
+    "answers": ["A"],
+    "hint": "Diverging train and validation losses suggest overfitting.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 2,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "A hospital trains an image classifier with records from repeat patients. Which safeguards reduce misleading validation results?",
+    "options": [
+      { "label": "A", "text": "Split by patient identity" },
+      { "label": "B", "text": "Put augmented copies of the same scan in both splits" },
+      { "label": "C", "text": "Fit normalization on training patients only" },
+      { "label": "D", "text": "Keep a separate unseen patient test set" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Prevent patient and preprocessing leakage.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 3,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A support chatbot reads 4,000-token conversations and loses early context in a basic RNN. Which architecture directly models long-range token relationships?",
+    "options": [
+      { "label": "A", "text": "Single linear unit on final token" },
+      { "label": "B", "text": "One isolated 1x1 image convolution" },
+      { "label": "C", "text": "Hard-coded unigram lookup" },
+      { "label": "D", "text": "Transformer with positional encoding" }
+    ],
+    "answers": ["D"],
+    "hint": "Self-attention connects distant tokens.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 4,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A retailer has 500 labeled product images and a pretrained CNN. Which approach is most data-efficient?",
+    "options": [
+      { "label": "A", "text": "Discard all pretrained layers before measuring" },
+      { "label": "B", "text": "Train a deep CNN from random weights with no augmentation" },
+      { "label": "C", "text": "Fine-tune a pretrained feature extractor" },
+      { "label": "D", "text": "Fit on the test set" }
+    ],
+    "answers": ["C"],
+    "hint": "Transfer learning reuses general visual features.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 5,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "An ML engineer sees exploding gradients during training. Which immediate changes can limit parameter updates?",
+    "options": [
+      { "label": "A", "text": "Clip gradient norms" },
+      { "label": "B", "text": "Multiply all gradients by 100" },
+      { "label": "C", "text": "Lower learning rate after diagnosis" },
+      { "label": "D", "text": "Increase gradient magnitude before clipping" }
+    ],
+    "answers": ["A", "C"],
+    "hint": "Clipping and learning-rate reduction limit unstable updates.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 6,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "An image pipeline uses 3x3 convolutions with stride 1 and padding 1. What happens to spatial height and width?",
+    "options": [
+      { "label": "A", "text": "They double" },
+      { "label": "B", "text": "They remain unchanged" },
+      { "label": "C", "text": "They depend only on channel count" },
+      { "label": "D", "text": "They each fall by two" }
+    ],
+    "answers": ["B"],
+    "hint": "Same padding preserves spatial dimensions at stride 1.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 2
+  },
+  {
+    "originalNumber": 7,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A surveillance system must assign a separate mask to each person even when persons overlap. Choose the task.",
+    "options": [
+      { "label": "A", "text": "Semantic segmentation only" },
+      { "label": "B", "text": "Instance segmentation" },
+      { "label": "C", "text": "Image classification" },
+      { "label": "D", "text": "Text generation" }
+    ],
+    "answers": ["B"],
+    "hint": "Instances need separate object identities.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 8,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "An autonomous inspection app predicts many overlapping boxes for one defect. Which post-processing step reduces duplicates?",
+    "options": [
+      { "label": "A", "text": "Dropout at inference" },
+      { "label": "B", "text": "Tokenization" },
+      { "label": "C", "text": "Backpropagation" },
+      { "label": "D", "text": "Non-maximum suppression" }
+    ],
+    "answers": ["D"],
+    "hint": "NMS suppresses overlapping lower-score predictions.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 9,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "A clinical detector reports 99% accuracy on a dataset with 1% positives. What should an audit examine?",
+    "options": [
+      { "label": "A", "text": "Precision-recall behavior" },
+      { "label": "B", "text": "False-negative counts" },
+      { "label": "C", "text": "Positive-class recall" },
+      { "label": "D", "text": "Accuracy alone as proof of safety" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Class imbalance hides missed positives.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 10,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A pretrained ResNet trains more reliably at large depth than a plain stack. Which feature best explains this?",
+    "options": [
+      { "label": "A", "text": "A guarantee of a convex loss" },
+      { "label": "B", "text": "Removal of all nonlinearities" },
+      { "label": "C", "text": "Residual identity paths" },
+      { "label": "D", "text": "No gradient computations" }
+    ],
+    "answers": ["C"],
+    "hint": "Skip connections provide gradient paths.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 11,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A video model must predict the next action from sequential frames and preserve context. Which component is suited to temporal dependence?",
+    "options": [
+      { "label": "A", "text": "K-means on file names" },
+      { "label": "B", "text": "One scalar threshold" },
+      { "label": "C", "text": "Independent softmax on each unordered frame" },
+      { "label": "D", "text": "LSTM" }
+    ],
+    "answers": ["D"],
+    "hint": "LSTM maintains a gated sequence state.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 12,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "A team deploys a GAN-based synthetic dataset generator. Which checks identify mode collapse?",
+    "options": [
+      { "label": "A", "text": "Compare coverage of distinct training modes" },
+      { "label": "B", "text": "Measure output diversity across latent samples" },
+      { "label": "C", "text": "Only check that discriminator loss is nonzero" },
+      { "label": "D", "text": "Inspect repeated near-duplicate images" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Mode collapse means missing output modes.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 13,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A generative model needs a continuous, sampleable latent representation with a prior penalty during training. Choose the model.",
+    "options": [
+      { "label": "A", "text": "Variational autoencoder" },
+      { "label": "B", "text": "Decision stump" },
+      { "label": "C", "text": "Ordinary nearest-neighbor classifier" },
+      { "label": "D", "text": "KMP automaton" }
+    ],
+    "answers": ["A"],
+    "hint": "VAE learns a regularized latent distribution.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 3
+  },
+  {
+    "originalNumber": 14,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "An image classifier has 15 true positives, 5 false positives, and 10 false negatives. What is precision?",
+    "options": [
+      { "label": "A", "text": "0.80" },
+      { "label": "B", "text": "0.75" },
+      { "label": "C", "text": "0.50" },
+      { "label": "D", "text": "0.60" }
+    ],
+    "answers": ["B"],
+    "hint": "Precision equals 15 divided by 20.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 15,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A detector gives intersection area 60 pixels and union area 100 pixels for two boxes. What is IoU?",
+    "options": [
+      { "label": "A", "text": "1.67" },
+      { "label": "B", "text": "0.60" },
+      { "label": "C", "text": "0.40" },
+      { "label": "D", "text": "0.75" }
+    ],
+    "answers": ["B"],
+    "hint": "Intersection over union is 60/100.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 16,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "A legal-document model uses self-attention. Which statements are true?",
+    "options": [
+      { "label": "A", "text": "Multiple heads can learn different interactions" },
+      { "label": "B", "text": "Attention can relate distant tokens" },
+      { "label": "C", "text": "Attention alone inherently encodes word order without position information" },
+      { "label": "D", "text": "Positional information helps encode token order" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Token order needs positional signal.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 17,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A developer fine-tunes a model on 64 examples per optimizer step from 6,400 examples. How many steps make one epoch?",
+    "options": [
+      { "label": "A", "text": "100" },
+      { "label": "B", "text": "6,400" },
+      { "label": "C", "text": "64" },
+      { "label": "D", "text": "10" }
+    ],
+    "answers": ["A"],
+    "hint": "Divide sample count by batch size.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 18,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "An analytics model estimates a binary event probability. Which evaluation or training choices are appropriate?",
+    "options": [
+      { "label": "A", "text": "Threshold selection on validation data for deployment decisions" },
+      { "label": "B", "text": "Calibration assessment on held-out data" },
+      { "label": "C", "text": "Binary cross-entropy for probabilistic training" },
+      { "label": "D", "text": "Choosing the threshold on test labels and reporting that test score" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Train probabilities and tune decisions without test leakage.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 19,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A network's ReLU activations vanish for almost every unit immediately after unusually large negative biases. What is a likely effect?",
+    "options": [
+      { "label": "A", "text": "Many units yield zero local gradient" },
+      { "label": "B", "text": "Training cannot use minibatches" },
+      { "label": "C", "text": "Loss becomes mathematically convex" },
+      { "label": "D", "text": "Each unit outputs one" }
+    ],
+    "answers": ["A"],
+    "hint": "Inactive ReLUs have zero slope.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 20,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "An image team is choosing augmentations. Which are acceptable only after confirming labels remain valid?",
+    "options": [
+      { "label": "A", "text": "Color jitter" },
+      { "label": "B", "text": "Relabeling validation examples as training data" },
+      { "label": "C", "text": "Random crop" },
+      { "label": "D", "text": "Horizontal flip" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Augmentation must preserve the target label.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 4
+  },
+  {
+    "originalNumber": 21,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A model learns well on the train set but poorly on unseen stores. A store-based split was not used. What should be tested first?",
+    "options": [
+      { "label": "A", "text": "Performance after exposing held-out store labels" },
+      { "label": "B", "text": "Generalization on stores excluded from training" },
+      { "label": "C", "text": "A larger batch without evaluation" },
+      { "label": "D", "text": "Accuracy on duplicated train rows" }
+    ],
+    "answers": ["B"],
+    "hint": "Split by deployment domain to measure shift.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 22,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "An MLP has input 10, hidden 8, and output 2, with a bias for every non-input unit. Parameter count is:",
+    "options": [
+      { "label": "A", "text": "82" },
+      { "label": "B", "text": "106" },
+      { "label": "C", "text": "96" },
+      { "label": "D", "text": "104" }
+    ],
+    "answers": ["B"],
+    "hint": "10*8+8+8*2+2=106.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 23,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "A deployment team evaluates inference drift. Which observations are relevant?",
+    "options": [
+      { "label": "A", "text": "Input feature distribution shifts" },
+      { "label": "B", "text": "Training loss alone proves current production quality" },
+      { "label": "C", "text": "Held-out performance falls" },
+      { "label": "D", "text": "Prediction confidence changes" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Monitor inputs and production outcomes.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 24,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A warehouse camera must draw boxes and categories around parcels in a single pass. Which family is designed for that?",
+    "options": [
+      { "label": "A", "text": "Monte Carlo only" },
+      { "label": "B", "text": "CFG parser" },
+      { "label": "C", "text": "KMP" },
+      { "label": "D", "text": "YOLO-style detection" }
+    ],
+    "answers": ["D"],
+    "hint": "Single-stage detectors predict boxes and classes densely.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 25,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A 32x32 image passes through a 3x3 convolution with stride 2 and padding 1. Output spatial size is:",
+    "options": [
+      { "label": "A", "text": "16x16" },
+      { "label": "B", "text": "32x32" },
+      { "label": "C", "text": "17x17" },
+      { "label": "D", "text": "15x15" }
+    ],
+    "answers": ["A"],
+    "hint": "Floor((32+2-3)/2)+1=16.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 26,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCMA",
+    "statement": "A team trains a binary risk classifier. Which deployment settings should be selected on validation data?",
+    "options": [
+      { "label": "A", "text": "A claimed guaranteed performance on unseen patients" },
+      { "label": "B", "text": "The known class label for each test example" },
+      { "label": "C", "text": "Decision threshold" },
+      { "label": "D", "text": "Early-stopping checkpoint" }
+    ],
+    "answers": ["C", "D"],
+    "hint": "Choose the operating point and checkpoint before final test.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 27,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A fraud model needs class probabilities from several mutually exclusive classes. Which output is natural?",
+    "options": [
+      { "label": "A", "text": "A single unconstrained scalar interpreted as all classes" },
+      { "label": "B", "text": "Only a cosine distance" },
+      { "label": "C", "text": "A fixed checksum" },
+      { "label": "D", "text": "Softmax" }
+    ],
+    "answers": ["D"],
+    "hint": "Softmax normalizes class scores.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 5
+  },
+  {
+    "originalNumber": 28,
+    "subjectSlug": "deep-learning",
+    "questionType": "MCSA",
+    "statement": "A model with a 3x3 convolution has 8 input channels and 16 filters, each with one bias. Parameter count is:",
+    "options": [
+      { "label": "A", "text": "144" },
+      { "label": "B", "text": "384" },
+      { "label": "C", "text": "1,152" },
+      { "label": "D", "text": "1,168" }
+    ],
+    "answers": ["D"],
+    "hint": "3*3*8*16+16=1,168.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 6
+  }
+]

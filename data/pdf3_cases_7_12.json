@@ -1,0 +1,968 @@
+[
+  {
+    "caseNumber": 7,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": "MODERATE",
+    "title": "Ticket-code validation at an airport kiosk",
+    "description": "A kiosk accepts exactly this ticket-code format: one letter A or B, followed by exactly two decimal digits, then a hyphen, then one uppercase English letter. No extra characters are allowed. Examples of valid codes are A07-X and B99-Z. The kiosk should display ACCEPT or REJECT as it reads the code. The format has no variable-depth nesting.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 14,
+    "questions": [
+      {
+        "originalNumber": 61,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which full-match pattern expresses precisely the accepted code format?",
+        "options": [
+          { "label": "A", "text": "^[AB][0-9]+-[A-Z]*$" },
+          { "label": "B", "text": "^[AB][0-9]{2}[A-Z]$" },
+          { "label": "C", "text": "^[AB][0-9]{2}-[A-Z]$" },
+          { "label": "D", "text": "^[A-Z][0-9]*-[AB]$" }
+        ],
+        "answers": ["C"],
+        "explanation": "The expression matches the permitted initial letter, two digits, hyphen, final letter, and no others.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 62,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "How many different valid codes exist under this format?",
+        "options": [
+          { "label": "A", "text": "520" },
+          { "label": "B", "text": "2,600" },
+          { "label": "C", "text": "5,200" },
+          { "label": "D", "text": "260" }
+        ],
+        "answers": ["C"],
+        "explanation": "There are 2 initial choices, 10*10 digit choices and 26 final choices: 5,200.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 63,
+        "caseOrder": 3,
+        "questionType": "MCMA",
+        "statement": "Which input strings satisfy the complete format?",
+        "options": [
+          { "label": "A", "text": "B99-Z" },
+          { "label": "B", "text": "A07-X" },
+          { "label": "C", "text": "A7-X" },
+          { "label": "D", "text": "C07-X" }
+        ],
+        "answers": ["A", "B"],
+        "explanation": "The first two conform exactly; the third lacks a digit and the fourth begins with C.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 64,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "What is the least powerful standard recognizer needed for this fixed-format language?",
+        "options": [
+          { "label": "A", "text": "A PDA with an unbounded stack" },
+          { "label": "B", "text": "A linear bounded automaton" },
+          { "label": "C", "text": "A universal Turing machine" },
+          { "label": "D", "text": "A DFA" }
+        ],
+        "answers": ["D"],
+        "explanation": "The fixed-length pattern is regular and a DFA suffices.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 65,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A recognizer emits ACCEPT or REJECT on a transition when the last character is read. Which output-machine model directly places output on transitions?",
+        "options": [
+          { "label": "A", "text": "Moore machine only" },
+          { "label": "B", "text": "A CFG derivation" },
+          { "label": "C", "text": "Mealy machine" },
+          { "label": "D", "text": "A Turing-machine tape alphabet" }
+        ],
+        "answers": ["C"],
+        "explanation": "A Mealy machine associates outputs with transitions.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 66,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "How many characters are in every valid code under the specified format?",
+        "options": [
+          { "label": "A", "text": "4" },
+          { "label": "B", "text": "5" },
+          { "label": "C", "text": "Variable without bound" },
+          { "label": "D", "text": "6" }
+        ],
+        "answers": ["B"],
+        "explanation": "One prefix letter, two digits, one hyphen and one final letter total five characters.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 67,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "After reading prefix B4, what type of character must appear next for the code still to have a chance of acceptance?",
+        "options": [
+          { "label": "A", "text": "Another digit" },
+          { "label": "B", "text": "Any uppercase letter" },
+          { "label": "C", "text": "End of input" },
+          { "label": "D", "text": "A hyphen" }
+        ],
+        "answers": ["A"],
+        "explanation": "Two digits are required after B; B4 has only the first.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 68,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "After reading prefix A07-, what must appear next?",
+        "options": [
+          { "label": "A", "text": "A decimal digit" },
+          { "label": "B", "text": "A second hyphen" },
+          { "label": "C", "text": "Either A or B exclusively" },
+          { "label": "D", "text": "An uppercase English letter" }
+        ],
+        "answers": ["D"],
+        "explanation": "The remaining final position is one uppercase letter.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 69,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which statements about the validator are correct?",
+        "options": [
+          { "label": "A", "text": "The validator must remember an unbounded nesting depth" },
+          { "label": "B", "text": "A DFA can recognize the format without a stack" },
+          { "label": "C", "text": "A dead state can represent a prefix that cannot be repaired" },
+          { "label": "D", "text": "The set of accepted codes is finite" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Fixed length and finite alphabet yield a finite regular language.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 70,
+        "caseOrder": 10,
+        "questionType": "MCSA",
+        "statement": "If a full valid code is followed by an additional digit, what should full-string validation do?",
+        "options": [
+          { "label": "A", "text": "Treat the extra digit as a new ticket automatically" },
+          { "label": "B", "text": "Reject because the format permits no extra characters" },
+          { "label": "C", "text": "Accept because the beginning matched" },
+          { "label": "D", "text": "Ask a PDA to count parentheses" }
+        ],
+        "answers": ["B"],
+        "explanation": "The specification requires exactly five characters, so any trailing digit invalidates the full string.",
+        "sourcePage": 15
+      }
+    ]
+  },
+  {
+    "caseNumber": 8,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": "DIFFICULT",
+    "title": "Nested workflow policy parser and static checker",
+    "description": "A workflow system permits nested control blocks. Ignoring all other tokens, let B mean BEGIN and E mean END. Correct strings have properly nested, balanced B/E pairs; arbitrary nesting depth is allowed and the empty string is valid. One CFG is S -> B S E S or epsilon. A separate proposed feature claims it can decide for every possible uploaded general-purpose script whether the script will eventually halt on its input.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 16,
+    "questions": [
+      {
+        "originalNumber": 71,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which recognizer is sufficient for arbitrary balanced nesting in the stated B/E language?",
+        "options": [
+          { "label": "A", "text": "Only a linear bounded automaton" },
+          { "label": "B", "text": "Mealy machine with no stack" },
+          { "label": "C", "text": "Finite-state machine with a fixed number of states" },
+          { "label": "D", "text": "Pushdown automaton" }
+        ],
+        "answers": ["D"],
+        "explanation": "A PDA uses a stack to match an unbounded number of BEGIN and END tokens.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 72,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which string belongs to the grammar's language?",
+        "options": [
+          { "label": "A", "text": "EB" },
+          { "label": "B", "text": "BBE" },
+          { "label": "C", "text": "BEEE" },
+          { "label": "D", "text": "BBEE" }
+        ],
+        "answers": ["D"],
+        "explanation": "BBEE has two nested matched pairs; the others violate prefix or total balance.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 73,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Why can no finite-state machine recognize the full B/E language for arbitrary nesting?",
+        "options": [
+          { "label": "A", "text": "It contains the empty string" },
+          { "label": "B", "text": "It has only two token types" },
+          { "label": "C", "text": "It can be described by a CFG" },
+          { "label": "D", "text": "It needs unbounded matching depth" }
+        ],
+        "answers": ["D"],
+        "explanation": "A finite number of states cannot remember an unbounded nesting count.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 74,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which proposed policy strings are valid? Use spaces only to separate tokens.",
+        "options": [
+          { "label": "A", "text": "B B E E" },
+          { "label": "B", "text": "B E B E" },
+          { "label": "C", "text": "B E E B" },
+          { "label": "D", "text": "The empty token sequence" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Concatenated and nested pairs are valid; B E E B has an unmatched E.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 75,
+        "caseOrder": 5,
+        "questionType": "MCMA",
+        "statement": "Which decisions are computable as stated?",
+        "options": [
+          { "label": "A", "text": "Decide whether any arbitrary general-purpose script halts on a supplied input in all cases" },
+          { "label": "B", "text": "Determine whether a given DFA accepts a given string" },
+          { "label": "C", "text": "Check whether a given finite token string is generated by this CFG" },
+          { "label": "D", "text": "Check whether a given finite B/E token string is balanced" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Parsing a finite string and DFA membership are decidable; the general halting problem is not.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 76,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "How many valid balanced strings contain exactly three B tokens and three E tokens under this grammar?",
+        "options": [
+          { "label": "A", "text": "3" },
+          { "label": "B", "text": "4" },
+          { "label": "C", "text": "6" },
+          { "label": "D", "text": "5" }
+        ],
+        "answers": ["D"],
+        "explanation": "There are Catalan C3=5 properly balanced sequences with three pairs.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 77,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "Which prefix property must hold for every valid balanced string?",
+        "options": [
+          { "label": "A", "text": "The number of E tokens never exceeds B tokens in any prefix" },
+          { "label": "B", "text": "Every prefix must end with B" },
+          { "label": "C", "text": "Every string starts with E" },
+          { "label": "D", "text": "Each prefix contains equal numbers of B and E" }
+        ],
+        "answers": ["A"],
+        "explanation": "An END cannot appear unless there is an unmatched earlier BEGIN.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 78,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "When the parser sees B B E, how many unmatched BEGIN tokens remain on its stack?",
+        "options": [
+          { "label": "A", "text": "3" },
+          { "label": "B", "text": "2" },
+          { "label": "C", "text": "1" },
+          { "label": "D", "text": "0" }
+        ],
+        "answers": ["C"],
+        "explanation": "Push twice for the two B tokens and pop once for E.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 79,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which tests should a parser for the stated policy language pass?",
+        "options": [
+          { "label": "A", "text": "Accept B B E E" },
+          { "label": "B", "text": "Accept B B E as a complete string" },
+          { "label": "C", "text": "Reject B E E B" },
+          { "label": "D", "text": "Accept B E B E" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Both balanced alternatives are valid; an unmatched END or BEGIN is invalid.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 80,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which conclusions about the proposed script checker are sound?",
+        "options": [
+          { "label": "A", "text": "Every nonterminating script can be detected by running it for one minute" },
+          { "label": "B", "text": "A finite list of restricted scripts may be analyzed with custom rules" },
+          { "label": "C", "text": "A bounded testing timeout cannot prove that an arbitrary script never halts" },
+          { "label": "D", "text": "No algorithm decides halting for every arbitrary program and input" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "General halting is undecidable; a timeout is an observation, not a proof.",
+        "sourcePage": 17
+      }
+    ]
+  },
+  {
+    "caseNumber": 9,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": "MODERATE",
+    "title": "Parcel tracking workflow for a delivery app",
+    "description": "A delivery platform models each Parcel with one or more ParcelLine items that belong exclusively to that parcel. Parcel states are CREATED, PACKED, SHIPPED, DELIVERED and CANCELLED. Shipping is permitted only after PACKED; delivery is permitted only after SHIPPED; cancellation is permitted only while CREATED or PACKED. When a parcel changes state, the service notifies the customer app. The team must capture both structure and runtime interactions in UML.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 18,
+    "questions": [
+      {
+        "originalNumber": 81,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which diagram best captures allowed parcel states and transitions?",
+        "options": [
+          { "label": "A", "text": "Component dependency diagram" },
+          { "label": "B", "text": "Deployment diagram" },
+          { "label": "C", "text": "State machine diagram" },
+          { "label": "D", "text": "Object snapshot only" }
+        ],
+        "answers": ["C"],
+        "explanation": "A state machine expresses state-dependent events and guards.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 82,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which relationship best expresses ParcelLine's exclusive ownership and lifecycle under Parcel?",
+        "options": [
+          { "label": "A", "text": "A network route" },
+          { "label": "B", "text": "Loose dependency only" },
+          { "label": "C", "text": "Composition" },
+          { "label": "D", "text": "Unrelated inheritance" }
+        ],
+        "answers": ["C"],
+        "explanation": "Composition models strong ownership of contained parts.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 83,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "A parcel is already SHIPPED and receives cancel(). What should the model do?",
+        "options": [
+          { "label": "A", "text": "Reject cancellation as an invalid transition" },
+          { "label": "B", "text": "Accept cancel() only if the parcel has two lines" },
+          { "label": "C", "text": "Move to CANCELLED immediately" },
+          { "label": "D", "text": "Move back to CREATED" }
+        ],
+        "answers": ["A"],
+        "explanation": "Cancellation is allowed only in CREATED or PACKED.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 84,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which requirements follow from the stated lifecycle?",
+        "options": [
+          { "label": "A", "text": "A cancellation request in PACKED may be accepted" },
+          { "label": "B", "text": "A delivery event from PACKED must be rejected" },
+          { "label": "C", "text": "A DELIVERED parcel may be cancelled as an ordinary transition" },
+          { "label": "D", "text": "A shipment event from CREATED must be rejected" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Guards restrict shipment, delivery and cancellation to listed states.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 85,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which diagram best shows the ordered messages among ParcelService, NotificationService and the customer's app for one shipment?",
+        "options": [
+          { "label": "A", "text": "Disk layout diagram" },
+          { "label": "B", "text": "Database index diagram" },
+          { "label": "C", "text": "Sequence diagram" },
+          { "label": "D", "text": "Class hierarchy alone" }
+        ],
+        "answers": ["C"],
+        "explanation": "A sequence diagram shows objects and messages over time.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 86,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "Which state transition is valid for a parcel currently in PACKED?",
+        "options": [
+          { "label": "A", "text": "PACKED to CREATED" },
+          { "label": "B", "text": "PACKED to DELIVERED" },
+          { "label": "C", "text": "PACKED to SHIPPED" },
+          { "label": "D", "text": "PACKED to PACKED must always be rejected even for a harmless repeat" }
+        ],
+        "answers": ["C"],
+        "explanation": "Shipping is permitted after PACKED; delivery requires SHIPPED.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 87,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "A parcel is CREATED and its customer requests cancellation. Which target state is permitted?",
+        "options": [
+          { "label": "A", "text": "DELIVERED" },
+          { "label": "B", "text": "CANCELLED" },
+          { "label": "C", "text": "SHIPPED" },
+          { "label": "D", "text": "PACKED only" }
+        ],
+        "answers": ["B"],
+        "explanation": "Cancellation is permitted in CREATED.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 88,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "Which diagram most directly shows that one Parcel owns several ParcelLine objects?",
+        "options": [
+          { "label": "A", "text": "A sequence diagram without structure" },
+          { "label": "B", "text": "Class diagram with composition and multiplicities" },
+          { "label": "C", "text": "A deployment map of servers only" },
+          { "label": "D", "text": "A CPU cache diagram" }
+        ],
+        "answers": ["B"],
+        "explanation": "A class diagram models ownership and one-to-many relationships.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 89,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "The notification service receives two identical SHIPPED event deliveries. Which design actions are reasonable?",
+        "options": [
+          { "label": "A", "text": "Check the parcel state before applying a transition again" },
+          { "label": "B", "text": "Record an event identifier and avoid duplicate notifications" },
+          { "label": "C", "text": "Define whether repeated events are ignored or safely replayed" },
+          { "label": "D", "text": "Assume every event infrastructure always delivers exactly once" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Idempotency avoids duplicate side effects under retries.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 90,
+        "caseOrder": 10,
+        "questionType": "MCSA",
+        "statement": "What kind of check prevents an incorrect DELIVERED state directly after CREATED?",
+        "options": [
+          { "label": "A", "text": "Transition guard or state-machine invariant" },
+          { "label": "B", "text": "A cryptographic digest of the parcel ID alone" },
+          { "label": "C", "text": "Only a wider network cable" },
+          { "label": "D", "text": "Larger image resolution" }
+        ],
+        "answers": ["A"],
+        "explanation": "The lifecycle must enforce allowed source states for delivery.",
+        "sourcePage": 19
+      }
+    ]
+  },
+  {
+    "caseNumber": 10,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": "DIFFICULT",
+    "title": "Resilient order service across payment and inventory",
+    "description": "A retailer has independent Order, Payment and Inventory services. An order triggers a payment request and a stock reservation. Events are delivered at least once, so a payment-confirmed event may arrive twice or after a cancellation request. If inventory reservation fails after payment succeeds, the system must issue a refund. The platform runs Order and Payment services on separate containers. The design team is preparing UML models and defining clear ownership of the order, payment and stock domains.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 20,
+    "questions": [
+      {
+        "originalNumber": 91,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which architecture best describes communication through asynchronous events between these services?",
+        "options": [
+          { "label": "A", "text": "Event-driven architecture" },
+          { "label": "B", "text": "A non-networked monolith by definition" },
+          { "label": "C", "text": "One synchronous local function call only" },
+          { "label": "D", "text": "A single-state Mealy machine" }
+        ],
+        "answers": ["A"],
+        "explanation": "Services publishing and consuming asynchronous events form an event-driven design.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 92,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "What should handle the 'payment succeeded, inventory failed' workflow?",
+        "options": [
+          { "label": "A", "text": "Waiting forever for the same event" },
+          { "label": "B", "text": "Deleting the error log and marking success" },
+          { "label": "C", "text": "Reusing the payment confirmation as stock reservation" },
+          { "label": "D", "text": "A compensating refund in a saga-like business process" }
+        ],
+        "answers": ["D"],
+        "explanation": "Distributed workflows use compensating actions after a completed step fails later.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 93,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which UML diagram best captures the two service containers and the nodes hosting them?",
+        "options": [
+          { "label": "A", "text": "Deployment diagram" },
+          { "label": "B", "text": "State diagram for one payment" },
+          { "label": "C", "text": "A class diagram with no nodes" },
+          { "label": "D", "text": "Use-case diagram only" }
+        ],
+        "answers": ["A"],
+        "explanation": "Deployment diagrams map software instances to runtime nodes.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 94,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which practices make duplicate or late payment events safer?",
+        "options": [
+          { "label": "A", "text": "Define behavior for an event arriving after cancellation" },
+          { "label": "B", "text": "Check order state before applying payment-confirmed" },
+          { "label": "C", "text": "Assume at-least-once delivery means exactly one event" },
+          { "label": "D", "text": "Use an event ID or business key to make processing idempotent" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Idempotency and guards handle duplicate and out-of-order delivery.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 95,
+        "caseOrder": 5,
+        "questionType": "MCMA",
+        "statement": "Which modeling choices clarify this distributed system?",
+        "options": [
+          { "label": "A", "text": "Draw a sequence diagram for payment, reservation and refund" },
+          { "label": "B", "text": "Document failure and compensation paths in the behavior model" },
+          { "label": "C", "text": "Give Order, Payment and Inventory distinct bounded contexts" },
+          { "label": "D", "text": "Treat a cross-service operation as one in-memory atomic method call" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Explicit ownership, message sequence and compensating flows make distributed behavior reviewable.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 96,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "A duplicate payment-confirmed event arrives after the first event was processed. What property should order-event handling have?",
+        "options": [
+          { "label": "A", "text": "Idempotency" },
+          { "label": "B", "text": "Guaranteed physical co-location" },
+          { "label": "C", "text": "Randomness" },
+          { "label": "D", "text": "Unbounded recursion" }
+        ],
+        "answers": ["A"],
+        "explanation": "Processing the same event again must avoid duplicate business effects.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 97,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "If the inventory reservation fails after payment succeeds, which next business step corrects the workflow?",
+        "options": [
+          { "label": "A", "text": "Retry the same refund indefinitely without a key" },
+          { "label": "B", "text": "Call the payment successful and ship no item" },
+          { "label": "C", "text": "Issue a compensating refund and record the order failure" },
+          { "label": "D", "text": "Erase the payment record" }
+        ],
+        "answers": ["C"],
+        "explanation": "Compensation reverses the completed payment step when stock cannot be reserved.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 98,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "Which service should own the authoritative stock-reservation rule in the stated domain split?",
+        "options": [
+          { "label": "A", "text": "A customer UI widget" },
+          { "label": "B", "text": "Inventory service" },
+          { "label": "C", "text": "Payment service" },
+          { "label": "D", "text": "An unrelated log formatter" }
+        ],
+        "answers": ["B"],
+        "explanation": "Stock availability and reservation belong to Inventory's bounded context.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 99,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "A cancellation event races with payment confirmation. Which design decisions are needed?",
+        "options": [
+          { "label": "A", "text": "Assume event order is identical across all services" },
+          { "label": "B", "text": "Specify valid order-state transitions for both event orders" },
+          { "label": "C", "text": "Use correlation or business IDs to connect events to one order" },
+          { "label": "D", "text": "Define compensating behavior if payment completes after cancellation" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Explicit state rules, correlation and compensation handle races.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 100,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which artifacts help reviewers understand this distributed design?",
+        "options": [
+          { "label": "A", "text": "Only an isolated class property list with no messages or runtime nodes" },
+          { "label": "B", "text": "A deployment diagram showing the separate containers" },
+          { "label": "C", "text": "An interaction or sequence diagram of retries and refunds" },
+          { "label": "D", "text": "A component diagram of service interfaces" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Structural, runtime and interaction views expose different integration risks.",
+        "sourcePage": 21
+      }
+    ]
+  },
+  {
+    "caseNumber": 11,
+    "subjectSlug": "research-methodology",
+    "difficulty": "MODERATE",
+    "title": "Evaluation of a customer-service routing pilot",
+    "description": "A research team tests a new routing workflow against an existing one. Two customer groups of 200 each are randomly assigned to old workflow A and new workflow B. Mean resolution times are 12 minutes for A and 9 minutes for B. The investigators have not yet calculated confidence intervals, inspected variation, or checked customer mix. Their research objective is to determine whether the new workflow improves resolution time without sacrificing service quality. Customer records contain personal identifiers.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 22,
+    "questions": [
+      {
+        "originalNumber": 101,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "What is the observed percentage reduction in mean resolution time relative to A?",
+        "options": [
+          { "label": "A", "text": "15%" },
+          { "label": "B", "text": "25%" },
+          { "label": "C", "text": "20%" },
+          { "label": "D", "text": "33.3%" }
+        ],
+        "answers": ["B"],
+        "explanation": "(12-9)/12=25% relative to the original mean.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 102,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Can the team claim statistical significance using only the two reported averages?",
+        "options": [
+          { "label": "A", "text": "No, because random assignment always proves no effect" },
+          { "label": "B", "text": "Yes, because 9 is smaller than 12" },
+          { "label": "C", "text": "Yes, because both groups contain 200 customers" },
+          { "label": "D", "text": "No, because variation and uncertainty have not been assessed" }
+        ],
+        "answers": ["D"],
+        "explanation": "Means alone do not quantify uncertainty or a significance result.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 103,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Why is random assignment helpful for this question?",
+        "options": [
+          { "label": "A", "text": "It eliminates the need for a metric definition" },
+          { "label": "B", "text": "It makes privacy safeguards unnecessary" },
+          { "label": "C", "text": "It guarantees identical individual outcomes" },
+          { "label": "D", "text": "It reduces systematic imbalance in measured and unmeasured factors on average" }
+        ],
+        "answers": ["D"],
+        "explanation": "Randomization supports a fair causal comparison in expectation.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 104,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "What should a transparent pilot report include?",
+        "options": [
+          { "label": "A", "text": "Only the most favorable customer examples" },
+          { "label": "B", "text": "How customer identifiers were protected" },
+          { "label": "C", "text": "Group size, variation and uncertainty estimates" },
+          { "label": "D", "text": "Predefined resolution-time and quality metrics" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "A credible report states outcomes, uncertainty, design and privacy protections.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 105,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which additional measurement is most directly tied to 'without sacrificing service quality'?",
+        "options": [
+          { "label": "A", "text": "Color of the team's slide deck" },
+          { "label": "B", "text": "The manager's office location" },
+          { "label": "C", "text": "Customer satisfaction or successful-resolution rate" },
+          { "label": "D", "text": "Number of characters in the project title" }
+        ],
+        "answers": ["C"],
+        "explanation": "Time gains must be checked alongside an explicit quality outcome.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 106,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "How many minutes lower is the observed mean resolution time for workflow B?",
+        "options": [
+          { "label": "A", "text": "3" },
+          { "label": "B", "text": "4" },
+          { "label": "C", "text": "9" },
+          { "label": "D", "text": "2" }
+        ],
+        "answers": ["A"],
+        "explanation": "Mean B is 9 versus A 12, a 3-minute difference.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 107,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "For 200 customers per group, what are the totals implied by the two stated group means?",
+        "options": [
+          { "label": "A", "text": "A 2,400 minutes; B 1,800 minutes" },
+          { "label": "B", "text": "A 2,400 minutes; B 200 minutes" },
+          { "label": "C", "text": "Both 1,800 minutes" },
+          { "label": "D", "text": "A 1,800 minutes; B 2,400 minutes" }
+        ],
+        "answers": ["A"],
+        "explanation": "Group total is group size multiplied by the mean: 200*12 and 200*9.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 108,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "How much less total resolution time does B show across its own 200-customer group than A across its 200-customer group?",
+        "options": [
+          { "label": "A", "text": "300 minutes" },
+          { "label": "B", "text": "1,200 minutes" },
+          { "label": "C", "text": "450 minutes" },
+          { "label": "D", "text": "600 minutes" }
+        ],
+        "answers": ["D"],
+        "explanation": "2,400-1,800=600 minutes for equal group sizes.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 109,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "What should the team verify before attributing the difference only to the new workflow?",
+        "options": [
+          { "label": "A", "text": "A confidence interval or other uncertainty estimate was computed" },
+          { "label": "B", "text": "Random assignment was implemented as planned" },
+          { "label": "C", "text": "The 25% observed difference itself proves a causal effect of exactly 25% in every population" },
+          { "label": "D", "text": "Differences in incoming case severity were assessed" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Design checks and uncertainty bound how confidently the result generalizes.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 110,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which handling practices fit personally identifying customer data in this pilot?",
+        "options": [
+          { "label": "A", "text": "Limit access to authorized researchers" },
+          { "label": "B", "text": "Attach raw names and phone numbers to every public figure" },
+          { "label": "C", "text": "Report aggregate statistics where possible" },
+          { "label": "D", "text": "Retain only data needed under approved procedures" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Data minimization and controlled access protect customers.",
+        "sourcePage": 23
+      }
+    ]
+  },
+  {
+    "caseNumber": 12,
+    "subjectSlug": "research-methodology",
+    "difficulty": "DIFFICULT",
+    "title": "End-to-end cost claim for a research prototype",
+    "description": "A research team builds an offline index for an AI retrieval system. The proposed system needs 80 GPU-hours of offline preparation. For this comparison, assume the baseline has zero offline preparation cost and that the proposed system saves 0.4 GPU-seconds of online compute for every query. Both figures use the same GPU-equivalent accounting. The team plans to publish a break-even claim and a benchmark comparison on a held-out dataset. It also considers an invention disclosure before publicly posting implementation details.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 24,
+    "questions": [
+      {
+        "originalNumber": 111,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Under the stated assumptions, approximately how many queries are needed for online savings to equal 80 GPU-hours?",
+        "options": [
+          { "label": "A", "text": "200,000" },
+          { "label": "B", "text": "720,000" },
+          { "label": "C", "text": "2,880,000" },
+          { "label": "D", "text": "72,000" }
+        ],
+        "answers": ["B"],
+        "explanation": "80*3600 GPU-seconds divided by 0.4 GPU-seconds/query=720,000 queries.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 112,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "At 50,000 queries, how many GPU-hours of online compute has the proposed method saved?",
+        "options": [
+          { "label": "A", "text": "About 55.6 h" },
+          { "label": "B", "text": "About 80 h" },
+          { "label": "C", "text": "About 5.56 h" },
+          { "label": "D", "text": "About 0.56 h" }
+        ],
+        "answers": ["C"],
+        "explanation": "50,000*.4=20,000 GPU-seconds, or 5.56 hours.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 113,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "What conclusion about the proposed method's 80-hour offline cost is supported at 50,000 queries under this model?",
+        "options": [
+          { "label": "A", "text": "The online savings exceed 80 hours" },
+          { "label": "B", "text": "It has been fully amortized" },
+          { "label": "C", "text": "Only about 5.56 of the 80 hours have been offset" },
+          { "label": "D", "text": "The baseline's offline cost must equal 80 hours" }
+        ],
+        "answers": ["C"],
+        "explanation": "Savings at this volume are far below the preparation cost.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 114,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "What must a defensible end-to-end comparison document?",
+        "options": [
+          { "label": "A", "text": "Only the proposed model's most favorable latency run" },
+          { "label": "B", "text": "Offline preparation cost for both methods when applicable" },
+          { "label": "C", "text": "Hardware and accounting assumptions for online timings" },
+          { "label": "D", "text": "Query volume and sensitivity of break-even to workload" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Total cost depends on both sides, measurement conditions and query volume.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 115,
+        "caseOrder": 5,
+        "questionType": "MCMA",
+        "statement": "Which actions support research integrity and responsible disclosure?",
+        "options": [
+          { "label": "A", "text": "Keep a dated record of the technical contribution and inventors" },
+          { "label": "B", "text": "Check prior work and institutional disclosure procedures before public release" },
+          { "label": "C", "text": "Retain a held-out benchmark and disclose evaluation settings" },
+          { "label": "D", "text": "Change the baseline after seeing results but present it as preregistered" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Reproducible evaluation and timely invention disclosure protect the credibility of the claim.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 116,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "At 100,000 queries, how many of the offline GPU-hours are offset by online compute savings?",
+        "options": [
+          { "label": "A", "text": "About 80 hours" },
+          { "label": "B", "text": "About 40 hours" },
+          { "label": "C", "text": "About 1.11 hours" },
+          { "label": "D", "text": "About 11.11 hours" }
+        ],
+        "answers": ["D"],
+        "explanation": "100,000*.4/3600=11.11 GPU-hours.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 117,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "At 50,000 queries, approximately how many net GPU-hours remain after subtracting online savings from the 80-hour preparation cost?",
+        "options": [
+          { "label": "A", "text": "80.00" },
+          { "label": "B", "text": "40.00" },
+          { "label": "C", "text": "5.56" },
+          { "label": "D", "text": "74.44" }
+        ],
+        "answers": ["D"],
+        "explanation": "80-20,000/3600=74.44 GPU-hours still uncompensated.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 118,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "If the baseline actually needed 20 GPU-hours of preparation instead of zero and all online figures remained unchanged, what would break-even query volume become?",
+        "options": [
+          { "label": "A", "text": "180,000" },
+          { "label": "B", "text": "720,000" },
+          { "label": "C", "text": "900,000" },
+          { "label": "D", "text": "540,000" }
+        ],
+        "answers": ["D"],
+        "explanation": "Incremental offline cost is 60 hours; 60*3600/.4=540,000 queries.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 119,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which reporting choices make the cost comparison reproducible?",
+        "options": [
+          { "label": "A", "text": "State the query volumes used in the crossover calculation" },
+          { "label": "B", "text": "Describe the GPU-equivalent accounting and hardware" },
+          { "label": "C", "text": "Convert seconds to hours inconsistently to make one system appear faster" },
+          { "label": "D", "text": "Provide offline and online costs for both systems" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Reproducibility requires consistent units, hardware and both sides of the comparison.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 120,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which benchmark safeguards help prevent a misleading performance claim?",
+        "options": [
+          { "label": "A", "text": "Publish only the single fastest trial without stating how it was selected" },
+          { "label": "B", "text": "Report variation across repeated timing measurements" },
+          { "label": "C", "text": "Disclose changes to baseline implementation and preprocessing" },
+          { "label": "D", "text": "Fix a held-out evaluation set before final selection" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Held-out data, variation and transparent baselines limit selection bias.",
+        "sourcePage": 25
+      }
+    ]
+  }
+]

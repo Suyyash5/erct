@@ -1,0 +1,968 @@
+[
+  {
+    "caseNumber": 1,
+    "subjectSlug": "deep-learning",
+    "difficulty": "MODERATE",
+    "title": "Visual quality inspection on a packaging line",
+    "description": "A factory classifies packaged units as defective or acceptable. On a held-out test set with 120 defective and 80 acceptable units, the classifier produces TP=90, FN=30, FP=20 and TN=60, where defective is positive. It receives 64 x 64 RGB images. An initial convolution uses 16 filters of size 3 x 3, stride 1 and padding 1, each with one bias. A pretrained model is available from a related image domain.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 2,
+    "questions": [
+      {
+        "originalNumber": 1,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "What is defect recall on this test set?",
+        "options": [
+          { "label": "A", "text": "0.75" },
+          { "label": "B", "text": "0.90" },
+          { "label": "C", "text": "0.818" },
+          { "label": "D", "text": "0.60" }
+        ],
+        "answers": ["A"],
+        "explanation": "Recall=TP/(TP+FN)=90/120=0.75.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 2,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Approximately what is defect precision?",
+        "options": [
+          { "label": "A", "text": "0.75" },
+          { "label": "B", "text": "0.80" },
+          { "label": "C", "text": "0.90" },
+          { "label": "D", "text": "0.818" }
+        ],
+        "answers": ["D"],
+        "explanation": "Precision=TP/(TP+FP)=90/110=0.818.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 3,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "How many trainable parameters are in the stated first convolution?",
+        "options": [
+          { "label": "A", "text": "448" },
+          { "label": "B", "text": "432" },
+          { "label": "C", "text": "464" },
+          { "label": "D", "text": "592" }
+        ],
+        "answers": ["A"],
+        "explanation": "3*3*3*16 weights plus 16 biases=448.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 4,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which actions keep evaluation valid when fine-tuning the pretrained model?",
+        "options": [
+          { "label": "A", "text": "Split related images by physical product before augmenting" },
+          { "label": "B", "text": "Tune the decision threshold on a validation set" },
+          { "label": "C", "text": "Fit input normalization on training data only" },
+          { "label": "D", "text": "Copy augmented test images into training" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Prevent physical-item and preprocessing leakage; choose the threshold before final test.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 5,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "The factory must identify separate defective items in one frame. Which task best matches this requirement?",
+        "options": [
+          { "label": "A", "text": "Image-level classification" },
+          { "label": "B", "text": "Semantic segmentation without instances" },
+          { "label": "C", "text": "Object detection with individual boxes" },
+          { "label": "D", "text": "Binary regression of whole-image brightness" }
+        ],
+        "answers": ["C"],
+        "explanation": "Detection localizes and distinguishes individual items.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 6,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "How many packages are flagged as defective by this classifier?",
+        "options": [
+          { "label": "A", "text": "90" },
+          { "label": "B", "text": "120" },
+          { "label": "C", "text": "110" },
+          { "label": "D", "text": "100" }
+        ],
+        "answers": ["C"],
+        "explanation": "Predicted positives=TP+FP=90+20=110.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 7,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "What is the approximate F1 score for the defective class?",
+        "options": [
+          { "label": "A", "text": "0.60" },
+          { "label": "B", "text": "0.783" },
+          { "label": "C", "text": "0.75" },
+          { "label": "D", "text": "0.90" }
+        ],
+        "answers": ["B"],
+        "explanation": "F1=2TP/(2TP+FP+FN)=180/(180+20+30)=0.783.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 8,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "What is specificity for acceptable packages?",
+        "options": [
+          { "label": "A", "text": "0.90" },
+          { "label": "B", "text": "0.60" },
+          { "label": "C", "text": "0.75" },
+          { "label": "D", "text": "0.818" }
+        ],
+        "answers": ["C"],
+        "explanation": "Specificity=TN/(TN+FP)=60/(60+20)=0.75.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 9,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which next checks would help before installing this model on all packaging lines?",
+        "options": [
+          { "label": "A", "text": "Measure inference latency at production line speed" },
+          { "label": "B", "text": "Tune a threshold repeatedly on the final held-out test set" },
+          { "label": "C", "text": "Inspect false negatives that escaped detection" },
+          { "label": "D", "text": "Measure performance separately by camera and product type" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Deployment requires subgroup, error and latency checks without test-set tuning.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 10,
+        "caseOrder": 10,
+        "questionType": "MCSA",
+        "statement": "If the factory's main concern is missed defects, which held-out metric directly measures the proportion of actual defects detected?",
+        "options": [
+          { "label": "A", "text": "Recall" },
+          { "label": "B", "text": "Specificity" },
+          { "label": "C", "text": "True-negative count alone" },
+          { "label": "D", "text": "Precision among acceptable predictions" }
+        ],
+        "answers": ["A"],
+        "explanation": "Recall is the share of actual positive items found.",
+        "sourcePage": 3
+      }
+    ]
+  },
+  {
+    "caseNumber": 2,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Traffic-camera detector under an inference deadline",
+    "description": "A roadside camera processes 20 frames/s. A candidate detector takes 60 ms per frame on one accelerator, with serial inference and no queueing. One feature stage has 128 x 128 spatial input with 32 channels and applies 64 filters of size 3 x 3, stride 2 and padding 1 with one bias per filter. Validation data contain nighttime scenes and very small motorcycles, both underrepresented in training. Engineers can reduce model latency to 40 ms per frame by tuning the implementation.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 4,
+    "questions": [
+      {
+        "originalNumber": 11,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "What is the spatial shape and channel count after the stated convolution?",
+        "options": [
+          { "label": "A", "text": "128 x 128 x 64" },
+          { "label": "B", "text": "64 x 64 x 32" },
+          { "label": "C", "text": "65 x 65 x 64" },
+          { "label": "D", "text": "64 x 64 x 64" }
+        ],
+        "answers": ["D"],
+        "explanation": "Each spatial dimension is floor((128+2-3)/2)+1=64; there are 64 output channels.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 12,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "How many parameters does this convolution have?",
+        "options": [
+          { "label": "A", "text": "9,280" },
+          { "label": "B", "text": "73,728" },
+          { "label": "C", "text": "18,496" },
+          { "label": "D", "text": "18,432" }
+        ],
+        "answers": ["C"],
+        "explanation": "3*3*32*64 weights plus 64 biases=18,496.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 13,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Under serial processing, which measured latency meets a sustained 20 frames/s input rate without building a queue?",
+        "options": [
+          { "label": "A", "text": "Both 60 ms and 40 ms" },
+          { "label": "B", "text": "40 ms only" },
+          { "label": "C", "text": "Neither latency" },
+          { "label": "D", "text": "60 ms only" }
+        ],
+        "answers": ["B"],
+        "explanation": "One frame arrives every 50 ms; 40 ms fits, while 60 ms is slower than arrival.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 14,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which evaluation steps directly address the two weak scene categories?",
+        "options": [
+          { "label": "A", "text": "Report recall separately for nighttime and small motorcycles" },
+          { "label": "B", "text": "Add representative, correctly labeled training examples" },
+          { "label": "C", "text": "Replace the unseen test data with duplicate training frames" },
+          { "label": "D", "text": "Check detection across object sizes and lighting levels" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Slice metrics expose weakness; representative data can improve coverage without test leakage.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 15,
+        "caseOrder": 5,
+        "questionType": "MCMA",
+        "statement": "Which interventions may improve deployment throughput while preserving a meaningful accuracy check?",
+        "options": [
+          { "label": "A", "text": "Measure end-to-end latency including preprocessing" },
+          { "label": "B", "text": "Try reduced input size and re-evaluate small-object recall" },
+          { "label": "C", "text": "Report a faster score only on easy daytime frames" },
+          { "label": "D", "text": "Benchmark a smaller detector on the same held-out sets" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Optimization must be measured with its accuracy tradeoff and full pipeline cost.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 16,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "At 60 ms per frame on one serial accelerator, what is the maximum inference rate?",
+        "options": [
+          { "label": "A", "text": "About 16.7 frames/s" },
+          { "label": "B", "text": "25 frames/s" },
+          { "label": "C", "text": "20 frames/s" },
+          { "label": "D", "text": "About 10 frames/s" }
+        ],
+        "answers": ["A"],
+        "explanation": "A serial frame every .060 s gives 1/.060=16.7 frames/s.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 17,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "At 40 ms per frame, what is the maximum serial inference rate?",
+        "options": [
+          { "label": "A", "text": "16.7 frames/s" },
+          { "label": "B", "text": "25 frames/s" },
+          { "label": "C", "text": "40 frames/s" },
+          { "label": "D", "text": "20 frames/s" }
+        ],
+        "answers": ["B"],
+        "explanation": "1/.040=25 frames/s, above the 20 frames/s arrival rate.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 18,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "How many scalar values are in one output feature map of the stated convolution?",
+        "options": [
+          { "label": "A", "text": "131,072" },
+          { "label": "B", "text": "262,144" },
+          { "label": "C", "text": "65,536" },
+          { "label": "D", "text": "524,288" }
+        ],
+        "answers": ["B"],
+        "explanation": "64*64 spatial positions times 64 channels=262,144 scalars.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 19,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "For float32 activations without compression, which memory statements are correct for that output map?",
+        "options": [
+          { "label": "A", "text": "It occupies only 64 bytes because there are 64 filters" },
+          { "label": "B", "text": "It occupies 1 MiB" },
+          { "label": "C", "text": "Intermediate feature maps can affect inference memory budget" },
+          { "label": "D", "text": "It occupies 1,048,576 bytes" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "262,144 values*4 bytes=1,048,576 bytes=1 MiB.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 20,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "If inference stays at 60 ms while 20 frames arrive per second, which statements follow under sustained serial processing?",
+        "options": [
+          { "label": "A", "text": "Arrival rate exceeds service rate" },
+          { "label": "B", "text": "The queue tends to grow without dropping or parallelism" },
+          { "label": "C", "text": "Simply waiting longer does not increase serial throughput" },
+          { "label": "D", "text": "The system guarantees real-time processing of every frame" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "20 incoming frames/s exceed roughly 16.7 processed frames/s.",
+        "sourcePage": 5
+      }
+    ]
+  },
+  {
+    "caseNumber": 3,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": "MODERATE",
+    "title": "Fraud-alert base-rate audit",
+    "description": "A payment monitor reviews 10,000 transactions. Exactly 2% are fraudulent. The model flags 90% of fraudulent transactions and falsely flags 10% of legitimate transactions. Assume these rates apply to this batch and that each transaction is counted once. A flagged transaction is investigated manually.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 6,
+    "questions": [
+      {
+        "originalNumber": 21,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "How many fraudulent transactions are flagged?",
+        "options": [
+          { "label": "A", "text": "200" },
+          { "label": "B", "text": "180" },
+          { "label": "C", "text": "980" },
+          { "label": "D", "text": "900" }
+        ],
+        "answers": ["B"],
+        "explanation": "Fraud count=200; true positives=.90*200=180.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 22,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "How many legitimate transactions are falsely flagged?",
+        "options": [
+          { "label": "A", "text": "800" },
+          { "label": "B", "text": "980" },
+          { "label": "C", "text": "900" },
+          { "label": "D", "text": "1,000" }
+        ],
+        "answers": ["B"],
+        "explanation": "Legitimate count=9,800; false positives=.10*9,800=980.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 23,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Approximately what fraction of flagged transactions are fraudulent?",
+        "options": [
+          { "label": "A", "text": "90%" },
+          { "label": "B", "text": "15.5%" },
+          { "label": "C", "text": "2%" },
+          { "label": "D", "text": "10%" }
+        ],
+        "answers": ["B"],
+        "explanation": "Precision=180/(180+980)=15.52%.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 24,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which findings or operational decisions follow from this batch?",
+        "options": [
+          { "label": "A", "text": "The alert queue has 1,160 transactions" },
+          { "label": "B", "text": "Twenty fraudulent transactions were missed" },
+          { "label": "C", "text": "Capacity planning should consider false alerts as well as true alerts" },
+          { "label": "D", "text": "A 90% sensitivity means 90% of alerts are fraud" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Alerts=180+980; FN=200-180; low prevalence reduces precision.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 25,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "If the false-positive rate falls to 5% with sensitivity unchanged, what is the new alert count?",
+        "options": [
+          { "label": "A", "text": "690" },
+          { "label": "B", "text": "1,160" },
+          { "label": "C", "text": "980" },
+          { "label": "D", "text": "670" }
+        ],
+        "answers": ["D"],
+        "explanation": "TP remains180 and FP becomes .05*9800=490, so 670 alerts.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 26,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "How many fraudulent transactions are missed by the original monitor?",
+        "options": [
+          { "label": "A", "text": "180" },
+          { "label": "B", "text": "200" },
+          { "label": "C", "text": "10" },
+          { "label": "D", "text": "20" }
+        ],
+        "answers": ["D"],
+        "explanation": "There are 200 frauds, 180 flagged, so 20 false negatives.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 27,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "How many legitimate transactions are correctly left unflagged?",
+        "options": [
+          { "label": "A", "text": "9,000" },
+          { "label": "B", "text": "8,820" },
+          { "label": "C", "text": "9,800" },
+          { "label": "D", "text": "9,620" }
+        ],
+        "answers": ["B"],
+        "explanation": "TN=9,800 legitimate-980 false positives=8,820.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 28,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "What is the monitor's specificity for legitimate transactions?",
+        "options": [
+          { "label": "A", "text": "0.90" },
+          { "label": "B", "text": "0.98" },
+          { "label": "C", "text": "0.10" },
+          { "label": "D", "text": "0.80" }
+        ],
+        "answers": ["A"],
+        "explanation": "Specificity=TN/(TN+FP)=8,820/9,800=0.90.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 29,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which calculations correctly use the stated transaction counts?",
+        "options": [
+          { "label": "A", "text": "P(fraud given flagged)=180/1,160" },
+          { "label": "B", "text": "P(flagged given fraud)=180/200" },
+          { "label": "C", "text": "P(fraud given flagged)=90%" },
+          { "label": "D", "text": "P(fraud and flagged)=180/10,000" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Distinguish joint, conditional-on-fraud and conditional-on-alert probabilities.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 30,
+        "caseOrder": 10,
+        "questionType": "MCSA",
+        "statement": "Approximately what is the probability that an unflagged transaction is legitimate?",
+        "options": [
+          { "label": "A", "text": "99.8%" },
+          { "label": "B", "text": "84.5%" },
+          { "label": "C", "text": "90%" },
+          { "label": "D", "text": "95%" }
+        ],
+        "answers": ["A"],
+        "explanation": "NPV=8,820/(8,820+20)=0.9977, or about 99.8%.",
+        "sourcePage": 7
+      }
+    ]
+  },
+  {
+    "caseNumber": 4,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": "DIFFICULT",
+    "title": "Reliability and latency of a replicated payment service",
+    "description": "Three independent service replicas each have probability 0.9 of being available during a request. The payment workflow succeeds if at least two are available. Conditional on reaching an available replica, a response time T follows an exponential distribution with mean 4 ms. A simulation estimates the workflow availability with 10,000 independent runs. Treat the stated assumptions as the model, not as guarantees about production behavior.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 8,
+    "questions": [
+      {
+        "originalNumber": 31,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "What is the modeled probability that the workflow is available?",
+        "options": [
+          { "label": "A", "text": "0.729" },
+          { "label": "B", "text": "0.900" },
+          { "label": "C", "text": "0.972" },
+          { "label": "D", "text": "0.999" }
+        ],
+        "answers": ["C"],
+        "explanation": "At least two up: 3*(.9^2)*.1+.9^3=.972.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 32,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "What is the probability that all three replicas fail simultaneously?",
+        "options": [
+          { "label": "A", "text": "0.01" },
+          { "label": "B", "text": "0.028" },
+          { "label": "C", "text": "0.001" },
+          { "label": "D", "text": "0.1" }
+        ],
+        "answers": ["C"],
+        "explanation": "Independent failure probability=.1^3=.001.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 33,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Approximately what is P(T>8 ms) under the exponential model?",
+        "options": [
+          { "label": "A", "text": "0.1353" },
+          { "label": "B", "text": "0.3679" },
+          { "label": "C", "text": "0.0183" },
+          { "label": "D", "text": "0.8647" }
+        ],
+        "answers": ["A"],
+        "explanation": "The exponential tail is exp(-8/4)=exp(-2)=.1353.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 34,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which assumptions must be challenged before trusting the reliability estimate in production?",
+        "options": [
+          { "label": "A", "text": "Failure events may be correlated" },
+          { "label": "B", "text": "Independence proves there can never be a common-cause outage" },
+          { "label": "C", "text": "Replicas may share a power source or dependency" },
+          { "label": "D", "text": "The simulated traffic mix may differ from live traffic" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Shared infrastructure can invalidate independent identical failure assumptions.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 35,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Using the model probability 0.972 and 10,000 independent simulated runs, approximate standard error of the estimated availability.",
+        "options": [
+          { "label": "A", "text": "0.165" },
+          { "label": "B", "text": "0.00165" },
+          { "label": "C", "text": "0.00017" },
+          { "label": "D", "text": "0.0165" }
+        ],
+        "answers": ["B"],
+        "explanation": "sqrt(.972*.028/10000) is about .00165.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 36,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "What is the probability that exactly two replicas are available?",
+        "options": [
+          { "label": "A", "text": "0.729" },
+          { "label": "B", "text": "0.972" },
+          { "label": "C", "text": "0.243" },
+          { "label": "D", "text": "0.027" }
+        ],
+        "answers": ["C"],
+        "explanation": "Choose the failed replica in 3 ways: 3*.9^2*.1=.243.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 37,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "What is the probability that all three replicas are available?",
+        "options": [
+          { "label": "A", "text": "0.729" },
+          { "label": "B", "text": "0.972" },
+          { "label": "C", "text": "0.243" },
+          { "label": "D", "text": "0.001" }
+        ],
+        "answers": ["A"],
+        "explanation": "Independent availability=.9^3=.729.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 38,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "What is the expected number of available replicas during a request?",
+        "options": [
+          { "label": "A", "text": "0.9" },
+          { "label": "B", "text": "2.7" },
+          { "label": "C", "text": "3.0" },
+          { "label": "D", "text": "1.8" }
+        ],
+        "answers": ["B"],
+        "explanation": "Sum of three availability indicators has mean 3*.9=2.7.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 39,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which statements about the availability estimate are justified by the stated model?",
+        "options": [
+          { "label": "A", "text": "A 10,000-run Monte Carlo estimate is subject to random sampling error" },
+          { "label": "B", "text": "Probability of workflow failure is 0.028" },
+          { "label": "C", "text": "Independent replicas guarantee availability 1.0" },
+          { "label": "D", "text": "Exactly two replicas up still supports a successful request" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Workflow failure=1-.972=.028; simulation is an estimate, not a guarantee.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 40,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which uses of the exponential latency model are valid?",
+        "options": [
+          { "label": "A", "text": "P(T>8 ms) must equal zero because mean latency is 4 ms" },
+          { "label": "B", "text": "P(T>8 ms)=exp(-2)" },
+          { "label": "C", "text": "Mean latency is 4 ms under the model" },
+          { "label": "D", "text": "Its rate is 1/4 per ms" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "An exponential with mean4 has rate.25 and a nonzero upper tail.",
+        "sourcePage": 9
+      }
+    ]
+  },
+  {
+    "caseNumber": 5,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "MODERATE",
+    "title": "Securing a software update channel",
+    "description": "An industrial-device company sends firmware updates over the Internet. The update file is encrypted with AES-GCM, and the server signs its SHA-256 digest with a private signing key. Devices receive the signing public key through a trusted installation process. The update endpoint uses TLS and verifies certificates. The update version is included in authenticated metadata to prevent accidentally installing an older release.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 10,
+    "questions": [
+      {
+        "originalNumber": 41,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which party can verify the update signature without knowing the signing private key?",
+        "options": [
+          { "label": "A", "text": "Only the company employee who wrote the code" },
+          { "label": "B", "text": "Only a network router" },
+          { "label": "C", "text": "Any device holding the trusted signing public key" },
+          { "label": "D", "text": "Only the endpoint holding the AES key" }
+        ],
+        "answers": ["C"],
+        "explanation": "A public verification key checks a signature created with the private key.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 42,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "What must the sender avoid when encrypting two files under the same AES-GCM key?",
+        "options": [
+          { "label": "A", "text": "Reusing a nonce" },
+          { "label": "B", "text": "Using different file sizes" },
+          { "label": "C", "text": "Signing a digest" },
+          { "label": "D", "text": "Using an authenticated header" }
+        ],
+        "answers": ["A"],
+        "explanation": "Nonce reuse under one GCM key can break security.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 43,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "If the file is altered after signing, what should ordinary signature verification do?",
+        "options": [
+          { "label": "A", "text": "Reveal the AES private key" },
+          { "label": "B", "text": "Automatically recover the original file" },
+          { "label": "C", "text": "Fail for the altered digest" },
+          { "label": "D", "text": "Accept if file size is unchanged" }
+        ],
+        "answers": ["C"],
+        "explanation": "A changed file digest no longer matches the signed digest, barring a break of the hash/signature.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 44,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which checks protect the receiving device against impersonation or rollback?",
+        "options": [
+          { "label": "A", "text": "Trust every update from an IP address once a checksum matches" },
+          { "label": "B", "text": "Verify the firmware signature against the installed trusted key" },
+          { "label": "C", "text": "Validate TLS certificate hostname and trust chain" },
+          { "label": "D", "text": "Reject a signed but older version when rollback is prohibited" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Server identity, signed content and authenticated version counter distinct threats.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 45,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Why is publishing only a SHA-256 digest alongside a file insufficient to authenticate its origin?",
+        "options": [
+          { "label": "A", "text": "SHA-256 is an encryption algorithm" },
+          { "label": "B", "text": "A digest cannot detect any accidental corruption" },
+          { "label": "C", "text": "The digest reveals the private signing key" },
+          { "label": "D", "text": "An attacker can replace both the file and its unkeyed digest" }
+        ],
+        "answers": ["D"],
+        "explanation": "An unkeyed digest provides no authentication when attacker controls both values.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 46,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "Which property is provided by AES-GCM when decryption accepts its authentication tag?",
+        "options": [
+          { "label": "A", "text": "Guaranteed prevention of any older signed update" },
+          { "label": "B", "text": "Proof that the vendor's signing key is uncompromised" },
+          { "label": "C", "text": "Only an error-detecting checksum without a key" },
+          { "label": "D", "text": "Confidentiality plus integrity of encrypted data" }
+        ],
+        "answers": ["D"],
+        "explanation": "Authenticated encryption protects encrypted payload integrity and confidentiality under its assumptions.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 47,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "Why should the device retain a trusted verification key or trust anchor across update checks?",
+        "options": [
+          { "label": "A", "text": "So the payload is always compressed" },
+          { "label": "B", "text": "So IPv4 routing becomes unnecessary" },
+          { "label": "C", "text": "So it can reject signatures from unknown keys" },
+          { "label": "D", "text": "So AES keys need no rotation" }
+        ],
+        "answers": ["C"],
+        "explanation": "Authenticating a signature requires a trusted verification key.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 48,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "If a network adversary changes the ciphertext but cannot create a valid AES-GCM tag, what is the correct device behavior?",
+        "options": [
+          { "label": "A", "text": "Disable the signature check" },
+          { "label": "B", "text": "Reject the modified encrypted update" },
+          { "label": "C", "text": "Silently repair arbitrary modified bytes" },
+          { "label": "D", "text": "Install the altered data if its filename matches" }
+        ],
+        "answers": ["B"],
+        "explanation": "Authenticated decryption must fail on tag mismatch.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 49,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which components address distinct risks in this update channel?",
+        "options": [
+          { "label": "A", "text": "A locally enforced minimum version protects against signed rollback" },
+          { "label": "B", "text": "Firmware signatures authenticate the released artifact" },
+          { "label": "C", "text": "TLS certificate checks authenticate the intended server endpoint" },
+          { "label": "D", "text": "A public SHA-256 digest alone proves vendor identity" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Connection identity, artifact signature and version policy address different threats.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 50,
+        "caseOrder": 10,
+        "questionType": "MCSA",
+        "statement": "If an attacker replaces both the file and a separately posted, unkeyed SHA-256 checksum, which mechanism still helps establish vendor origin?",
+        "options": [
+          { "label": "A", "text": "A valid signature under the trusted signing key" },
+          { "label": "B", "text": "The file's unchanged extension" },
+          { "label": "C", "text": "Matching the attacker-controlled checksum" },
+          { "label": "D", "text": "The download server's IP address alone" }
+        ],
+        "answers": ["A"],
+        "explanation": "The attacker cannot forge a signature without the signing private key.",
+        "sourcePage": 11
+      }
+    ]
+  },
+  {
+    "caseNumber": 6,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "DIFFICULT",
+    "title": "Incident response after credential and key exposure",
+    "description": "A cloud analytics service finds a server signing-key copy in a public build log. Investigators also discover two archived AES-GCM records encrypted under one key with the same 96-bit nonce. A training exercise uses toy RSA primes p=11 and q=17 with public exponent e=7 to demonstrate the arithmetic; production keys are separate and much larger. The service authenticates incoming requests using a timestamp and server-side nonce cache.",
+    "sourcePdf": "Last_Practice_Sheet_Semester_V.pdf",
+    "sourcePage": 12,
+    "questions": [
+      {
+        "originalNumber": 51,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "For the toy RSA exercise, what is n?",
+        "options": [
+          { "label": "A", "text": "28" },
+          { "label": "B", "text": "1,024" },
+          { "label": "C", "text": "160" },
+          { "label": "D", "text": "187" }
+        ],
+        "answers": ["D"],
+        "explanation": "n=p*q=11*17=187.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 52,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "For the toy RSA exercise, what is Euler's phi(n)?",
+        "options": [
+          { "label": "A", "text": "187" },
+          { "label": "B", "text": "170" },
+          { "label": "C", "text": "27" },
+          { "label": "D", "text": "160" }
+        ],
+        "answers": ["D"],
+        "explanation": "phi=(11-1)*(17-1)=160.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 53,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which value of d satisfies e*d congruent to 1 modulo phi(n)?",
+        "options": [
+          { "label": "A", "text": "21" },
+          { "label": "B", "text": "23" },
+          { "label": "C", "text": "7" },
+          { "label": "D", "text": "160" }
+        ],
+        "answers": ["B"],
+        "explanation": "7*23=161, which is 1 modulo 160.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 54,
+        "caseOrder": 4,
+        "questionType": "MCMA",
+        "statement": "Which steps follow from the exposed production signing key?",
+        "options": [
+          { "label": "A", "text": "Investigate whether unauthorized artifacts were signed" },
+          { "label": "B", "text": "Re-establish trust in the replacement signing key for clients" },
+          { "label": "C", "text": "Assume old signatures are safe simply because a new key exists" },
+          { "label": "D", "text": "Rotate and revoke affected credentials where applicable" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Key compromise demands rotation, scope assessment and trusted distribution.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 55,
+        "caseOrder": 5,
+        "questionType": "MCMA",
+        "statement": "Which statements about the duplicated AES-GCM nonce and request replay defense are sound?",
+        "options": [
+          { "label": "A", "text": "Replacing a compromised GCM key and re-encrypting affected sensitive records may be warranted" },
+          { "label": "B", "text": "GCM nonce reuse under one key can expose confidentiality or integrity" },
+          { "label": "C", "text": "Changing only an unkeyed file name repairs prior nonce reuse" },
+          { "label": "D", "text": "A timestamp plus server-checked nonce can reject reused requests" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "GCM nonce reuse is serious; freshness checks and key replacement address separate risks.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 56,
+        "caseOrder": 6,
+        "questionType": "MCSA",
+        "statement": "For toy RSA p=11 and q=17 with e=7, what is ciphertext c for message m=2 using c=m^e mod n?",
+        "options": [
+          { "label": "A", "text": "161" },
+          { "label": "B", "text": "23" },
+          { "label": "C", "text": "128" },
+          { "label": "D", "text": "2" }
+        ],
+        "answers": ["C"],
+        "explanation": "c=2^7 mod187=128.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 57,
+        "caseOrder": 7,
+        "questionType": "MCSA",
+        "statement": "What is gcd(e,phi(n)) for the toy RSA values?",
+        "options": [
+          { "label": "A", "text": "1" },
+          { "label": "B", "text": "7" },
+          { "label": "C", "text": "23" },
+          { "label": "D", "text": "2" }
+        ],
+        "answers": ["A"],
+        "explanation": "gcd(7,160)=1, so the inverse exponent exists.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 58,
+        "caseOrder": 8,
+        "questionType": "MCSA",
+        "statement": "If a single request arrives twice with the same authenticated nonce, which server behavior supports replay defense?",
+        "options": [
+          { "label": "A", "text": "Reject the second request after recording the nonce" },
+          { "label": "B", "text": "Disable time validation permanently" },
+          { "label": "C", "text": "Always process both if their signatures are valid" },
+          { "label": "D", "text": "Use only the request filename as the uniqueness check" }
+        ],
+        "answers": ["A"],
+        "explanation": "Server-side nonce tracking rejects an already-seen authenticated request.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 59,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which claims about the toy RSA calculation are correct?",
+        "options": [
+          { "label": "A", "text": "Knowing public exponent e alone reveals every production private key" },
+          { "label": "B", "text": "Toy primes are unsuitable for production security" },
+          { "label": "C", "text": "The private exponent d=23 obeys 7d congruent to 1 modulo 160" },
+          { "label": "D", "text": "The public modulus n is 187" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "The arithmetic is correct, but tiny primes provide no real security.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 60,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which incident facts require distinct responses?",
+        "options": [
+          { "label": "A", "text": "Changing the request URL alone repairs prior cryptographic exposure" },
+          { "label": "B", "text": "Exposure of the private signing key calls for revocation or key replacement as appropriate" },
+          { "label": "C", "text": "A timestamp/nonce freshness mechanism addresses replay, not leaked signing keys" },
+          { "label": "D", "text": "GCM nonce reuse needs investigation of affected ciphertexts" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Signing-key compromise, nonce misuse and replay are separate failure modes.",
+        "sourcePage": 13
+      }
+    ]
+  }
+]

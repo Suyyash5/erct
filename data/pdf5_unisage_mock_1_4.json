@@ -1,0 +1,716 @@
+[
+  {
+    "caseNumber": 38,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": "DIFFICULT",
+    "title": "Payment Gateway Re-Architecture, Token Validation and Settlement Throughput",
+    "description": "Aureus Pay runs merchant settlement on a single Django 4.2 deployable backed by one PostgreSQL 16 schema; the orders table holds 94 million rows and a reporting query filtering on (status, settled_at) performs a sequential scan. The architecture group proposes three independently deployable services, with use case diagrams for onboarding, a class diagram for the ledger aggregate, a sequence diagram for settlement and a state machine over the batch lifecycle (received, authorised, settled, reversed). A deployment diagram places the services across three availability zones. The design note records p50 settlement latency of 180 ms; the load-test report of 14 November records p50 of 180 ms but p99 of 1,840 ms at 240 concurrent sessions, and the design note states no concurrency level at all.\n\nPartner requests carry a bearer token signed with HS256 under a key shared by the settlement service and the reporting service. The security standard mandates a 900-second token lifetime; the deployed value is 86,400 seconds, changed during an incident on 3 September and never reverted, and no revocation list exists. A supplier certificate presents RSA-3072 while the integration runbook specifies RSA-2048 for the same endpoint. TLS 1.3 terminates at the load balancer and is re-established to the backend. Merchant secrets are stored as salted SHA-256 digests, except one legacy table holding them under a column named secret_plain.\n\nEach settlement call fans out to three internal dependencies and succeeds only if all three respond; each responds successfully with probability 0.99 under normal load. The capacity note claims the composed path is \"about 99 per cent reliable\". The token parser is specified by a regular grammar over a fixed header alphabet, while the nested JSON claims body is parsed by a separate component. The chief architect wants the design frozen until 31 January; the security lead requires a revised threat model before any partner is onboarded.",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 2,
+    "questions": [
+      {
+        "originalNumber": 1,
+        "caseOrder": 1,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 1): The reporting query filters the 94-million-row orders table on (status, settled_at) and performs a sequential scan. Which remediation is most defensible?",
+        "options": [
+          { "label": "A", "text": "Create a composite index on (status, settled_at) so the predicate is satisfied by an index scan, then confirm from the execution plan that the planner actually selects it rather than assuming the index is used." },
+          { "label": "B", "text": "Increase the connection pool and add read replicas so that the sequential scan is executed concurrently across more sessions and completes within the reporting window." },
+          { "label": "C", "text": "Raise the reporting threshold so fewer rows qualify, and move the aggregation to the client so the database no longer evaluates the predicate at all." },
+          { "label": "D", "text": "Partition the orders table by availability zone and rely on the planner to eliminate partitions, without indexing either column in the predicate." }
+        ],
+        "answers": ["A"],
+        "explanation": "A sequential scan on a selective two-column predicate indicates a missing composite index; the fix is the index plus verification from the execution plan. Adding sessions parallelises the same full scan, raising the threshold changes what the report means, and zone partitioning does not align with a (status, settled_at) predicate.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 2,
+        "caseOrder": 2,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 1): The design note records p50 of 180 ms with no concurrency stated, while the 14 November load test records p50 180 ms and p99 1,840 ms at 240 concurrent sessions. Which conclusions are warranted?",
+        "options": [
+          { "label": "A", "text": "The two p50 figures agree, so the apparent conflict concerns the tail rather than the median, and the design note is silent on the tail entirely." },
+          { "label": "B", "text": "A p99 of 1,840 ms against a p50 of 180 ms indicates a strongly right-skewed latency distribution, so a median-only target does not bound the experience of the slowest requests." },
+          { "label": "C", "text": "The design note's figure cannot be compared with any later measurement until the concurrency level it assumes is stated, because latency percentiles are properties of a stated load." },
+          { "label": "D", "text": "The design note and the load test are irreconcilable, so the arithmetic mean of 180 ms and 1,840 ms should be adopted as the planning figure for settlement latency." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "The medians agree and the disagreement is about the unreported tail; a tenfold p50-to-p99 ratio indicates heavy skew, and an unstated concurrency level makes the design figure uninterpretable. Averaging a median with a 99th percentile combines two different statistics into a number that describes neither.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 3,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 1): The token is signed with HS256 under a key shared by the settlement service and the reporting service. What is the principal consequence?",
+        "options": [
+          { "label": "A", "text": "The reporting service holds the same key used to sign tokens, so it can mint credentials as well as verify them, and moving to an asymmetric algorithm would let it verify with a public key while only the issuer signs." },
+          { "label": "B", "text": "The reporting service cannot verify tokens locally and must call the settlement service on every request, which is the latency cost that the shared key was introduced to avoid." },
+          { "label": "C", "text": "HS256 cannot protect a token containing nested JSON claims, so the claims body must be re-signed by each service that reads it." },
+          { "label": "D", "text": "Sharing the key prevents the token lifetime from being enforced, because expiry is evaluated using the signing key rather than the system clock." }
+        ],
+        "answers": ["A"],
+        "explanation": "In a symmetric scheme the verification key is the signing key, so every verifier becomes a potential issuer. Asymmetric signing separates the two capabilities. Local verification is possible with a shared key, HS256 is indifferent to claim structure, and expiry is evaluated against the clock.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 4,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 1): The standard mandates a 900-second token lifetime, the deployed value is 86,400 seconds, the change was made during the 3 September incident and never reverted, and no revocation list exists. Which conclusions follow?",
+        "options": [
+          { "label": "A", "text": "With no revocation path the lifetime is the only bound on exposure, so a stolen token remains usable for up to 24 hours rather than 15 minutes." },
+          { "label": "B", "text": "Removing a partner's access does not take effect until that partner's outstanding tokens expire, which is a direct operational consequence of the deployed value." },
+          { "label": "C", "text": "An incident change that was never reverted indicates a gap in change management, so the deployed value reflects an unreviewed decision rather than an amended standard." },
+          { "label": "D", "text": "Because the token is cryptographically signed, the extended lifetime does not increase exposure, as a signed token cannot be replayed by a third party." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Without revocation, lifetime alone bounds exposure, delays access removal, and the unreverted change points to a process failure. A signature proves the token was issued legitimately, which is exactly the property an attacker benefits from after stealing it.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 5,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 2): Each settlement call fans out to three internal dependencies and succeeds only if all three respond, each responding successfully with probability 0.99. What is the composed success probability, and what does it say about the capacity note?",
+        "options": [
+          { "label": "A", "text": "Approximately 0.970, so the capacity note's claim of about 99 per cent describes a single dependency rather than the composed path and overstates end-to-end reliability." },
+          { "label": "B", "text": "Approximately 0.990, so the capacity note is correct because the dependencies are identical and identical components do not compound." },
+          { "label": "C", "text": "Approximately 0.999, so the capacity note understates reliability because independent dependencies provide mutual redundancy." },
+          { "label": "D", "text": "Approximately 0.030, so the capacity note is wrong because the three failure probabilities add rather than multiply." }
+        ],
+        "answers": ["A"],
+        "explanation": "Dependencies in series multiply: 0.99 cubed is 0.970299. The note quotes a component figure as if it were the system figure. Series dependencies compound downward rather than providing redundancy, and failure probabilities do not simply add.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 6,
+        "caseOrder": 6,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 2): The supplier certificate presents RSA-3072 while the integration runbook specifies RSA-2048 for the same endpoint. Which responses are appropriate?",
+        "options": [
+          { "label": "A", "text": "Read the certificate actually presented by the live endpoint, since neither document is evidence of the key currently in use and the endpoint itself is the ground truth." },
+          { "label": "B", "text": "Record the key size as unresolved in the threat model until it is observed directly, rather than selecting whichever document is more convenient to the review." },
+          { "label": "C", "text": "Note that RSA-3072 offers a greater margin against classical factoring than RSA-2048, so the discrepancy matters to the security assessment rather than being merely clerical." },
+          { "label": "D", "text": "Treat the documentation conflict as proof that the endpoint is misconfigured and schedule an immediate certificate replacement before any further assessment." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "The live endpoint settles the question, the item stays open until observed, and the two sizes genuinely differ in margin. A documentation conflict is not itself evidence of misconfiguration, which the fourth option asserts without observation.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 7,
+        "caseOrder": 7,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 2): One legacy table stores merchant secrets under a column named secret_plain while all others hold salted SHA-256 digests. What does the legacy storage specifically expose?",
+        "options": [
+          { "label": "A", "text": "Anyone with read access to that table recovers usable secrets directly, whereas a salted digest would require the attacker to invert a one-way function, so the exposure is equivalent to holding the secrets themselves." },
+          { "label": "B", "text": "Only the ability to verify a submitted secret, which is the same guarantee that a salted digest provides, so the two storage forms are operationally equivalent." },
+          { "label": "C", "text": "A performance penalty on authentication, because comparing a stored plaintext value is slower than recomputing and comparing a SHA-256 digest." },
+          { "label": "D", "text": "Nothing beyond the hashed tables, because the salt applied elsewhere in the schema is also applied to that column by the database by default." }
+        ],
+        "answers": ["A"],
+        "explanation": "The purpose of one-way storage is that a database disclosure yields no usable credentials; reversible storage removes that property, so read access equals possession. The other options misdescribe verification, performance and salting.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 8,
+        "caseOrder": 8,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 2): TLS 1.3 terminates at the load balancer and is re-established to the backend, and an audit observes that request volume and timing remain visible to an on-path observer. Which statements are supported?",
+        "options": [
+          { "label": "A", "text": "Termination means plaintext exists at the load balancer, so that device sits inside the trust boundary and must be protected to the standard of the data it handles." },
+          { "label": "B", "text": "Encrypting message contents does not conceal metadata such as volume, timing and endpoint identity, so the audit observation describes a genuine residual exposure." },
+          { "label": "C", "text": "Countermeasures for traffic analysis are padding, batching or constant-rate transmission, which address observable shape rather than content confidentiality." },
+          { "label": "D", "text": "Re-establishing TLS to the backend removes the residual exposure, because the observer then sees two encrypted segments instead of one plaintext segment." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Termination creates a plaintext point inside the trust boundary, content encryption leaves metadata exposed, and traffic analysis is countered by shaping. Re-encrypting the second hop protects that hop but does nothing about observable volume and timing.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 9,
+        "caseOrder": 9,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 3): The token header is specified by a regular grammar over a fixed alphabet while the nested JSON claims body is parsed by a separate component. Why is that separation well founded?",
+        "options": [
+          { "label": "A", "text": "A fixed header format with no nesting is a regular language recognisable by a finite automaton, whereas arbitrarily nested JSON requires unbounded matching of delimiters and therefore a context-free grammar with a pushdown recogniser." },
+          { "label": "B", "text": "JSON is a regular language, so the separation is an optimisation that reduces parser size without changing the class of language either component recognises." },
+          { "label": "C", "text": "The header requires a pushdown automaton because it carries a signature, while the claims body is regular because its keys are drawn from a fixed set." },
+          { "label": "D", "text": "Both components recognise context-free languages, and the separation exists only so that the signature can be verified before the claims are read." }
+        ],
+        "answers": ["A"],
+        "explanation": "Nested structure to arbitrary depth demands unbounded counting, placing JSON outside the regular class, while a flat fixed-format header stays inside it. This is the standard reason tokenising and parsing are separated in practice.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 10,
+        "caseOrder": 10,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 3): The class diagram labels the reconciliation component stateless while the deployment diagram binds it to a persistent volume. Which responses are appropriate?",
+        "options": [
+          { "label": "A", "text": "Determine what the volume actually holds, since working state and append-only logs have different implications for whether instances may be restarted or scaled independently." },
+          { "label": "B", "text": "Record the contradiction in the design set so that the horizontal-scaling assumption is not inherited by the three-service decomposition without examination." },
+          { "label": "C", "text": "Reconcile the two diagrams before deployment, because a component that retains state between requests cannot be scaled on the assumption that any instance may serve any request." },
+          { "label": "D", "text": "Treat the class diagram as authoritative on the grounds that logical models always take precedence over deployment detail when the two disagree." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "What the volume holds decides the question, the contradiction belongs on the record, and the scaling assumption depends on the answer. Declaring either diagram automatically authoritative settles a factual question by convention rather than investigation.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 11,
+        "caseOrder": 11,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 3): Which UML artefact records the ordering of messages exchanged between the three services during a single settlement, as distinct from their structural relationships?",
+        "options": [
+          { "label": "A", "text": "A sequence diagram, which places the participating services along one axis and time along the other so that message ordering is explicit." },
+          { "label": "B", "text": "A communication diagram, which also shows the messages but arranges participants by structural link rather than along a time axis." },
+          { "label": "C", "text": "A deployment diagram, which maps the three services onto the availability zones that host them." },
+          { "label": "D", "text": "A state machine diagram, which models the batch lifecycle across received, authorised, settled and reversed." }
+        ],
+        "answers": ["A"],
+        "explanation": "Both sequence and communication diagrams show the same messages, but the question asks for message ordering, which is what a sequence diagram foregrounds. Deployment and state machine diagrams address placement and object lifecycle respectively.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 12,
+        "caseOrder": 12,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 3): Because the chief architect's freeze and the security lead's threat-model revision address different concerns, the two can be satisfied together by scoping the revision to the newly exposed partner integration path, leaving the remainder of the design frozen until 31 January. Is this assessment correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "A freeze controls scope while a threat model addresses newly created exposure, and the revision can be bounded to the partner path so that neither position has to be abandoned.",
+        "sourcePage": 6
+      }
+    ]
+  },
+  {
+    "caseNumber": 39,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": "DIFFICULT",
+    "title": "Cluster Reliability Study, Failure Sampling and Pre-Publication Review",
+    "description": "A computing department is preparing a study of its 120-node research cluster (96 compute, 16 storage, 8 login) scheduled by Slurm 23.11, for a venue closing 31 January, and will also use it to justify a hardware refresh. The 2025 operations log records 208 unplanned node failures over 52 weeks, a mean of 4 per week; failures are modelled as independent events at a constant rate, with weekly counts Poisson and inter-failure times exponential. The storage tier runs two controllers in active-active so the tier serves if at least one is up, each independently available with probability 0.9. A procurement note of 8 December calls the pair \"essentially total\" availability; a third document records single-controller availability of 0.95 and its provenance cannot be traced.\n\nThe scheduler log classifies each failure into one of four causes (thermal, PSU, NIC, disk). Across 2025 the four were close to uniform; in Q4 the thermal cause alone accounts for 82 per cent. The team will report the entropy of each distribution. Where closed forms are awkward, total semester downtime is estimated by Monte-Carlo over 50,000 runs, drawing from a linear congruential generator of modulus 2^31 - 1 seeded once per run, with exponential inter-failure times produced by inverse transform.\n\nTelemetry is collected over an internal HTTPS endpoint on port 8443 authenticated by an X.509 client certificate with an RSA-2048 key; the collector's private key is stored unencrypted on a share readable by all 23 members of the group, and the deployment note states rotation is \"handled by the platform\" without naming a procedure or interval.\n\nThe collector is modelled with a class diagram over node, failure event and maintenance window, a state machine across healthy, degraded, failed and recovered, and a component diagram separating ingest, store and report. Two prior studies disagree on whether failures cluster in time; the draft cites only the one agreeing with the hypothesis. A co-author proposes reporting only the semester with the strongest refresh case, a student reused a figure from an internal report without attribution, and the dataset behind the second prior study is not public.",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 7,
+    "questions": [
+      {
+        "originalNumber": 13,
+        "caseOrder": 1,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 4): Weekly failure counts are modelled as Poisson with a mean of 4 per week. What is the probability of exactly 2 failures in a given week, and what does the model assert?",
+        "options": [
+          { "label": "A", "text": "Approximately 0.147, and the model asserts a mean rate rather than a fixed outcome, so weeks with counts other than 4 are expected rather than anomalous." },
+          { "label": "B", "text": "Approximately 0.147, and the model asserts that exactly 4 failures occur each week with deviations attributable to measurement error in the operations log." },
+          { "label": "C", "text": "Approximately 0.090, and the model asserts that failure counts are continuous rather than integer-valued over the one-week interval." },
+          { "label": "D", "text": "Approximately 0.195, and the model asserts that failures are dependent, since one node failing raises the probability that another fails in the same week." }
+        ],
+        "answers": ["A"],
+        "explanation": "P(X=2) = (4 squared times e to the minus 4) divided by 2 factorial, which is 16 times 0.018316 divided by 2, giving 0.1465. Poisson specifies a mean rate for independent events; it neither fixes the count nor models dependence, and the counts remain integer-valued.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 14,
+        "caseOrder": 2,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 4): The two storage controllers remain available if at least one is serving, each independently available with probability 0.9. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "The pair is unavailable only when both fail, so availability is one minus 0.1 times 0.1, that is 0.99, which the procurement note's qualitative claim neither states nor supports." },
+          { "label": "B", "text": "The untraceable 0.95 single-controller figure should be excluded from the calculation until its provenance is established, rather than blended with the traceable 0.9." },
+          { "label": "C", "text": "The computed availability should be reported together with the single-controller assumption it rests on, so the figure can be recomputed if that assumption is later revised." },
+          { "label": "D", "text": "The 0.9 and 0.95 figures should be averaged to 0.925 and the pair availability computed from that value to reconcile the two documents." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "A parallel pair fails only if both fail, giving 0.99; an untraceable input is excluded, and the stated assumption travels with the result. Averaging a traceable figure with an untraceable one produces an input whose provenance is worse than either source.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 15,
+        "caseOrder": 3,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 4): Across 2025 the four failure causes were close to uniform; in the last quarter one cause accounts for 82 per cent. What happens to the entropy of the cause distribution, and why?",
+        "options": [
+          { "label": "A", "text": "It falls from 2 bits toward a lower value, because entropy is maximised by the uniform distribution over a fixed number of outcomes and concentration of probability makes the cause more predictable." },
+          { "label": "B", "text": "It rises above 2 bits, because one cause dominating introduces additional structure that increases the information content of each observation." },
+          { "label": "C", "text": "It remains at 2 bits, because entropy depends on the number of distinct causes and four causes are observed in both periods." },
+          { "label": "D", "text": "It becomes undefined, because the entropy of a discrete distribution requires all outcomes to be equally likely." }
+        ],
+        "answers": ["A"],
+        "explanation": "For four equally likely outcomes entropy is log base 2 of 4, which is 2 bits, the maximum over four categories. Concentrating 82 per cent on one cause reduces average uncertainty and therefore entropy. Entropy is defined for any valid distribution.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 16,
+        "caseOrder": 4,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 4): Which statements about the Monte-Carlo estimate of semester downtime over 50,000 runs are correct?",
+        "options": [
+          { "label": "A", "text": "The sample mean converges toward the true expected value as the number of runs grows, which is the Law of Large Numbers and the basis for treating the estimate as meaningful." },
+          { "label": "B", "text": "Seeding the linear congruential generator once per run makes each run reproducible, so a reported figure can be regenerated during review rather than merely asserted." },
+          { "label": "C", "text": "Inverse transform is applicable to the exponential inter-failure times because the exponential has a closed-form inverse cumulative distribution function." },
+          { "label": "D", "text": "Because a linear congruential generator is deterministic rather than truly random, estimates derived from it cannot be reported in a peer-reviewed study." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Convergence rests on the Law of Large Numbers, per-run seeding supports reproducibility, and the exponential has a convenient inverse CDF. Determinism is treated as a benefit in simulation work because it makes results reproducible.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 17,
+        "caseOrder": 5,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 5): The collector's private key is stored on a share readable by all members of the research group. What does this specifically defeat?",
+        "options": [
+          { "label": "A", "text": "The binding between the certificate and a single authenticated collector, since any group member can present the client certificate and be accepted as the collector by the telemetry endpoint." },
+          { "label": "B", "text": "The confidentiality of telemetry in transit, since a readable private key causes the HTTPS session to fall back to an unencrypted channel." },
+          { "label": "C", "text": "The integrity of stored telemetry, since the private key is also used to compute the digests under which failure events are recorded in the store." },
+          { "label": "D", "text": "Nothing, because a private key only becomes sensitive once it has been used to sign a certificate for an external party." }
+        ],
+        "answers": ["A"],
+        "explanation": "Client-certificate authentication rests on exclusive control of the private key; shared readability destroys that exclusivity, so the endpoint can no longer distinguish the collector from any group member. It does not disable encryption or govern stored-record integrity.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 18,
+        "caseOrder": 6,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 5): The deployment note states key rotation is 'handled by the platform' without naming a procedure or interval. Which responses are appropriate?",
+        "options": [
+          { "label": "A", "text": "Establish what the platform actually does and at what interval, then record it, because an unnamed mechanism cannot be relied on as a control in the study's threat model." },
+          { "label": "B", "text": "Treat the absence of a stated interval as an open item, since rotation that is never triggered is indistinguishable in effect from having no rotation at all." },
+          { "label": "C", "text": "Determine whether rotation can be performed at all while the private key is readable by the whole group, because rotating a key that remains broadly readable does not restore exclusivity." },
+          { "label": "D", "text": "Accept the statement as adequate, since platform-managed rotation is by definition more reliable than a procedure documented by the research group." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "An unnamed mechanism is not a control until it is established and recorded, an untriggered rotation achieves nothing, and rotation cannot restore exclusivity while the key stays readable. Platform management is not self-evidently reliable without knowing what it does.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 19,
+        "caseOrder": 7,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 5): Which UML artefact is appropriate for recording that a node passes through healthy, degraded, failed and recovered in response to events?",
+        "options": [
+          { "label": "A", "text": "A state machine diagram, which models the states one object occupies across its lifetime together with the events that cause transitions between them." },
+          { "label": "B", "text": "A class diagram, which models node, failure event and maintenance window as entities together with their structural relationships." },
+          { "label": "C", "text": "A component diagram, which separates ingest, store and report and shows the interfaces between them." },
+          { "label": "D", "text": "A sequence diagram, which shows the time-ordered messages exchanged when a single failure event is ingested." }
+        ],
+        "answers": ["A"],
+        "explanation": "A single object occupying a succession of named states in response to events is exactly what a state machine diagram captures. The other three address static structure, internal decomposition and interaction ordering.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 20,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 5): The draft cites only the prior study agreeing with the team's hypothesis, while a second study reaching the opposite conclusion is omitted. Which responses are required?",
+        "options": [
+          { "label": "A", "text": "Cite both studies and address the disagreement explicitly, since a literature review must represent the state of knowledge rather than the subset supporting the hypothesis." },
+          { "label": "B", "text": "Examine whether differences in cluster scale, workload or measurement window account for the conflicting conclusions, so the disagreement is explained rather than merely noted." },
+          { "label": "C", "text": "State which of the two conclusions the present study's design is better placed to test, and why, so the contribution is positioned against both." },
+          { "label": "D", "text": "Omit the disagreeing study on the grounds that a literature review should present a coherent position to the reader." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Both studies belong in the review, with an attempt to explain the disagreement and a statement of what the present design can settle. Omitting an inconvenient result is selective citation, a recognised research-integrity failure.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 21,
+        "caseOrder": 9,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 6): A co-author proposes reporting only the semester in which the hardware-refresh case is strongest. How should this be treated?",
+        "options": [
+          { "label": "A", "text": "As selective reporting, because the reporting window would be chosen by the strength of the conclusion it produces rather than by what the study set out to measure, so all observed periods should be reported with the variation discussed." },
+          { "label": "B", "text": "As acceptable, because the study's stated purpose includes justifying the hardware refresh and the strongest evidence for that purpose is the most relevant to report." },
+          { "label": "C", "text": "As a presentational choice without bearing on integrity, provided the omitted semesters are listed by name in a footnote without their data." },
+          { "label": "D", "text": "As acceptable provided the selected semester contains the largest number of observed failures, since the largest sample yields the most reliable estimate." }
+        ],
+        "answers": ["A"],
+        "explanation": "Choosing the window by the answer it yields is selective reporting; the remedy is to report all observed periods and discuss the variation. Naming the omitted periods without their data does not restore the evidence, and sample size does not license selection after the fact.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 22,
+        "caseOrder": 10,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 6): A student reused a figure from an internal report without attribution, believing internal documents need not be cited, and the dataset behind the second prior study is not public. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Reuse of material from an internal report still requires attribution, because plagiarism concerns the absence of credit rather than the publication status of the source." },
+          { "label": "B", "text": "Redrawing the figure would not remove the obligation to credit it, since the obligation attaches to the underlying work rather than to the particular rendering." },
+          { "label": "C", "text": "The second study's unavailable dataset limits independent reproduction and should be stated as such when the two prior studies are compared." },
+          { "label": "D", "text": "The unavailability of the second study's dataset is sufficient grounds to treat its opposing conclusion as unsupported and to exclude it from the review." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Attribution does not depend on publication status or on redrawing, and unavailable data is a stated limitation. It is not, however, evidence that the conclusion is wrong, which the fourth option asserts.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 23,
+        "caseOrder": 11,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 6): The inter-failure time is modelled as exponential with a mean rate of 4 per week. Which property follows, and what does it imply operationally?",
+        "options": [
+          { "label": "A", "text": "The distribution is memoryless with mean one quarter of a week, so the expected time to the next failure does not depend on how long the cluster has already run without one." },
+          { "label": "B", "text": "The distribution is memoryless with mean 4 weeks, so a long failure-free period makes an imminent failure more likely as the cluster approaches that mean." },
+          { "label": "C", "text": "The distribution has increasing hazard, so the probability of a failure in the next hour rises with the time since the last failure." },
+          { "label": "D", "text": "The distribution is symmetric about its mean, so failures are equally likely to occur earlier or later than one quarter of a week after the previous one." }
+        ],
+        "answers": ["A"],
+        "explanation": "An exponential with rate 4 per week has mean one quarter of a week and is memoryless, so elapsed failure-free time carries no information about the remaining wait. Memorylessness is precisely the absence of an increasing hazard, and the exponential is right-skewed rather than symmetric.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 24,
+        "caseOrder": 12,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 6): Chebyshev's inequality would let the team bound the probability that semester downtime deviates from its mean by more than a stated amount using only the mean and variance, without assuming the downtime distribution is normal. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "Chebyshev's inequality is distribution-free, requiring only a finite mean and variance, which is exactly its value when the distributional shape is unknown or evidently non-normal.",
+        "sourcePage": 11
+      }
+    ]
+  },
+  {
+    "caseNumber": 40,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": "DIFFICULT",
+    "title": "Workflow DSL Toolchain: Grammar Ambiguity, Termination Checking and Release Governance",
+    "description": "A vendor is building a toolchain for a workflow DSL used by operations teams. A lexical analyser specified by regular expressions is compiled to a DFA with 46 states, minimised from an NFA of 112 states by subset construction. A parser consumes a grammar of 38 productions permitting block nesting to arbitrary depth, and a static checker is specified to accept exactly those workflows that halt on every input. The specification document of 12 October asserts the checker can be implemented completely; an internal review note of 29 October asserts the opposite, and the matter is recorded as unresolved.\n\nAn engineer proposes extending the lexical stage to reject files whose braces are unbalanced, arguing malformed files would be caught earlier. The grammar is currently ambiguous for one construct: a conditional without an explicit terminator can attach to either of two enclosing blocks, and two prior language specifications disagree about which attachment is intended. Field telemetry shows 1,240 deployed workflow files, of which 37 contain the ambiguous construct.\n\nReleased toolchain artefacts are signed with Ed25519 and distributed over HTTPS; the release note states artefacts are \"verified on download\", although the installer checks only that the archive decompresses without error and performs no signature verification. The published checksum for release 2.4.0 is SHA-1, while 2.5.0 publishes SHA-256.\n\nThe toolchain is modelled with a class diagram in which an abstract node type declares an operation each concrete node implements differently, a state machine over the editor document across unparsed, parsed, checked and error, and a component diagram separating lexer, parser and checker. The design note records the parser component as reusable across products, although its only exposed interface returns a structure specific to this DSL. A conference submission claims the checker \"guarantees termination for all workflows\", and no evaluation against the 1,240 deployed files has been performed.",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 12,
+    "questions": [
+      {
+        "originalNumber": 25,
+        "caseOrder": 1,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 7): An engineer proposes extending the lexical stage, implemented as a 46-state DFA, to reject files whose braces are unbalanced. Why is the proposal unsound?",
+        "options": [
+          { "label": "A", "text": "Balanced nesting to arbitrary depth requires unbounded counting, which no fixed finite set of states can perform, so the check lies outside the class of languages a DFA recognises." },
+          { "label": "B", "text": "A DFA with 46 states is too small for the check, so the proposal would succeed only if the automaton were expanded to match the 112 states of the original NFA." },
+          { "label": "C", "text": "Lexical analysers cannot inspect delimiter characters, so the brace tokens are unavailable to the automaton at that stage of the pipeline." },
+          { "label": "D", "text": "Regular expressions cannot express alternation, so the two brace directions could not be distinguished by the lexical specification." }
+        ],
+        "answers": ["A"],
+        "explanation": "Unbounded nesting demands unbounded counting, placing the language outside the regular class irrespective of state count. This is the standard reason brace matching belongs in a context-free parser with a pushdown recogniser rather than in the lexer.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 26,
+        "caseOrder": 2,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 7): The DFA has 46 states, minimised from a 112-state NFA by subset construction. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Subset construction can in the worst case yield a DFA with exponentially many states in the size of the NFA, although in practice the result is frequently far smaller, as it is here." },
+          { "label": "B", "text": "The DFA and the NFA recognise exactly the same language, since the two models are equivalent in expressive power despite differing in determinism." },
+          { "label": "C", "text": "Minimisation yields the unique smallest DFA for the language, so no 45-state DFA recognising the same language exists." },
+          { "label": "D", "text": "The reduction from 112 states to 46 shows the NFA recognised a larger language that minimisation has correctly narrowed." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Subset construction has exponential worst case but is usually modest, the two models are equivalent in power, and minimisation produces the unique minimal DFA. Minimisation preserves the language exactly rather than narrowing it.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 27,
+        "caseOrder": 3,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 7): The specification of 12 October asserts the static checker can be implemented completely; the review note of 29 October asserts the opposite. Which position is correct?",
+        "options": [
+          { "label": "A", "text": "The review note, because deciding whether an arbitrary program halts on every input is undecidable, so any implementable checker must be conservative and reject some workflows that would in fact terminate." },
+          { "label": "B", "text": "The specification, because the workflow DSL has only 38 productions and is therefore a finite language for which termination is decidable by enumeration." },
+          { "label": "C", "text": "The specification, because imposing a sufficiently generous execution time limit converts the termination question into a decidable one without loss." },
+          { "label": "D", "text": "Neither, because termination is decidable for deterministic languages and the DSL's determinism has not yet been established." }
+        ],
+        "answers": ["A"],
+        "explanation": "Halting on all inputs is undecidable, and Rice's theorem extends this to non-trivial semantic properties generally, so a practical checker is necessarily conservative. A finite production count does not make the language finite, and a time limit answers a different question.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 28,
+        "caseOrder": 4,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 7): The grammar is ambiguous for one construct, two prior specifications disagree, and 37 of 1,240 deployed files contain it. Which responses are appropriate?",
+        "options": [
+          { "label": "A", "text": "Determine which attachment the 37 deployed files currently rely on before choosing, since the decision will change the behaviour of files already in production." },
+          { "label": "B", "text": "Remove the ambiguity in the grammar itself, by requiring an explicit terminator or by adopting a stated attachment rule, rather than leaving it to the parser implementation." },
+          { "label": "C", "text": "Record the chosen rule in a single authoritative specification so the two conflicting prior documents are explicitly superseded." },
+          { "label": "D", "text": "Leave the grammar ambiguous and allow the parser to resolve the construct at run time, since both attachments yield a structurally valid parse tree." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "The deployed files bound the choice, the ambiguity belongs in the grammar, and the decision must supersede the conflicting documents. Leaving resolution to an implementation detail is what makes behaviour depend on an unspecified accident.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 29,
+        "caseOrder": 5,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 8): Artefacts are signed with Ed25519, but the installer checks only that the archive decompresses while the release note states artefacts are 'verified on download'. What is the consequence?",
+        "options": [
+          { "label": "A", "text": "The stated verification does not occur, so a substituted archive that decompresses successfully would be installed without the signature ever being checked, and the Ed25519 signature provides no protection as deployed." },
+          { "label": "B", "text": "Verification occurs but is weakened, because decompression implicitly validates the signature block embedded in the archive header." },
+          { "label": "C", "text": "The consequence is limited to integrity of the compressed container, since Ed25519 signatures protect only against accidental corruption rather than deliberate substitution." },
+          { "label": "D", "text": "There is no consequence, because distribution over HTTPS authenticates the artefact and makes signature verification redundant." }
+        ],
+        "answers": ["A"],
+        "explanation": "A signature protects nothing unless it is verified; a decompression check confirms only that the archive is well formed. HTTPS authenticates the server and the transport, not the artefact at rest or after it leaves that channel.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 30,
+        "caseOrder": 6,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 8): Release 2.4.0 publishes a SHA-1 checksum while 2.5.0 publishes SHA-256. Which conclusions are warranted?",
+        "options": [
+          { "label": "A", "text": "SHA-1 has demonstrated practical collision attacks, so a published SHA-1 checksum is a weak integrity reference compared with SHA-256." },
+          { "label": "B", "text": "A checksum published alongside the artefact addresses accidental corruption, but it is not a substitute for signature verification, which is what establishes origin." },
+          { "label": "C", "text": "The move from SHA-1 to SHA-256 between releases should be recorded in the release documentation so users of 2.4.0 understand which guarantee they have." },
+          { "label": "D", "text": "Publishing both checksums for 2.4.0 would restore the guarantee, since an attacker would then have to produce a collision under both functions simultaneously." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "SHA-1 is collision-broken, checksums address corruption rather than origin, and the change between releases should be documented. The fourth option is a plausible-sounding but distinct claim that does not address the absent verification step.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 31,
+        "caseOrder": 7,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 8): The design note records the parser component as reusable across products, although its only exposed interface returns a structure specific to this DSL. What follows?",
+        "options": [
+          { "label": "A", "text": "The reusability claim is not supported by the interface as it stands, so either the interface must be generalised or the claim narrowed to what the component actually offers." },
+          { "label": "B", "text": "The claim is supported, because the component diagram shows the parser exposing a defined interface and a defined interface is what reusability requires." },
+          { "label": "C", "text": "The claim is supported, because any caller can transform the returned structure into its own representation after receiving it." },
+          { "label": "D", "text": "The claim cannot be assessed without first establishing whether the parser recognises a context-free language." }
+        ],
+        "answers": ["A"],
+        "explanation": "A caller in another product would have to depend on this DSL's structure, which is what reuse is meant to avoid, so either the interface or the claim must change. Having an interface is not sufficient, and post-hoc transformation leaves the dependency in place.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 32,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 8): The submission claims the checker 'guarantees termination for all workflows', yet the checker is necessarily conservative and no evaluation against the 1,240 deployed files has been performed, so the claim exceeds both the theory and the evidence and must be narrowed before submission. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "The claim is false in theory because complete termination checking is undecidable, and unsupported in practice because no evaluation against the deployed corpus exists, so it fails on both counts.",
+        "sourcePage": 15
+      }
+    ]
+  },
+  {
+    "caseNumber": 41,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "DIFFICULT",
+    "title": "Handshake Verification, Hash Selection and Coordinated Disclosure",
+    "description": "A research group is auditing the handshake of an open-source messaging client (release 3.8.2) ahead of a 15 February submission. The handshake is specified as a finite state machine with 9 states and 21 transitions, including initiated, key-agreed, authenticated and closed; the specification claims no reachable path leads from initiated directly to authenticated. The group verifies this by exhaustive exploration of the specified machine rather than by testing the implementation.\n\nA session key is established by Diffie-Hellman over a 2048-bit MODP group, after which peers authenticate with X.509 certificates under TLS 1.2. The client documentation states the key exchange \"authenticates the peer\"; the implementation notes of 4 November record authentication as a separate certificate check performed afterwards. Message integrity uses HMAC-SHA1 over the ciphertext. Of three published analyses of SHA-1, two report practical collisions and the third, which reports none, is four years older and was conducted by the function's designer.\n\nA scan of port 443 on publicly reachable instances, run on 19 January, found 3,100 responding hosts, of which 1,240 presented a banner indicating release 3.8.2 or earlier and 620 returned no version string at all. The draft states that \"40 per cent of deployments are vulnerable\"; section 3 computes this excluding the 620 from the denominator and section 5 includes them. Recovered test-account passwords from the maintainers' 500-account test instance are classified into 16 pattern categories, close to uniform in a 2024 set and concentrated on 2 categories in the current one.\n\nThe maintainers acknowledged the report on 22 January and requested 90 days. One member proposes publishing in three weeks to meet the deadline; another proposes publishing the finding without the proof-of-concept code. A reviewer asks whether the result generalises to a second client sharing the same handshake library; no test of that client has been performed, although the abstract states the finding affects \"clients using this library\".",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 16,
+    "questions": [
+      {
+        "originalNumber": 33,
+        "caseOrder": 1,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 9): The group verifies the unreachability claim by exhaustive exploration of the 9-state specified machine rather than by testing the implementation. What does this establish?",
+        "options": [
+          { "label": "A", "text": "That no path with the stated property exists in the specification as written, since a finite machine permits complete enumeration of reachable states, while a separate argument is needed to show the implementation matches the specification." },
+          { "label": "B", "text": "That the implementation contains no defects on that path, since exhaustive exploration of the specification subsumes any test that could be run against the code." },
+          { "label": "C", "text": "That the property holds for the implementation but not necessarily for the specification, since the specification may describe states the code never constructs." },
+          { "label": "D", "text": "Nothing, since exhaustive exploration cannot establish the absence of a path and can only exhibit paths that do exist." }
+        ],
+        "answers": ["A"],
+        "explanation": "Finiteness permits complete enumeration, so absence of a path can be established for the model. The conclusion holds of the specification, and carrying it to the code requires a correspondence argument that exploration does not supply.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 34,
+        "caseOrder": 2,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 9): The documentation states that Diffie-Hellman over the 2048-bit MODP group authenticates the peer, while the implementation notes record a separate certificate check. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "The implementation notes are correct, because unauthenticated Diffie-Hellman establishes a shared secret without establishing the identity of the party it is shared with." },
+          { "label": "B", "text": "Without the certificate check, an on-path attacker can complete separate exchanges with each party and relay between them while both believe they share a key with each other." },
+          { "label": "C", "text": "The X.509 certificate check supplies the identity binding that the key exchange itself does not provide, which is why the two steps are distinct." },
+          { "label": "D", "text": "The documentation is correct, because only the intended peer can compute the shared secret from the exchanged public values." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Plain Diffie-Hellman gives secrecy without identity, which is exactly what permits the on-path relay attack, and the certificate supplies the missing binding. The fourth option states the belief that the attack refutes.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 35,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 9): Two of three published analyses of the hash function report practical collisions; the third, reporting none, is four years older and was authored by the function's designer. How should the evidence be weighed?",
+        "options": [
+          { "label": "A", "text": "The two collision results are more recent and independent of the designer, and demonstrated collisions are decisive where collision resistance is required, so the function should not be relied on for HMAC key selection going forward." },
+          { "label": "B", "text": "The three analyses should be weighted equally because each is a published result and publication is the relevant standard of evidence." },
+          { "label": "C", "text": "The designer's analysis should be preferred because the designer has the most complete knowledge of the function's internal structure." },
+          { "label": "D", "text": "The age of the third analysis is irrelevant, because a cryptographic result once published remains valid indefinitely regardless of later work." }
+        ],
+        "answers": ["A"],
+        "explanation": "Recency, independence and the nature of the finding all bear on weight, and a demonstrated collision settles the question where collision resistance matters. Equal weighting ignores independence, and later work routinely supersedes earlier negative results.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 36,
+        "caseOrder": 4,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 9): The handshake's 9 states and 21 transitions are adequately modelled by a finite automaton because the protocol's control flow is bounded and requires no tracking of unbounded nesting, which is the same criterion that placed arbitrarily nested block structure outside the regular class. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "The decisive property is bounded state rather than the application domain: a fixed set of control states needs no unbounded counting, while arbitrary nesting does.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 37,
+        "caseOrder": 5,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 10): Of 3,100 responding hosts, 1,240 showed a vulnerable banner and 620 returned no version information, and the draft computes the proportion with two different denominators in two sections. Which response is required?",
+        "options": [
+          { "label": "A", "text": "Report the 620 as an explicit unknown category and present the vulnerable proportion as a range bounded by assuming none and all of them vulnerable, using one stated denominator throughout." },
+          { "label": "B", "text": "Exclude the 620 from both sections, since no evidence was obtained about them and excluded cases cannot affect a proportion." },
+          { "label": "C", "text": "Include the 620 in both sections as non-vulnerable, since no vulnerable banner was observed for those hosts." },
+          { "label": "D", "text": "Retain both calculations and let the reader select the denominator appropriate to their interpretation of banner evidence." }
+        ],
+        "answers": ["A"],
+        "explanation": "An unknown category should be reported as unknown, with bounds showing how far the conclusion could move, under one consistent denominator. Each alternative resolves the uncertainty by assumption or passes an internal inconsistency to the reader.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 38,
+        "caseOrder": 6,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 10): Recovered passwords are classified into 16 pattern categories, close to uniform in the earlier set and concentrated on two in the current one. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "A uniform distribution over 16 categories has entropy log base 2 of 16, that is 4 bits, which is the maximum achievable over that number of categories." },
+          { "label": "B", "text": "Concentration on two categories lowers the entropy, because probability mass has shifted onto fewer outcomes and the pattern has become more predictable." },
+          { "label": "C", "text": "Reporting entropy for both sets conveys the change in concentration in a single comparable figure, which a raw category count does not." },
+          { "label": "D", "text": "The entropy of the current set is 2 bits, because concentration onto two categories means only two outcomes remain possible." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Uniform over 16 gives 4 bits, concentration lowers entropy, and the pair of figures summarises the change. The fourth option confuses concentration with elimination: the other 14 categories still carry probability, so the entropy is not that of a two-outcome uniform distribution.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 39,
+        "caseOrder": 7,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 10): The maintainers requested 90 days; one member proposes publishing in three weeks to meet the 15 February deadline. How should this be assessed?",
+        "options": [
+          { "label": "A", "text": "The disclosure timeline should be set by the exposure of deployed instances and the time a fix realistically needs to be produced and adopted, not by the group's submission schedule." },
+          { "label": "B", "text": "The submission deadline governs, because publication priority is the primary consideration in competitive research and the finding is already confirmed." },
+          { "label": "C", "text": "The 90-day request must always be accepted without negotiation, since the maintainers alone bear responsibility for the affected deployments." },
+          { "label": "D", "text": "Publication should proceed immediately, since the 1,240 identified hosts are already exposed and the delay only prolongs that exposure." }
+        ],
+        "answers": ["A"],
+        "explanation": "The balance is between users' continuing exposure and the time a fix and rollout genuinely require; the authors' calendar is not a factor. A requested period is a starting point for negotiation rather than an absolute or something to disregard.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 40,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 10): Because the abstract claims the finding affects 'clients using this library' while only one client has been tested, the claim should be narrowed to the client actually evaluated, or the second client tested, since a shared dependency makes generalisation plausible but does not establish it. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "A claim must be scoped to the evidence gathered; shared code makes transfer likely but usage of the library may differ, so generalisation requires testing rather than inference.",
+        "sourcePage": 19
+      }
+    ]
+  }
+]

@@ -1,0 +1,1290 @@
+[
+  {
+    "caseNumber": 30,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": null,
+    "title": "Micro-lending fraud screen and base rates",
+    "description": "A micro-lending company screens 10,000 loan applications for a rare identity-fraud pattern. Independent investigators establish that 100 applications were fraudulent. The screen catches 80 of these, misses 20, and wrongly flags 190 legitimate applicants. Reviewers can process 300 alerts per day, and an unnecessary block delays an eligible customer's credit decision. Product managers initially celebrate the 80% detection rate, but the operations lead asks for alert precision, the number of legitimate applicants flagged and the fraction of all applicants sent to review. Before expanding, the team checks whether fraudulent applications share identity clusters across train and test and whether small regional groups have very different error rates. A score threshold is selected on validation data, not repeatedly tuned on the final audit set.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 36,
+    "questions": [
+      {
+        "originalNumber": 171,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Fraud recall is:",
+        "options": [
+          { "label": "A", "text": "0.296" },
+          { "label": "B", "text": "0.90" },
+          { "label": "C", "text": "0.20" },
+          { "label": "D", "text": "0.80" }
+        ],
+        "answers": ["D"],
+        "explanation": "80/(80+20)=.80.",
+        "sourcePage": 36
+      },
+      {
+        "originalNumber": 172,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Alert precision is approximately:",
+        "options": [
+          { "label": "A", "text": "0.704" },
+          { "label": "B", "text": "0.296" },
+          { "label": "C", "text": "0.19" },
+          { "label": "D", "text": "0.80" }
+        ],
+        "answers": ["B"],
+        "explanation": "80/(80+190)=80/270=.296.",
+        "sourcePage": 36
+      },
+      {
+        "originalNumber": 173,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Total alerts needing review are:",
+        "options": [
+          { "label": "A", "text": "300" },
+          { "label": "B", "text": "270" },
+          { "label": "C", "text": "190" },
+          { "label": "D", "text": "80" }
+        ],
+        "answers": ["B"],
+        "explanation": "TP+FP=80+190=270.",
+        "sourcePage": 36
+      },
+      {
+        "originalNumber": 174,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Confirmed legitimate applicants flagged wrongly number:",
+        "options": [
+          { "label": "A", "text": "9900" },
+          { "label": "B", "text": "190" },
+          { "label": "C", "text": "80" },
+          { "label": "D", "text": "20" }
+        ],
+        "answers": ["B"],
+        "explanation": "FP=190.",
+        "sourcePage": 36
+      },
+      {
+        "originalNumber": 175,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Fraction of all applications sent to review is:",
+        "options": [
+          { "label": "A", "text": "27%" },
+          { "label": "B", "text": "19%" },
+          { "label": "C", "text": "0.8%" },
+          { "label": "D", "text": "2.7%" }
+        ],
+        "answers": ["D"],
+        "explanation": "270/10000=.027.",
+        "sourcePage": 36
+      },
+      {
+        "originalNumber": 176,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which figures follow from the audit?",
+        "options": [
+          { "label": "A", "text": "precision 80%" },
+          { "label": "B", "text": "20 missed fraud" },
+          { "label": "C", "text": "100 fraudulent applications" },
+          { "label": "D", "text": "190 false blocks" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Precision is about29.6%.",
+        "sourcePage": 37
+      },
+      {
+        "originalNumber": 177,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which considerations affect threshold selection?",
+        "options": [
+          { "label": "A", "text": "legitimate-user delay" },
+          { "label": "B", "text": "missed fraud cost" },
+          { "label": "C", "text": "only area under a training-loss curve" },
+          { "label": "D", "text": "review capacity" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Operational costs matter.",
+        "sourcePage": 37
+      },
+      {
+        "originalNumber": 178,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which evaluation practices limit optimism?",
+        "options": [
+          { "label": "A", "text": "validation-only threshold tuning" },
+          { "label": "B", "text": "identity-cluster split" },
+          { "label": "C", "text": "regional slice checks" },
+          { "label": "D", "text": "tune repeatedly on final audit" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Leakage and test reuse bias results.",
+        "sourcePage": 37
+      },
+      {
+        "originalNumber": 179,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which statements reflect base-rate effects?",
+        "options": [
+          { "label": "A", "text": "all flagged applicants are fraudulent" },
+          { "label": "B", "text": "false alerts outnumber true alerts" },
+          { "label": "C", "text": "fraud is 1% of applications" },
+          { "label": "D", "text": "80% recall does not imply 80% precision" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Rare prevalence depresses precision with FP.",
+        "sourcePage": 37
+      },
+      {
+        "originalNumber": 180,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which outputs should the dashboard show?",
+        "options": [
+          { "label": "A", "text": "confusion counts" },
+          { "label": "B", "text": "only overall accuracy" },
+          { "label": "C", "text": "precision and recall" },
+          { "label": "D", "text": "alert volume" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Counts and relevant metrics show workload.",
+        "sourcePage": 37
+      }
+    ]
+  },
+  {
+    "caseNumber": 31,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": null,
+    "title": "Wind-farm power forecast and entropy",
+    "description": "A wind-farm dispatcher categorizes next-hour output as LOW or HIGH. Its historical sample has 600 LOW hours and 400 HIGH hours. A naive scheduler always predicts LOW; a forecasting model outputs calibrated probabilities that operators use to plan reserve power. The business wants to distinguish accuracy of the majority-class rule from uncertainty in the categorical outcome. Analysts calculate binary entropy in bits using H(p)=-p log2 p-(1-p)log2(1-p), with p=0.6 for LOW, and note that the maximum binary entropy is one bit at equal probabilities. The team also checks seasonal weather shifts and compares expected reserve cost, because lower uncertainty by itself does not guarantee a cheaper or safer power schedule. Forecasts are assessed on future time blocks to avoid leakage.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 38,
+    "questions": [
+      {
+        "originalNumber": 181,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Baseline always-LOW accuracy is:",
+        "options": [
+          { "label": "A", "text": "0.50" },
+          { "label": "B", "text": "1.00" },
+          { "label": "C", "text": "0.60" },
+          { "label": "D", "text": "0.40" }
+        ],
+        "answers": ["C"],
+        "explanation": "600/1000=.60.",
+        "sourcePage": 38
+      },
+      {
+        "originalNumber": 182,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Empirical HIGH probability is:",
+        "options": [
+          { "label": "A", "text": "1.00" },
+          { "label": "B", "text": "0.20" },
+          { "label": "C", "text": "0.40" },
+          { "label": "D", "text": "0.60" }
+        ],
+        "answers": ["C"],
+        "explanation": "400/1000=.40.",
+        "sourcePage": 38
+      },
+      {
+        "originalNumber": 183,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Maximum binary entropy occurs at LOW probability:",
+        "options": [
+          { "label": "A", "text": "0.60" },
+          { "label": "B", "text": "0.50" },
+          { "label": "C", "text": "1.00" },
+          { "label": "D", "text": "0.00" }
+        ],
+        "answers": ["B"],
+        "explanation": "Equal probabilities maximize binary entropy.",
+        "sourcePage": 38
+      },
+      {
+        "originalNumber": 184,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Entropy at p=0.6 is approximately:",
+        "options": [
+          { "label": "A", "text": "0.60 bits" },
+          { "label": "B", "text": "0 bits" },
+          { "label": "C", "text": "1.20 bits" },
+          { "label": "D", "text": "0.971 bits" }
+        ],
+        "answers": ["D"],
+        "explanation": "-.6 log2 .6-.4 log2 .4=.971.",
+        "sourcePage": 38
+      },
+      {
+        "originalNumber": 185,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A sensible chronological evaluation split uses:",
+        "options": [
+          { "label": "A", "text": "test on training only" },
+          { "label": "B", "text": "future hours held out" },
+          { "label": "C", "text": "random duplicate future hours in training" },
+          { "label": "D", "text": "season label as target leakage" }
+        ],
+        "answers": ["B"],
+        "explanation": "Future blocks emulate deployment.",
+        "sourcePage": 38
+      },
+      {
+        "originalNumber": 186,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which facts follow from counts?",
+        "options": [
+          { "label": "A", "text": "HIGH share .6" },
+          { "label": "B", "text": "LOW share .6" },
+          { "label": "C", "text": "majority prediction accuracy .6" },
+          { "label": "D", "text": "HIGH share .4" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "400/1000=.4.",
+        "sourcePage": 39
+      },
+      {
+        "originalNumber": 187,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which assumptions matter for dispatch?",
+        "options": [
+          { "label": "A", "text": "entropy alone decides optimal power" },
+          { "label": "B", "text": "probability calibration" },
+          { "label": "C", "text": "reserve cost" },
+          { "label": "D", "text": "weather seasonality" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Uncertainty and cost both matter.",
+        "sourcePage": 39
+      },
+      {
+        "originalNumber": 188,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which entropy statements are correct?",
+        "options": [
+          { "label": "A", "text": "H(1)=0 bits" },
+          { "label": "B", "text": "H(.5)=1 bit" },
+          { "label": "C", "text": "H(.6)>1 bit" },
+          { "label": "D", "text": "H(.6)=H(.4)" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Binary entropy is symmetric and <=1.",
+        "sourcePage": 39
+      },
+      {
+        "originalNumber": 189,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which factors may cause forecast drift?",
+        "options": [
+          { "label": "A", "text": "the formula for logarithm changes by season" },
+          { "label": "B", "text": "season change" },
+          { "label": "C", "text": "sensor replacement" },
+          { "label": "D", "text": "new turbines" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Data source and weather distribution change.",
+        "sourcePage": 39
+      },
+      {
+        "originalNumber": 190,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which metrics suit probabilistic forecasts?",
+        "options": [
+          { "label": "A", "text": "proper scoring rule" },
+          { "label": "B", "text": "downstream reserve cost" },
+          { "label": "C", "text": "only majority-class accuracy" },
+          { "label": "D", "text": "calibration" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Probability quality and decision cost matter.",
+        "sourcePage": 39
+      }
+    ]
+  },
+  {
+    "caseNumber": 32,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": null,
+    "title": "Monte Carlo insurance reserve under correlated storms",
+    "description": "An insurer simulates 20,000 annual storm seasons to size a catastrophe reserve. In 1,000 runs, total claims exceed a proposed Rs 100 crore reserve. The estimated exceedance probability is 5%. A junior analyst says this means exactly one of every 20 future years will exceed the reserve; the risk officer rejects that deterministic interpretation. The model currently treats regional storm losses as independent, even though the same cyclone can hit several insured districts. Analysts perform a sensitivity run with correlated regional losses and compare estimated tail risk, then validate the simulator against historical storm years without fitting and testing on the same events. The report separates Monte Carlo sampling uncertainty from model misspecification and documents the policy portfolio assumed in each run.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 40,
+    "questions": [
+      {
+        "originalNumber": 191,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Estimated reserve-exceedance probability is:",
+        "options": [
+          { "label": "A", "text": "0.50" },
+          { "label": "B", "text": "0.005" },
+          { "label": "C", "text": "0.05" },
+          { "label": "D", "text": "0.20" }
+        ],
+        "answers": ["C"],
+        "explanation": "1000/20000=.05.",
+        "sourcePage": 40
+      },
+      {
+        "originalNumber": 192,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Estimated non-exceedance probability is:",
+        "options": [
+          { "label": "A", "text": "0.90" },
+          { "label": "B", "text": "0.05" },
+          { "label": "C", "text": "0.50" },
+          { "label": "D", "text": "0.95" }
+        ],
+        "answers": ["D"],
+        "explanation": "1-.05=.95.",
+        "sourcePage": 40
+      },
+      {
+        "originalNumber": 193,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Approximate Monte Carlo standard error at p=.05, n=20000 is:",
+        "options": [
+          { "label": "A", "text": "0.00001" },
+          { "label": "B", "text": "0.0154" },
+          { "label": "C", "text": "0.05" },
+          { "label": "D", "text": "0.00154" }
+        ],
+        "answers": ["D"],
+        "explanation": "sqrt(.05*.95/20000)=.00154.",
+        "sourcePage": 40
+      },
+      {
+        "originalNumber": 194,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Number of simulated seasons not exceeding reserve is:",
+        "options": [
+          { "label": "A", "text": "20000" },
+          { "label": "B", "text": "1000" },
+          { "label": "C", "text": "19000" },
+          { "label": "D", "text": "10000" }
+        ],
+        "answers": ["C"],
+        "explanation": "20000-1000=19000.",
+        "sourcePage": 40
+      },
+      {
+        "originalNumber": 195,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Independence assumption may fail because:",
+        "options": [
+          { "label": "A", "text": "one cyclone affects multiple districts" },
+          { "label": "B", "text": "software uses a seed" },
+          { "label": "C", "text": "reserve is in rupees" },
+          { "label": "D", "text": "different regions have different names" }
+        ],
+        "answers": ["A"],
+        "explanation": "Common event creates correlated losses.",
+        "sourcePage": 40
+      },
+      {
+        "originalNumber": 196,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which uncertainties should report distinguish?",
+        "options": [
+          { "label": "A", "text": "seed guarantees model truth" },
+          { "label": "B", "text": "sampling error" },
+          { "label": "C", "text": "future portfolio changes" },
+          { "label": "D", "text": "storm-loss model error" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Numerical precision differs from model validity.",
+        "sourcePage": 41
+      },
+      {
+        "originalNumber": 197,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which sensitivity checks are relevant?",
+        "options": [
+          { "label": "A", "text": "only a different font in report" },
+          { "label": "B", "text": "correlated regional losses" },
+          { "label": "C", "text": "changed policy mix" },
+          { "label": "D", "text": "higher storm intensity" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Assumptions alter tail risk.",
+        "sourcePage": 41
+      },
+      {
+        "originalNumber": 198,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which numbers follow from simulation?",
+        "options": [
+          { "label": "A", "text": "5% estimated exceedance" },
+          { "label": "B", "text": "1000 exceedances" },
+          { "label": "C", "text": "exactly every twentieth real year must exceed" },
+          { "label": "D", "text": "19000 non-exceedances" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Probability is not a fixed schedule.",
+        "sourcePage": 41
+      },
+      {
+        "originalNumber": 199,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which practices improve validation?",
+        "options": [
+          { "label": "A", "text": "tune model repeatedly on final holdout" },
+          { "label": "B", "text": "compare simulated tail to observed events" },
+          { "label": "C", "text": "hold out historical events" },
+          { "label": "D", "text": "document portfolio" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Avoid leakage and state assumptions.",
+        "sourcePage": 41
+      },
+      {
+        "originalNumber": 200,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which decisions need more than a point estimate?",
+        "options": [
+          { "label": "A", "text": "reinsurance purchase" },
+          { "label": "B", "text": "only logo selection" },
+          { "label": "C", "text": "risk appetite" },
+          { "label": "D", "text": "reserve size" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Uncertainty and cost influence risk strategy.",
+        "sourcePage": 41
+      }
+    ]
+  },
+  {
+    "caseNumber": 33,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": null,
+    "title": "Battery-failure reliability for a drone fleet",
+    "description": "A drone logistics company models a battery pack as failing with probability 0.02 during a short mission. A vehicle uses two independently monitored packs and can safely return if at least one remains functional; for a first-pass model, pack failures are independent. Operations runs 5,000 simulated missions and observes 2 in which both packs fail. The safety engineer compares the theoretical probability with the simulation estimate, checks confidence and explores shared hazards such as overheating or the same charging station affecting both packs. The team logs pack serial numbers and ambient temperature, since correlated failures can invalidate the independence model. A successful return also depends on navigation and weather, so battery reliability alone is not the full mission-success probability.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 42,
+    "questions": [
+      {
+        "originalNumber": 201,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Under independent 2% failure, probability both packs fail is:",
+        "options": [
+          { "label": "A", "text": "0.02" },
+          { "label": "B", "text": "0.0004" },
+          { "label": "C", "text": "0.04" },
+          { "label": "D", "text": "0.98" }
+        ],
+        "answers": ["B"],
+        "explanation": ".02 squared=.0004.",
+        "sourcePage": 42
+      },
+      {
+        "originalNumber": 202,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Probability at least one pack survives under model is:",
+        "options": [
+          { "label": "A", "text": "0.9996" },
+          { "label": "B", "text": "0.9604" },
+          { "label": "C", "text": "0.98" },
+          { "label": "D", "text": "0.0004" }
+        ],
+        "answers": ["A"],
+        "explanation": "1-.0004=.9996.",
+        "sourcePage": 42
+      },
+      {
+        "originalNumber": 203,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Simulated both-fail fraction is:",
+        "options": [
+          { "label": "A", "text": "0.02" },
+          { "label": "B", "text": "0.04" },
+          { "label": "C", "text": "0.004" },
+          { "label": "D", "text": "0.0004" }
+        ],
+        "answers": ["D"],
+        "explanation": "2/5000=.0004.",
+        "sourcePage": 42
+      },
+      {
+        "originalNumber": 204,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Expected both-fail simulations under the model in 5,000 runs are:",
+        "options": [
+          { "label": "A", "text": "100" },
+          { "label": "B", "text": "2" },
+          { "label": "C", "text": "10" },
+          { "label": "D", "text": "20" }
+        ],
+        "answers": ["B"],
+        "explanation": "5000*.0004=2.",
+        "sourcePage": 42
+      },
+      {
+        "originalNumber": 205,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which hazard directly challenges independent failures?",
+        "options": [
+          { "label": "A", "text": "shared overheating" },
+          { "label": "B", "text": "independent testing" },
+          { "label": "C", "text": "model printed on paper" },
+          { "label": "D", "text": "different serial labels" }
+        ],
+        "answers": ["A"],
+        "explanation": "Common environment correlates failures.",
+        "sourcePage": 42
+      },
+      {
+        "originalNumber": 206,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which facts follow from model?",
+        "options": [
+          { "label": "A", "text": "at-least-one-survives probability .9996" },
+          { "label": "B", "text": "both-fail probability .0004" },
+          { "label": "C", "text": "mission success guaranteed .9996" },
+          { "label": "D", "text": "expected two both-fail in 5000 trials" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Other mission hazards remain.",
+        "sourcePage": 43
+      },
+      {
+        "originalNumber": 207,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which observations help test independence?",
+        "options": [
+          { "label": "A", "text": "ambient temperature" },
+          { "label": "B", "text": "pack failure co-occurrence" },
+          { "label": "C", "text": "charging-station identity" },
+          { "label": "D", "text": "only battery brand logo" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Shared conditions can cause dependence.",
+        "sourcePage": 43
+      },
+      {
+        "originalNumber": 208,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which limits of 5,000-run estimate matter?",
+        "options": [
+          { "label": "A", "text": "rare-event uncertainty" },
+          { "label": "B", "text": "model assumptions" },
+          { "label": "C", "text": "limited environmental coverage" },
+          { "label": "D", "text": "simulation proves absolute reliability" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Finite simulation and model scope limit certainty.",
+        "sourcePage": 43
+      },
+      {
+        "originalNumber": 209,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which factors beyond battery affect mission success?",
+        "options": [
+          { "label": "A", "text": "navigation" },
+          { "label": "B", "text": "communications" },
+          { "label": "C", "text": "weather" },
+          { "label": "D", "text": "only battery voltage" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Mission outcome has multiple components.",
+        "sourcePage": 43
+      },
+      {
+        "originalNumber": 210,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which reporting practices are responsible?",
+        "options": [
+          { "label": "A", "text": "state independence assumption" },
+          { "label": "B", "text": "show observed count 2" },
+          { "label": "C", "text": "test shared-hazard scenario" },
+          { "label": "D", "text": "present .9996 as guaranteed real-world success" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Interpret model with assumptions and evidence.",
+        "sourcePage": 43
+      }
+    ]
+  },
+  {
+    "caseNumber": 34,
+    "subjectSlug": "research-methodology",
+    "difficulty": null,
+    "title": "Warehouse exoskeleton and worker fatigue pilot",
+    "description": "A warehouse operator trials a wearable exoskeleton intended to reduce worker fatigue during box handling. One shift volunteers to use the device while another continues normal work, but the shifts differ in package weight, staffing and ambient temperature. Researchers predefine an outcome such as reported fatigue after a fixed work period and also measure lifting rate and safety incidents. The team records adherence, since some volunteers remove the equipment halfway through a shift. Managers want rapid evidence for a large purchase, while researchers caution that self-selection and shift differences limit causal conclusions. A stronger follow-up could randomize suitable workers across shifts, collect baseline measurements, record device discomfort and preregister the primary comparison. Participation must be voluntary and workplace privacy respected.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 44,
+    "questions": [
+      {
+        "originalNumber": 211,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Main causal weakness of current comparison is:",
+        "options": [
+          { "label": "A", "text": "self-selection and unequal shifts" },
+          { "label": "B", "text": "identical workload" },
+          { "label": "C", "text": "perfect randomization" },
+          { "label": "D", "text": "lack of device color" }
+        ],
+        "answers": ["A"],
+        "explanation": "Volunteer shifts differ on key factors.",
+        "sourcePage": 44
+      },
+      {
+        "originalNumber": 212,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which outcome directly targets the stated aim?",
+        "options": [
+          { "label": "A", "text": "only purchase price" },
+          { "label": "B", "text": "fatigue after fixed work period" },
+          { "label": "C", "text": "number of warehouse aisles" },
+          { "label": "D", "text": "font size on dashboard" }
+        ],
+        "answers": ["B"],
+        "explanation": "Primary aim is fatigue reduction.",
+        "sourcePage": 44
+      },
+      {
+        "originalNumber": 213,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Why record whether device is worn for full shift?",
+        "options": [
+          { "label": "A", "text": "it proves safety" },
+          { "label": "B", "text": "it changes the random number seed" },
+          { "label": "C", "text": "it removes all bias" },
+          { "label": "D", "text": "adherence affects interpretation" }
+        ],
+        "answers": ["D"],
+        "explanation": "Exposure varies if participants remove device.",
+        "sourcePage": 44
+      },
+      {
+        "originalNumber": 214,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which design best strengthens causal interpretation?",
+        "options": [
+          { "label": "A", "text": "change outcome after data review" },
+          { "label": "B", "text": "ignore package weight" },
+          { "label": "C", "text": "randomize suitable workers across shifts" },
+          { "label": "D", "text": "compare only best-performing volunteer to worst control" }
+        ],
+        "answers": ["C"],
+        "explanation": "Randomized, balanced design reduces confounding.",
+        "sourcePage": 44
+      },
+      {
+        "originalNumber": 215,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A preregistered primary comparison helps reduce:",
+        "options": [
+          { "label": "A", "text": "actual fatigue" },
+          { "label": "B", "text": "worker privacy needs" },
+          { "label": "C", "text": "selective outcome reporting" },
+          { "label": "D", "text": "need for sample size" }
+        ],
+        "answers": ["C"],
+        "explanation": "Precommitment reduces post-hoc selection.",
+        "sourcePage": 44
+      },
+      {
+        "originalNumber": 216,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which factors should be recorded?",
+        "options": [
+          { "label": "A", "text": "ambient temperature" },
+          { "label": "B", "text": "staffing" },
+          { "label": "C", "text": "only device logo" },
+          { "label": "D", "text": "package weight" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Work conditions influence fatigue.",
+        "sourcePage": 45
+      },
+      {
+        "originalNumber": 217,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which outcomes belong in a responsible study?",
+        "options": [
+          { "label": "A", "text": "fatigue" },
+          { "label": "B", "text": "safety incidents" },
+          { "label": "C", "text": "only management enthusiasm" },
+          { "label": "D", "text": "lifting rate" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Benefits and harms matter.",
+        "sourcePage": 45
+      },
+      {
+        "originalNumber": 218,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which ethical practices apply?",
+        "options": [
+          { "label": "A", "text": "voluntary participation" },
+          { "label": "B", "text": "coerce staff to join pilot" },
+          { "label": "C", "text": "protect worker privacy" },
+          { "label": "D", "text": "record discomfort" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Workers need choice and safeguards.",
+        "sourcePage": 45
+      },
+      {
+        "originalNumber": 219,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which threats limit current claims?",
+        "options": [
+          { "label": "A", "text": "randomization is already perfect" },
+          { "label": "B", "text": "partial device use" },
+          { "label": "C", "text": "self-selection" },
+          { "label": "D", "text": "shift differences" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Design and adherence affect causality.",
+        "sourcePage": 45
+      },
+      {
+        "originalNumber": 220,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which steps improve reproducibility?",
+        "options": [
+          { "label": "A", "text": "discard inconvenient incidents" },
+          { "label": "B", "text": "documented inclusion criteria" },
+          { "label": "C", "text": "predefined outcome" },
+          { "label": "D", "text": "documented adherence" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Methods and full results should be documented.",
+        "sourcePage": 45
+      }
+    ]
+  },
+  {
+    "caseNumber": 35,
+    "subjectSlug": "research-methodology",
+    "difficulty": null,
+    "title": "Education chatbot experiment and learning outcomes",
+    "description": "A university tests a tutoring chatbot with two first-year cohorts. The pilot group uses the chatbot for four weeks while the comparison group uses existing course materials. Faculty want to know whether students learn more, not merely whether they open the chatbot frequently. A baseline diagnostic measures prior knowledge, and a common final assessment is graded without revealing group assignment where feasible. Some students in both cohorts share screenshots of chatbot answers, causing contamination. Researchers document usage and the extent of sharing, set a primary outcome in advance, and consider randomized allocation in a follow-up. Student data are de-identified for analysis, and the report includes errors the chatbot made as well as benefits, so future adoption does not depend solely on satisfaction survey scores.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 46,
+    "questions": [
+      {
+        "originalNumber": 221,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which outcome most directly assesses learning?",
+        "options": [
+          { "label": "A", "text": "download count only" },
+          { "label": "B", "text": "chatbot clicks alone" },
+          { "label": "C", "text": "logo preference" },
+          { "label": "D", "text": "common final assessment" }
+        ],
+        "answers": ["D"],
+        "explanation": "Learning measured by assessment.",
+        "sourcePage": 46
+      },
+      {
+        "originalNumber": 222,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Why measure baseline knowledge?",
+        "options": [
+          { "label": "A", "text": "replace final exam" },
+          { "label": "B", "text": "prove chatbot always works" },
+          { "label": "C", "text": "measure server speed" },
+          { "label": "D", "text": "adjust for pre-existing differences" }
+        ],
+        "answers": ["D"],
+        "explanation": "Baseline supports fair comparison.",
+        "sourcePage": 46
+      },
+      {
+        "originalNumber": 223,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Shared screenshots between groups cause:",
+        "options": [
+          { "label": "A", "text": "perfect blinding" },
+          { "label": "B", "text": "automatic randomization" },
+          { "label": "C", "text": "zero variance" },
+          { "label": "D", "text": "contamination" }
+        ],
+        "answers": ["D"],
+        "explanation": "Control students may receive intervention content.",
+        "sourcePage": 46
+      },
+      {
+        "originalNumber": 224,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Setting primary outcome before results helps prevent:",
+        "options": [
+          { "label": "A", "text": "post-hoc metric selection" },
+          { "label": "B", "text": "students studying" },
+          { "label": "C", "text": "all sampling error" },
+          { "label": "D", "text": "server outage" }
+        ],
+        "answers": ["A"],
+        "explanation": "A pre-specification reduces selective reporting.",
+        "sourcePage": 46
+      },
+      {
+        "originalNumber": 225,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Grading without knowing allocation chiefly reduces:",
+        "options": [
+          { "label": "A", "text": "chatbot latency" },
+          { "label": "B", "text": "test difficulty" },
+          { "label": "C", "text": "assessor bias" },
+          { "label": "D", "text": "sample size" }
+        ],
+        "answers": ["C"],
+        "explanation": "Blinded graders less influenced by group.",
+        "sourcePage": 46
+      },
+      {
+        "originalNumber": 226,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which indicators belong in a full evaluation?",
+        "options": [
+          { "label": "A", "text": "student satisfaction" },
+          { "label": "B", "text": "learning score" },
+          { "label": "C", "text": "only number of app launches" },
+          { "label": "D", "text": "chatbot errors" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Measure outcomes, harms and experience.",
+        "sourcePage": 47
+      },
+      {
+        "originalNumber": 227,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which issues weaken causal attribution?",
+        "options": [
+          { "label": "A", "text": "blinded grading" },
+          { "label": "B", "text": "different prior knowledge" },
+          { "label": "C", "text": "cross-group screenshot sharing" },
+          { "label": "D", "text": "nonrandom cohort assignment" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Last is protective, not a threat.",
+        "sourcePage": 47
+      },
+      {
+        "originalNumber": 228,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which privacy steps fit?",
+        "options": [
+          { "label": "A", "text": "limit access" },
+          { "label": "B", "text": "publish named student chat logs" },
+          { "label": "C", "text": "de-identify data" },
+          { "label": "D", "text": "set retention rules" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Protect education records.",
+        "sourcePage": 47
+      },
+      {
+        "originalNumber": 229,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which design choices strengthen follow-up?",
+        "options": [
+          { "label": "A", "text": "common assessment" },
+          { "label": "B", "text": "only compare enthusiastic volunteers" },
+          { "label": "C", "text": "baseline measurement" },
+          { "label": "D", "text": "randomized allocation" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Control confounding and standardize outcomes.",
+        "sourcePage": 47
+      },
+      {
+        "originalNumber": 230,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which claims are justified only after stronger evidence?",
+        "options": [
+          { "label": "A", "text": "pilot students used the tool" },
+          { "label": "B", "text": "no hidden harm exists" },
+          { "label": "C", "text": "benefit generalizes to all students" },
+          { "label": "D", "text": "chatbot caused score gains" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Causal, broad and safety claims need evidence; usage is observable.",
+        "sourcePage": 47
+      }
+    ]
+  },
+  {
+    "caseNumber": 36,
+    "subjectSlug": "research-methodology",
+    "difficulty": null,
+    "title": "Supply-chain optimization benchmark across seasons",
+    "description": "A logistics lab claims a new route optimizer reduces delivery kilometers by 12% compared with the current planner. Early testing used short summer routes for the new system but included long winter routes and road closures for the baseline. Both planners also had different time budgets. A fair benchmark uses the same orders, road-network snapshot and time budget, with separate analyses for urban, rural and disruption days. Researchers publish code and non-sensitive synthetic examples where possible but cannot disclose customer addresses. They report median and tail delivery delay, fuel consumption and solver runtime as well as kilometers, because a shorter route might miss delivery deadlines. The team freezes a held-out benchmark before parameter tuning and records all excluded runs with reasons.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 48,
+    "questions": [
+      {
+        "originalNumber": 231,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Main problem with early comparison is:",
+        "options": [
+          { "label": "A", "text": "too many controls" },
+          { "label": "B", "text": "unequal cases and time budgets" },
+          { "label": "C", "text": "identical roads" },
+          { "label": "D", "text": "no routing objective" }
+        ],
+        "answers": ["B"],
+        "explanation": "Different workloads cannot support 12% claim.",
+        "sourcePage": 48
+      },
+      {
+        "originalNumber": 232,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which comparison uses a common input?",
+        "options": [
+          { "label": "A", "text": "different address sets" },
+          { "label": "B", "text": "different time limits" },
+          { "label": "C", "text": "summer only for new and winter for old" },
+          { "label": "D", "text": "same orders and road snapshot" }
+        ],
+        "answers": ["D"],
+        "explanation": "Same benchmark makes comparison fair.",
+        "sourcePage": 48
+      },
+      {
+        "originalNumber": 233,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which result can worsen while kilometers fall?",
+        "options": [
+          { "label": "A", "text": "tail delivery delay" },
+          { "label": "B", "text": "road length units" },
+          { "label": "C", "text": "customer ID format" },
+          { "label": "D", "text": "number of letters in optimizer name" }
+        ],
+        "answers": ["A"],
+        "explanation": "A short distance can still miss time windows.",
+        "sourcePage": 48
+      },
+      {
+        "originalNumber": 234,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Why freeze held-out benchmark before tuning?",
+        "options": [
+          { "label": "A", "text": "remove need for baselines" },
+          { "label": "B", "text": "guarantee improvement" },
+          { "label": "C", "text": "avoid overfitting final evaluation" },
+          { "label": "D", "text": "increase training examples always" }
+        ],
+        "answers": ["C"],
+        "explanation": "Holdout must remain unseen during model choice.",
+        "sourcePage": 48
+      },
+      {
+        "originalNumber": 235,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which information must remain protected?",
+        "options": [
+          { "label": "A", "text": "customer addresses" },
+          { "label": "B", "text": "aggregate distance distribution" },
+          { "label": "C", "text": "algorithm runtime summary" },
+          { "label": "D", "text": "synthetic route examples" }
+        ],
+        "answers": ["A"],
+        "explanation": "Customer location is sensitive.",
+        "sourcePage": 48
+      },
+      {
+        "originalNumber": 236,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which benchmark controls should match?",
+        "options": [
+          { "label": "A", "text": "compute time budget" },
+          { "label": "B", "text": "order set" },
+          { "label": "C", "text": "different baseline constraints" },
+          { "label": "D", "text": "road snapshot" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Inputs and budgets need alignment.",
+        "sourcePage": 49
+      },
+      {
+        "originalNumber": 237,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which outputs assess business value?",
+        "options": [
+          { "label": "A", "text": "distance" },
+          { "label": "B", "text": "late deliveries" },
+          { "label": "C", "text": "only one attractive map" },
+          { "label": "D", "text": "fuel and runtime" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Operational quality spans several metrics.",
+        "sourcePage": 49
+      },
+      {
+        "originalNumber": 238,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which disclosures improve reproducibility?",
+        "options": [
+          { "label": "A", "text": "software version" },
+          { "label": "B", "text": "excluded-run reasons" },
+          { "label": "C", "text": "non-sensitive code or synthetic data" },
+          { "label": "D", "text": "hidden benchmark changes after results" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Document methods and changes.",
+        "sourcePage": 49
+      },
+      {
+        "originalNumber": 239,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which subgroup comparisons are useful?",
+        "options": [
+          { "label": "A", "text": "urban" },
+          { "label": "B", "text": "only a pooled best route" },
+          { "label": "C", "text": "disruption days" },
+          { "label": "D", "text": "rural" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Difficult conditions may vary.",
+        "sourcePage": 49
+      },
+      {
+        "originalNumber": 240,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which flaws undermine the 12% headline?",
+        "options": [
+          { "label": "A", "text": "season mismatch" },
+          { "label": "B", "text": "consistent same-order comparison" },
+          { "label": "C", "text": "unequal solver runtime" },
+          { "label": "D", "text": "road-closure mismatch" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Early comparison mixes conditions.",
+        "sourcePage": 49
+      }
+    ]
+  },
+  {
+    "caseNumber": 37,
+    "subjectSlug": "research-methodology",
+    "difficulty": null,
+    "title": "Coastal flood prediction and research integrity",
+    "description": "A coastal planning team develops a flood-risk model using tides, rainfall and terrain. A research paper proposes to compare predicted risk with observed flood maps from past storms, but the first draft uses neighboring pixels from the same storm in both train and test. Another draft reports only the most accurate coastal district, even though the model fails on another district with a different terrain profile. The team changes its protocol to hold out complete storms and geographic areas, declare the main metric before seeing final results, and provide uncertainty intervals for planning decisions. Community representatives ask what false negatives mean for evacuation routes and whether the model may underperform in low-income districts. The report must separate scientific findings from policy decisions and document the model's limits transparently.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 50,
+    "questions": [
+      {
+        "originalNumber": 241,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Splitting neighboring pixels from same storm across train/test risks:",
+        "options": [
+          { "label": "A", "text": "greater transparency by default" },
+          { "label": "B", "text": "data leakage" },
+          { "label": "C", "text": "perfect independence" },
+          { "label": "D", "text": "lower storage only" }
+        ],
+        "answers": ["B"],
+        "explanation": "Nearby storm pixels share information.",
+        "sourcePage": 50
+      },
+      {
+        "originalNumber": 242,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "A more credible external test holds out:",
+        "options": [
+          { "label": "A", "text": "only training images" },
+          { "label": "B", "text": "the easiest district only" },
+          { "label": "C", "text": "whole storms and areas" },
+          { "label": "D", "text": "random duplicate pixels" }
+        ],
+        "answers": ["C"],
+        "explanation": "Group by event and geography.",
+        "sourcePage": 50
+      },
+      {
+        "originalNumber": 243,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Reporting only the best district is:",
+        "options": [
+          { "label": "A", "text": "representative sampling" },
+          { "label": "B", "text": "blinding" },
+          { "label": "C", "text": "calibration" },
+          { "label": "D", "text": "selective reporting" }
+        ],
+        "answers": ["D"],
+        "explanation": "Hides weaker locations.",
+        "sourcePage": 50
+      },
+      {
+        "originalNumber": 244,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which error is especially serious for evacuation routes?",
+        "options": [
+          { "label": "A", "text": "model name typo only" },
+          { "label": "B", "text": "missed flooded route" },
+          { "label": "C", "text": "extra chart color" },
+          { "label": "D", "text": "short abstract" }
+        ],
+        "answers": ["B"],
+        "explanation": "False negative may put people at risk.",
+        "sourcePage": 50
+      },
+      {
+        "originalNumber": 245,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Predeclaring primary metric helps prevent:",
+        "options": [
+          { "label": "A", "text": "terrain differences" },
+          { "label": "B", "text": "community feedback" },
+          { "label": "C", "text": "rainfall changes" },
+          { "label": "D", "text": "choosing a flattering metric after results" }
+        ],
+        "answers": ["D"],
+        "explanation": "Protocol reduces post-hoc selection.",
+        "sourcePage": 50
+      },
+      {
+        "originalNumber": 246,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which holdouts reduce leakage?",
+        "options": [
+          { "label": "A", "text": "distinct seasons for challenge tests" },
+          { "label": "B", "text": "whole storm events" },
+          { "label": "C", "text": "separate geographic areas" },
+          { "label": "D", "text": "near-identical tiles in both train and test" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Group-correlated observations together.",
+        "sourcePage": 51
+      },
+      {
+        "originalNumber": 247,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which slices belong in equity review?",
+        "options": [
+          { "label": "A", "text": "only highest-performing district" },
+          { "label": "B", "text": "low-income districts" },
+          { "label": "C", "text": "terrain types" },
+          { "label": "D", "text": "coastal subregions" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Check vulnerable and varied areas.",
+        "sourcePage": 51
+      },
+      {
+        "originalNumber": 248,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which outputs support planning?",
+        "options": [
+          { "label": "A", "text": "false-negative rate" },
+          { "label": "B", "text": "single unqualified accuracy headline" },
+          { "label": "C", "text": "uncertainty interval" },
+          { "label": "D", "text": "map of failures" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Risk needs uncertainty and error geography.",
+        "sourcePage": 51
+      },
+      {
+        "originalNumber": 249,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which research-integrity practices apply?",
+        "options": [
+          { "label": "A", "text": "report weak districts" },
+          { "label": "B", "text": "state limitations" },
+          { "label": "C", "text": "remove failures before publication" },
+          { "label": "D", "text": "document preprocessing" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Transparent reporting includes failures.",
+        "sourcePage": 51
+      },
+      {
+        "originalNumber": 250,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which distinctions matter?",
+        "options": [
+          { "label": "A", "text": "model estimate is evidence, not automatic policy" },
+          { "label": "B", "text": "evacuation decision has stakeholder judgment" },
+          { "label": "C", "text": "accuracy guarantees no future floods missed" },
+          { "label": "D", "text": "historical storms do not cover every future event" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Policy decisions and model limits remain.",
+        "sourcePage": 51
+      }
+    ]
+  }
+]

@@ -1,0 +1,579 @@
+[
+  {
+    "caseNumber": 56,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Medical Image Diagnosis and Clinical Decision Support",
+    "description": "MedVision develops a system to identify lesions in retinal images. It uses a CNN encoder and a segmentation decoder, with a separate classifier predicting disease severity. The dataset contains images from 1,200 patients, and some patients contribute images from both eyes and multiple visits. The team split images randomly rather than grouping by patient. The segmentation report gives a high pixel accuracy, but lesions occupy less than 2% of pixels. The classifier's accuracy is 94%, while disease prevalence in the evaluation cohort is 6%. A softmax score of 0.95 is frequently observed on incorrect predictions. A review committee asks for sensitivity, specificity, Dice score and calibration results. The system is modelled with a use-case diagram for clinician review, a class diagram for Patient, Image, Lesion and Report, and an activity diagram for image acquisition through review. The research team has not documented image exclusion criteria and has reused a published figure without attribution.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 12,
+    "questions": [
+      {
+        "originalNumber": 41,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 11.1 (Section 11): Why can pixel accuracy be misleading when lesions occupy less than 2% of an image?",
+        "options": [
+          { "label": "A", "text": "The background dominates the pixel count, so a model can score highly while missing lesions." },
+          { "label": "B", "text": "Pixel accuracy is mathematically undefined for segmentation." },
+          { "label": "C", "text": "The metric always equals Dice score." },
+          { "label": "D", "text": "The metric measures calibration rather than overlap." }
+        ],
+        "answers": ["A"],
+        "explanation": "A background-heavy class distribution can make pixel accuracy high even when foreground segmentation is poor.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 42,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 11.2 (Section 11): Which evaluation choices are appropriate for the segmentation task?",
+        "options": [
+          { "label": "A", "text": "Report Dice or another overlap metric for the lesion class." },
+          { "label": "B", "text": "Report lesion sensitivity to quantify missed lesion pixels or regions." },
+          { "label": "C", "text": "Use only overall pixel accuracy because it incorporates all pixels." },
+          { "label": "D", "text": "Inspect performance separately for relevant lesion categories where applicable." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Foreground overlap and sensitivity are more informative under severe background dominance; category-level evaluation reveals class-specific weaknesses.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 43,
+        "caseOrder": 3,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 11.3 (Section 11): A softmax confidence of 0.95 on many incorrect predictions most directly motivates evaluation of:",
+        "options": [
+          { "label": "A", "text": "Calibration" },
+          { "label": "B", "text": "Training-set size only" },
+          { "label": "C", "text": "The DFA minimisation algorithm" },
+          { "label": "D", "text": "The number of UML classes" }
+        ],
+        "answers": ["A"],
+        "explanation": "High confidence on errors suggests that confidence scores may not correspond to empirical correctness frequencies.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 44,
+        "caseOrder": 4,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 11.4 (Section 11): Which statements about the dataset split and classifier metrics are correct?",
+        "options": [
+          { "label": "A", "text": "Patient-level splitting reduces leakage across visits and eyes from the same patient." },
+          { "label": "B", "text": "With 6% prevalence, a majority-class classifier achieves 94% accuracy." },
+          { "label": "C", "text": "A 94% accuracy alone proves clinically acceptable sensitivity." },
+          { "label": "D", "text": "Sensitivity and specificity should be reported with a confusion matrix." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "The majority baseline is 94%; patient grouping reduces correlated leakage. Accuracy alone does not reveal class-specific error rates.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 45,
+        "caseOrder": 5,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 12.1 (Section 12): Which UML diagram best represents the workflow from image acquisition through automated analysis, clinician review and report closure?",
+        "options": [
+          { "label": "A", "text": "Activity diagram" },
+          { "label": "B", "text": "Object diagram" },
+          { "label": "C", "text": "Deployment diagram" },
+          { "label": "D", "text": "Package diagram" }
+        ],
+        "answers": ["A"],
+        "explanation": "Activity diagrams represent workflows, control flow and decision points.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 46,
+        "caseOrder": 6,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 12.2 (Section 12): Which research and modelling practices are appropriate before clinical evaluation?",
+        "options": [
+          { "label": "A", "text": "Define and document image exclusion and quality criteria." },
+          { "label": "B", "text": "Attribute the reused published figure even if it is redrawn." },
+          { "label": "C", "text": "Use a class diagram to represent the static relationships among Patient, Image, Lesion and Report." },
+          { "label": "D", "text": "Omit failed or ungradable images without reporting their number." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Transparent exclusions, proper attribution and structural modelling improve validity. Unreported exclusions can bias the cohort.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 47,
+        "caseOrder": 7,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 12.3 (Section 12): Which actions strengthen the validity of the clinical image evaluation?",
+        "options": [
+          { "label": "A", "text": "Use patient-level separation between training and held-out evaluation." },
+          { "label": "B", "text": "Report class-specific or lesion-specific performance rather than only a single aggregate." },
+          { "label": "C", "text": "Tune the final decision threshold on the test set and report that same result as unbiased." },
+          { "label": "D", "text": "Document image-quality exclusions and their counts." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Patient-level separation limits leakage; subgroup reporting and transparent exclusions improve validity. Tuning on the test set contaminates the final evaluation.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 48,
+        "caseOrder": 8,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 12.4 (Section 12): Which UML artefact captures the externally visible services a clinician can invoke and the actors involved?",
+        "options": [
+          { "label": "A", "text": "Use-case diagram" },
+          { "label": "B", "text": "Deployment diagram" },
+          { "label": "C", "text": "Object diagram" },
+          { "label": "D", "text": "State machine diagram" }
+        ],
+        "answers": ["A"],
+        "explanation": "Use-case diagrams represent actors and system-level goals or services.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 49,
+        "caseOrder": 9,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 13.1 (Section 13): Which method is most appropriate for estimating uncertainty in a measured sensitivity from a finite test sample?",
+        "options": [
+          { "label": "A", "text": "Report a confidence interval or other uncertainty interval" },
+          { "label": "B", "text": "Report only the best observed value" },
+          { "label": "C", "text": "Replace all false negatives with true positives" },
+          { "label": "D", "text": "Use training accuracy as a substitute" }
+        ],
+        "answers": ["A"],
+        "explanation": "A finite sample estimate has uncertainty; an interval communicates its precision.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 50,
+        "caseOrder": 10,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 13.2 (Section 13): Which statements about the diagnosis system's evidence are correct?",
+        "options": [
+          { "label": "A", "text": "A held-out patient-level test set is more credible than a row-wise split when patients contribute repeated images." },
+          { "label": "B", "text": "A segmentation score should be interpreted with awareness of foreground-background imbalance." },
+          { "label": "C", "text": "A high softmax score necessarily means the prediction is correct." },
+          { "label": "D", "text": "The study should disclose the number and reasons for ungradable or excluded images." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Patient-level separation, appropriate segmentation metrics and transparent exclusions improve evaluation validity.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 51,
+        "caseOrder": 11,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 13.3 (Section 13): Which learning strategy is most directly associated with reducing overfitting through random transformations of training images?",
+        "options": [
+          { "label": "A", "text": "Data augmentation" },
+          { "label": "B", "text": "Increasing test-set reuse" },
+          { "label": "C", "text": "Removing validation data" },
+          { "label": "D", "text": "Using the test set for gradient updates" }
+        ],
+        "answers": ["A"],
+        "explanation": "Training-time augmentation increases effective variation and can improve generalisation.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 52,
+        "caseOrder": 12,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 13.4 (Section 13): Which research misconduct concern applies to reusing a published figure without attribution?",
+        "options": [
+          { "label": "A", "text": "Plagiarism or improper attribution" },
+          { "label": "B", "text": "Type I error" },
+          { "label": "C", "text": "Overfitting" },
+          { "label": "D", "text": "Key escrow" }
+        ],
+        "answers": ["A"],
+        "explanation": "Using another source's figure or underlying work requires appropriate attribution.",
+        "sourcePage": 14
+      }
+    ]
+  },
+  {
+    "caseNumber": 57,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "DIFFICULT",
+    "title": "Secure Federated Learning Across Distributed Institutions",
+    "description": "Five hospitals train a shared model without pooling raw patient records. Each hospital computes local model updates and sends them to an aggregation service. The design uses authenticated TLS connections, client certificates and signed update manifests. A shared HMAC key is provisioned to all hospitals for manifest validation. The aggregator accepts updates containing a JSON metadata document with nested structures, while a fixed-format transport header is validated by a DFA. The project claims that federated learning guarantees privacy because raw records never leave the hospital. However, no differential privacy, secure aggregation or update-leakage evaluation is implemented. Training runs show that one hospital contributes 55% of examples while another contributes 3%; the team averages local accuracies without weighting or reporting per-site results. The architecture is documented using component and deployment diagrams, and a sequence diagram for client registration and update submission. A research draft claims the approach is privacy preserving and generalises across hospitals, but only three hospitals participated in the evaluation.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 15,
+    "questions": [
+      {
+        "originalNumber": 53,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 14.1 (Section 14): What is the main limitation of the claim that federated learning guarantees privacy because raw records remain local?",
+        "options": [
+          { "label": "A", "text": "Model updates can still reveal information, so privacy is not guaranteed by data locality alone." },
+          { "label": "B", "text": "Federated learning always transmits raw images." },
+          { "label": "C", "text": "TLS automatically provides differential privacy." },
+          { "label": "D", "text": "Local training makes model inversion mathematically impossible." }
+        ],
+        "answers": ["A"],
+        "explanation": "Gradients and model updates can leak information; additional privacy mechanisms and empirical threat analysis may be required.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 54,
+        "caseOrder": 2,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 14.2 (Section 14): Which mechanism is specifically designed to limit the amount of information an individual training example can reveal through model outputs or updates?",
+        "options": [
+          { "label": "A", "text": "Differential privacy" },
+          { "label": "B", "text": "TLS termination" },
+          { "label": "C", "text": "DFA minimisation" },
+          { "label": "D", "text": "Class inheritance" }
+        ],
+        "answers": ["A"],
+        "explanation": "Differential privacy provides a formal framework for bounding the influence of an individual record.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 55,
+        "caseOrder": 3,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 14.3 (Section 14): Why is a DFA appropriate for the fixed transport header but not necessarily for the nested JSON metadata grammar?",
+        "options": [
+          { "label": "A", "text": "The fixed header may be regular, while arbitrary nested structure requires stack-like parsing." },
+          { "label": "B", "text": "A DFA cannot process bytes." },
+          { "label": "C", "text": "JSON is encrypted and therefore not a language." },
+          { "label": "D", "text": "The HMAC key determines the grammar class." }
+        ],
+        "answers": ["A"],
+        "explanation": "The formal-language distinction is between regular token/header syntax and nested context-free structure.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 56,
+        "caseOrder": 4,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 14.4 (Section 14): Which architecture artefacts are correctly matched to their purposes?",
+        "options": [
+          { "label": "A", "text": "Component diagram: aggregator, client agent and identity service with interfaces." },
+          { "label": "B", "text": "Deployment diagram: allocation of services to hospital nodes and cloud infrastructure." },
+          { "label": "C", "text": "Sequence diagram: ordered registration and update-submission messages." },
+          { "label": "D", "text": "Class diagram: exact network packet timing across all sites." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "The first three pairings are appropriate. A class diagram captures static structure, not packet timing.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 57,
+        "caseOrder": 5,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 15.1 (Section 15): A hospital owns the shared HMAC key and can generate a valid update manifest. What does successful verification establish?",
+        "options": [
+          { "label": "A", "text": "The manifest was produced by an entity possessing the shared key, not which specific hospital necessarily produced it." },
+          { "label": "B", "text": "The update was trained on genuine patient records." },
+          { "label": "C", "text": "The update cannot contain a backdoor." },
+          { "label": "D", "text": "The model update is differentially private." }
+        ],
+        "answers": ["A"],
+        "explanation": "With a group-shared symmetric key, verification cannot distinguish which key holder created the MAC.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 58,
+        "caseOrder": 6,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 15.2 (Section 15): Which analyses are needed to support the generalisation and performance claims?",
+        "options": [
+          { "label": "A", "text": "Report per-hospital performance and relevant variation across sites." },
+          { "label": "B", "text": "Specify how aggregation weights account for unequal local dataset sizes." },
+          { "label": "C", "text": "Evaluate on held-out institutions if claiming cross-institution generalisation." },
+          { "label": "D", "text": "Average local accuracies without disclosing site sizes or differences." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Site heterogeneity and sample-size imbalance matter. Held-out-site evaluation is stronger evidence of generalisation.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 59,
+        "caseOrder": 7,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 15.3 (Section 15): The project has no secure aggregation or differential privacy. Which conclusion is most defensible?",
+        "options": [
+          { "label": "A", "text": "The privacy claim must be narrowed; keeping raw records local is not sufficient evidence of formal privacy protection." },
+          { "label": "B", "text": "The project is automatically non-functional." },
+          { "label": "C", "text": "The model is guaranteed to memorise every record." },
+          { "label": "D", "text": "The absence of differential privacy proves TLS is broken." }
+        ],
+        "answers": ["A"],
+        "explanation": "The evidence does not justify a blanket privacy guarantee; the claim should reflect implemented protections and tested threats.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 60,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 15.4 (Section 15): Which research-integrity practices should be followed in the evaluation report?",
+        "options": [
+          { "label": "A", "text": "Disclose the number and selection of participating hospitals." },
+          { "label": "B", "text": "Describe the aggregation method and local data distributions." },
+          { "label": "C", "text": "Report unsuccessful or materially different site results." },
+          { "label": "D", "text": "State that five-site generalisation has been established by testing only three sites." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Transparent reporting is required; the conclusion must not exceed the evaluated population.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 61,
+        "caseOrder": 9,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 16.1 (Section 16): What is the main risk of distributing one HMAC secret to all participating hospitals?",
+        "options": [
+          { "label": "A", "text": "Any participant with the key can forge a manifest that verifies under the group key." },
+          { "label": "B", "text": "The key automatically becomes public." },
+          { "label": "C", "text": "The key prevents TLS from negotiating encryption." },
+          { "label": "D", "text": "The metadata becomes a regular language." }
+        ],
+        "answers": ["A"],
+        "explanation": "Every holder of a symmetric authentication key can generate valid message authentication codes.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 62,
+        "caseOrder": 10,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 16.2 (Section 16): Which statements about the training data imbalance across hospitals are correct?",
+        "options": [
+          { "label": "A", "text": "A hospital contributing 55% of examples can dominate an example-weighted aggregation." },
+          { "label": "B", "text": "An unweighted average of local accuracies answers a different question from pooled example-level accuracy." },
+          { "label": "C", "text": "Per-site metrics can reveal performance disparities hidden by an aggregate." },
+          { "label": "D", "text": "A 3% contributor should always be discarded to improve statistical validity." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Aggregation and metric weighting must be explicit; small sites can still be important for evaluating distribution shift and fairness.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 63,
+        "caseOrder": 11,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 16.3 (Section 16): Which property is not provided merely by encrypting the communication channel with TLS?",
+        "options": [
+          { "label": "A", "text": "Protection against all information leakage from model updates" },
+          { "label": "B", "text": "Confidentiality in transit" },
+          { "label": "C", "text": "Integrity in transit" },
+          { "label": "D", "text": "Server authentication when correctly configured" }
+        ],
+        "answers": ["A"],
+        "explanation": "TLS protects the channel; it does not guarantee privacy of information intentionally sent as model updates.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 64,
+        "caseOrder": 12,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 16.4 (Section 16): Which research design best tests whether a model generalises to a previously unseen hospital?",
+        "options": [
+          { "label": "A", "text": "Hold out one or more hospitals from training and evaluate on them" },
+          { "label": "B", "text": "Randomly split individual records from all hospitals" },
+          { "label": "C", "text": "Evaluate only on the largest hospital" },
+          { "label": "D", "text": "Tune the threshold on the final test hospital" }
+        ],
+        "answers": ["A"],
+        "explanation": "Held-out institution evaluation tests cross-site generalisation more directly.",
+        "sourcePage": 17
+      }
+    ]
+  },
+  {
+    "caseNumber": 58,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Distributed AI Training Infrastructure and Model Registry",
+    "description": "VectorForge operates a distributed training platform across four GPU clusters. A training run records loss, accuracy, learning rate, batch size and random seed. Two runs with identical documented settings produce different test accuracies, 88.4% and 84.9%; only the higher result appears in the published summary. The training dataset is class-imbalanced, and the team uses accuracy as its sole metric. A model registry stores artefacts with SHA-256 checksums and Ed25519 signatures. The download client checks the checksum but does not verify the signature. Registry access uses TLS, while the signing private key is accessible to the entire build-agent group. The platform is decomposed into scheduler, trainer, artefact store and evaluator components. A deployment diagram places trainers on GPU nodes; an activity diagram models the build-and-release pipeline. The team estimates the probability of a successful end-to-end run from independent stage success probabilities and uses Monte Carlo simulation to estimate expected GPU-hours. The report claims the pipeline is reliable and reproducible but does not publish the generator, seed policy or failed-run count.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 18,
+    "questions": [
+      {
+        "originalNumber": 65,
+        "caseOrder": 1,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 17.1 (Section 17): Two runs with identical documented settings produce 88.4% and 84.9% accuracy. What is the most defensible reporting practice?",
+        "options": [
+          { "label": "A", "text": "Report both runs and investigate or quantify run-to-run variability." },
+          { "label": "B", "text": "Publish only the higher result because it is the best achievable outcome." },
+          { "label": "C", "text": "Average the two values and omit the individual runs." },
+          { "label": "D", "text": "Treat the lower result as invalid without further investigation." }
+        ],
+        "answers": ["A"],
+        "explanation": "Selective reporting is misleading. Both outcomes and the reproducibility protocol should be disclosed.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 66,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 17.2 (Section 17): Which steps improve the validity of the model evaluation?",
+        "options": [
+          { "label": "A", "text": "Report metrics suited to class imbalance, including class-specific precision and recall." },
+          { "label": "B", "text": "Record seeds and relevant software, hardware and data-split details." },
+          { "label": "C", "text": "Use a group-appropriate split where samples share an underlying source or entity." },
+          { "label": "D", "text": "Treat accuracy as sufficient whenever the test set is large." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Imbalance, correlated samples and stochastic training require appropriate metrics and reproducibility details.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 67,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 17.3 (Section 17): The client verifies SHA-256 but not the Ed25519 signature. What protection is missing?",
+        "options": [
+          { "label": "A", "text": "Authentication of artefact origin under the trusted signing key" },
+          { "label": "B", "text": "Compression integrity only" },
+          { "label": "C", "text": "GPU scheduling fairness" },
+          { "label": "D", "text": "Model calibration" }
+        ],
+        "answers": ["A"],
+        "explanation": "A checksum can detect changes relative to a trusted digest; signature verification authenticates the signer and protects against unauthorised substitution.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 68,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 17.4 (Section 17): Which statements about the registry's cryptographic controls are correct?",
+        "options": [
+          { "label": "A", "text": "TLS protects data in transit to and from the registry." },
+          { "label": "B", "text": "A broadly accessible signing private key weakens confidence in the origin of signed artefacts." },
+          { "label": "C", "text": "Signature verification should be performed using a trusted public key." },
+          { "label": "D", "text": "A valid signature proves the model is accurate and free of bias." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Signatures establish authenticity and integrity, not model quality. Private-key protection is essential.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 69,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 18.1 (Section 18): If a pipeline has four independent stages with success probabilities 0.99, 0.98, 0.97 and 0.96, and every stage must succeed, which expression gives end-to-end success?",
+        "options": [
+          { "label": "A", "text": "0.99 + 0.98 + 0.97 + 0.96" },
+          { "label": "B", "text": "0.99 × 0.98 × 0.97 × 0.96" },
+          { "label": "C", "text": "1 − (0.01 × 0.02 × 0.03 × 0.04)" },
+          { "label": "D", "text": "The minimum of the four probabilities" }
+        ],
+        "answers": ["B"],
+        "explanation": "For a series system with independent stages, all stages must succeed, so multiply their success probabilities.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 70,
+        "caseOrder": 6,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 18.2 (Section 18): Which statements about Monte Carlo estimation and reproducibility are correct?",
+        "options": [
+          { "label": "A", "text": "A documented pseudo-random seed can support repeatability of a simulation run." },
+          { "label": "B", "text": "The Law of Large Numbers explains convergence of sample averages under suitable conditions." },
+          { "label": "C", "text": "A deterministic pseudo-random generator makes simulation results inherently unusable." },
+          { "label": "D", "text": "The generator algorithm, seed policy and run count should be documented." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Pseudo-randomness is deterministic but useful and reproducible. Method details and sampling uncertainty should be reported.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 71,
+        "caseOrder": 7,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 18.3 (Section 18): Which UML diagram best shows the scheduler, trainer, artefact store and evaluator as software units and their interfaces?",
+        "options": [
+          { "label": "A", "text": "Component diagram" },
+          { "label": "B", "text": "State machine diagram" },
+          { "label": "C", "text": "Use-case description only" },
+          { "label": "D", "text": "Object diagram" }
+        ],
+        "answers": ["A"],
+        "explanation": "A component diagram represents modular software units and their provided or required interfaces.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 72,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 18.4 (Section 18): Which architectural and research conclusions are justified?",
+        "options": [
+          { "label": "A", "text": "A deployment diagram can show trainer components allocated to GPU nodes." },
+          { "label": "B", "text": "An activity diagram can model the build-and-release workflow." },
+          { "label": "C", "text": "The higher accuracy alone establishes reproducibility." },
+          { "label": "D", "text": "Failed runs should be included or accounted for when assessing pipeline reliability." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Deployment and activity diagrams have the stated roles. Reproducibility requires more than the best observed result, and failed runs affect reliability estimates.",
+        "sourcePage": 19
+      }
+    ]
+  }
+]

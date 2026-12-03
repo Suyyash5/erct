@@ -1,0 +1,802 @@
+[
+  {
+    "originalNumber": 51,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A DFA over alphabet {0,1} with n states has how many defined outgoing transitions in total?",
+    "options": [
+      { "label": "A", "text": "n" },
+      { "label": "B", "text": "2n" },
+      { "label": "C", "text": "at most 2n-1" },
+      { "label": "D", "text": "2^n" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 52,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "The subset construction for an NFA with n states has at most how many DFA states?",
+    "options": [
+      { "label": "A", "text": "n" },
+      { "label": "B", "text": "2n" },
+      { "label": "C", "text": "2^n" },
+      { "label": "D", "text": "n!" }
+    ],
+    "answers": ["C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 53,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Which regular expression denotes binary strings ending in 01?",
+    "options": [
+      { "label": "A", "text": "(0+1)*01" },
+      { "label": "B", "text": "01(0+1)*" },
+      { "label": "C", "text": "(01)*" },
+      { "label": "D", "text": "(0+1)01*" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 54,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which operations preserve regularity of regular languages?",
+    "options": [
+      { "label": "A", "text": "Union" },
+      { "label": "B", "text": "Complement" },
+      { "label": "C", "text": "Intersection" },
+      { "label": "D", "text": "Reversal" }
+    ],
+    "answers": ["A", "B", "C", "D"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 8
+  },
+  {
+    "originalNumber": 55,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which languages over {a,b} are regular?",
+    "options": [
+      { "label": "A", "text": "Strings ending in ab" },
+      { "label": "B", "text": "Strings with an even number of a symbols" },
+      { "label": "C", "text": "{a^n b^n : n >= 0}" },
+      { "label": "D", "text": "Strings with at most three b symbols" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 56,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "If two prefixes are distinguishable by a suffix with respect to L, then a minimal DFA for L must:",
+    "options": [
+      { "label": "A", "text": "merge them" },
+      { "label": "B", "text": "put them in distinct states" },
+      { "label": "C", "text": "reject both prefixes" },
+      { "label": "D", "text": "have infinitely many states" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 57,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A DFA minimization procedure first removes:",
+    "options": [
+      { "label": "A", "text": "reachable accepting states" },
+      { "label": "B", "text": "unreachable states" },
+      { "label": "C", "text": "all cycles" },
+      { "label": "D", "text": "all dead states regardless of reachability" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 58,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A Mealy machine associates output with:",
+    "options": [
+      { "label": "A", "text": "transitions" },
+      { "label": "B", "text": "states only" },
+      { "label": "C", "text": "stack symbols" },
+      { "label": "D", "text": "productions" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 59,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "The pumping lemma for regular languages is primarily useful for proving:",
+    "options": [
+      { "label": "A", "text": "some languages are not regular" },
+      { "label": "B", "text": "every language is regular" },
+      { "label": "C", "text": "a specific DFA is minimal" },
+      { "label": "D", "text": "all CFLs are ambiguous" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 60,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Which grammar is right-linear?",
+    "options": [
+      { "label": "A", "text": "S -> aS or b" },
+      { "label": "B", "text": "S -> aSb or epsilon" },
+      { "label": "C", "text": "S -> SS or a" },
+      { "label": "D", "text": "S -> aSb or bSa" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 61,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which claims about context-free languages are valid?",
+    "options": [
+      { "label": "A", "text": "Their union is context-free" },
+      { "label": "B", "text": "Their concatenation is context-free" },
+      { "label": "C", "text": "Their intersection with a regular language is context-free" },
+      { "label": "D", "text": "The intersection of any two CFLs must be context-free" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 62,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Which language is accepted by a PDA using a stack but not by any DFA?",
+    "options": [
+      { "label": "A", "text": "{a^n b^n : n >= 0}" },
+      { "label": "B", "text": "a*b*" },
+      { "label": "C", "text": "{a,b}*" },
+      { "label": "D", "text": "finite strings of length at most 3" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 9
+  },
+  {
+    "originalNumber": 63,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Which form restricts CFG productions to A -> BC or A -> a, apart from an optional start epsilon rule?",
+    "options": [
+      { "label": "A", "text": "Chomsky normal form" },
+      { "label": "B", "text": "Greibach normal form" },
+      { "label": "C", "text": "right-linear form" },
+      { "label": "D", "text": "unrestricted form" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 64,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "For a CFG in CNF, a nonempty string of length n has a derivation using exactly how many productions?",
+    "options": [
+      { "label": "A", "text": "n" },
+      { "label": "B", "text": "2n-1" },
+      { "label": "C", "text": "n^2" },
+      { "label": "D", "text": "2^n" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 65,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Which is context-free but not deterministic context-free?",
+    "options": [
+      { "label": "A", "text": "The palindrome language {w w^R : w in {a,b}*} without a separator" },
+      { "label": "B", "text": "{a^n b^n : n >= 0}" },
+      { "label": "C", "text": "a*b*" },
+      { "label": "D", "text": "{a^n b^n c^n : n >= 0}" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 66,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A linear bounded automaton has tape space:",
+    "options": [
+      { "label": "A", "text": "bounded linearly by input length" },
+      { "label": "B", "text": "unlimited exponential space by definition" },
+      { "label": "C", "text": "always constant" },
+      { "label": "D", "text": "zero for empty input only" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 67,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "If a TM halts and accepts precisely strings in L and halts and rejects every other input, L is:",
+    "options": [
+      { "label": "A", "text": "recursive" },
+      { "label": "B", "text": "non-recursively enumerable" },
+      { "label": "C", "text": "necessarily finite" },
+      { "label": "D", "text": "undecidable" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 68,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A recognizer for an RE language on strings not in the language may:",
+    "options": [
+      { "label": "A", "text": "loop indefinitely" },
+      { "label": "B", "text": "always accept" },
+      { "label": "C", "text": "always halt and reject" },
+      { "label": "D", "text": "need no tape" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 69,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A multitape TM compared with a single-tape TM is:",
+    "options": [
+      { "label": "A", "text": "more powerful in computability" },
+      { "label": "B", "text": "equivalent in computability" },
+      { "label": "C", "text": "unable to recognize RE languages" },
+      { "label": "D", "text": "restricted to regular languages" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 70,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which languages are necessarily recursively enumerable?",
+    "options": [
+      { "label": "A", "text": "Every decidable language" },
+      { "label": "B", "text": "Every regular language" },
+      { "label": "C", "text": "Every context-free language" },
+      { "label": "D", "text": "Complement of every RE language" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 10
+  },
+  {
+    "originalNumber": 71,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Why does a hypothetical universal halting decider lead to contradiction?",
+    "options": [
+      { "label": "A", "text": "Diagonal self-reference constructs a program that disagrees with its prediction" },
+      { "label": "B", "text": "No TM can encode another TM" },
+      { "label": "C", "text": "All infinite loops halt eventually" },
+      { "label": "D", "text": "Finite automata are undecidable" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 72,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Rice's theorem applies to:",
+    "options": [
+      { "label": "A", "text": "nontrivial semantic properties of TM-recognized languages" },
+      { "label": "B", "text": "the number of symbols in a program source" },
+      { "label": "C", "text": "all syntactic properties of DFAs" },
+      { "label": "D", "text": "runtime of every fixed program on one fixed input" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 73,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "The Post Correspondence Problem is:",
+    "options": [
+      { "label": "A", "text": "decidable by exhaustive search with guaranteed termination" },
+      { "label": "B", "text": "undecidable in general" },
+      { "label": "C", "text": "regular" },
+      { "label": "D", "text": "NP-complete and decidable" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 74,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A polynomial reduction A <=p B establishes that:",
+    "options": [
+      { "label": "A", "text": "if B is easy then A is easy" },
+      { "label": "B", "text": "if A is easy then B is easy" },
+      { "label": "C", "text": "A and B have identical runtimes" },
+      { "label": "D", "text": "B must be undecidable" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 75,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "To establish a problem X as NP-complete, demonstrate X is in NP and:",
+    "options": [
+      { "label": "A", "text": "an NP-complete problem reduces to X in polynomial time" },
+      { "label": "B", "text": "X reduces to an NP-complete problem" },
+      { "label": "C", "text": "X has exponential brute force" },
+      { "label": "D", "text": "X is undecidable" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 76,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "Cook-Levin establishes NP-completeness of:",
+    "options": [
+      { "label": "A", "text": "SAT" },
+      { "label": "B", "text": "DFA emptiness" },
+      { "label": "C", "text": "the halting problem" },
+      { "label": "D", "text": "CFG membership" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 77,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "The Church-Turing thesis is:",
+    "options": [
+      { "label": "A", "text": "a proved complexity separation" },
+      { "label": "B", "text": "a claim relating effective computability to TM computability" },
+      { "label": "C", "text": "a proof P=NP" },
+      { "label": "D", "text": "an algorithm deciding halting" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 78,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which claims are correct?",
+    "options": [
+      { "label": "A", "text": "Every regular language is context-free" },
+      { "label": "B", "text": "Every context-free language is decidable" },
+      { "label": "C", "text": "Every decidable language is RE" },
+      { "label": "D", "text": "Every RE language is decidable" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 11
+  },
+  {
+    "originalNumber": 79,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "The intersection of a CFL and a regular language is:",
+    "options": [
+      { "label": "A", "text": "always CFL" },
+      { "label": "B", "text": "always regular" },
+      { "label": "C", "text": "always empty" },
+      { "label": "D", "text": "possibly undecidable" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 80,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "If L and its complement are both RE, then L is:",
+    "options": [
+      { "label": "A", "text": "decidable" },
+      { "label": "B", "text": "necessarily finite" },
+      { "label": "C", "text": "nonregular" },
+      { "label": "D", "text": "not context-free" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 81,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A vision model gets 99% training accuracy and 68% validation accuracy. What is the best first intervention?",
+    "options": [
+      { "label": "A", "text": "Add dropout or augmentation and check leakage" },
+      { "label": "B", "text": "Add many more dense layers" },
+      { "label": "C", "text": "Choose hyperparameters on the test set" },
+      { "label": "D", "text": "Remove validation data" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 82,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCMA",
+    "statement": "A hospital model has 1% positive cases and reports 99% accuracy by predicting all negatives. Which metrics are informative?",
+    "options": [
+      { "label": "A", "text": "Positive-class recall" },
+      { "label": "B", "text": "Precision-recall curve" },
+      { "label": "C", "text": "Confusion matrix" },
+      { "label": "D", "text": "Accuracy alone as sufficient evidence" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 83,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A defect classifier predicts 20 positives; 15 are correct, while 5 actual defects are missed. What is recall?",
+    "options": [
+      { "label": "A", "text": "0.50" },
+      { "label": "B", "text": "0.60" },
+      { "label": "C", "text": "0.75" },
+      { "label": "D", "text": "0.90" }
+    ],
+    "answers": ["C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 84,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A 64x64 RGB image passes through 16 filters of size 3x3, stride 1, padding 1. Output shape is:",
+    "options": [
+      { "label": "A", "text": "64x64x16" },
+      { "label": "B", "text": "62x62x16" },
+      { "label": "C", "text": "64x64x3" },
+      { "label": "D", "text": "32x32x16" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 85,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCMA",
+    "statement": "A deployed detector misses small objects. Which changes are plausible to evaluate?",
+    "options": [
+      { "label": "A", "text": "Use higher input resolution if compute permits" },
+      { "label": "B", "text": "Inspect anchor or feature scale coverage" },
+      { "label": "C", "text": "Add correctly labeled small-object examples" },
+      { "label": "D", "text": "Delete all small-object labels from validation" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 12
+  },
+  {
+    "originalNumber": 86,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCMA",
+    "statement": "A small medical image dataset is fine-tuned from a pretrained CNN. Which actions protect evaluation quality?",
+    "options": [
+      { "label": "A", "text": "Split by patient before augmenting" },
+      { "label": "B", "text": "Tune on validation patients" },
+      { "label": "C", "text": "Keep test patients unseen until final evaluation" },
+      { "label": "D", "text": "Put augmented copies of the same patient in both train and test" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 87,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A model for road scenes must give every pixel a road, vehicle, or pedestrian class but need not count vehicles separately. Choose:",
+    "options": [
+      { "label": "A", "text": "semantic segmentation" },
+      { "label": "B", "text": "instance segmentation" },
+      { "label": "C", "text": "image captioning" },
+      { "label": "D", "text": "regression on one scalar" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 88,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A model must produce distinct masks for two cars of the same class. Choose:",
+    "options": [
+      { "label": "A", "text": "instance segmentation" },
+      { "label": "B", "text": "semantic segmentation alone" },
+      { "label": "C", "text": "image classification" },
+      { "label": "D", "text": "autoencoding alone" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 89,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A long review sentiment classifier loses early context with a plain RNN. Which replacement directly addresses long-range dependencies?",
+    "options": [
+      { "label": "A", "text": "LSTM" },
+      { "label": "B", "text": "linear regression on last token" },
+      { "label": "C", "text": "single 1x1 convolution on final token" },
+      { "label": "D", "text": "random output layer" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 90,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A GAN generates almost the same face for many latent vectors. This is:",
+    "options": [
+      { "label": "A", "text": "mode collapse" },
+      { "label": "B", "text": "underflow in IoU" },
+      { "label": "C", "text": "teacher forcing" },
+      { "label": "D", "text": "data normalization" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 91,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCMA",
+    "statement": "An image classification team finds test-set performance unexpectedly high. Which checks detect leakage?",
+    "options": [
+      { "label": "A", "text": "Verify split occurred before augmentation" },
+      { "label": "B", "text": "Check duplicate images across splits" },
+      { "label": "C", "text": "Ensure normalization was fitted on training data only" },
+      { "label": "D", "text": "Tune model selection repeatedly on test labels" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 92,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A VAE reconstructs inputs well but samples from the prior are poor because encoder distributions drift far from the prior. Which objective component helps?",
+    "options": [
+      { "label": "A", "text": "KL regularization" },
+      { "label": "B", "text": "IoU threshold" },
+      { "label": "C", "text": "NMS" },
+      { "label": "D", "text": "hinge penalty on detector boxes" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 13
+  },
+  {
+    "originalNumber": 93,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A tokenizer must accept strings whose binary representation has an even number of 1s. Minimum complete DFA states required:",
+    "options": [
+      { "label": "A", "text": "1" },
+      { "label": "B", "text": "2" },
+      { "label": "C", "text": "3" },
+      { "label": "D", "text": "4" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 94,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A validator recognizes strings ending in 01. After reading 0101, it should:",
+    "options": [
+      { "label": "A", "text": "accept" },
+      { "label": "B", "text": "reject" },
+      { "label": "C", "text": "loop" },
+      { "label": "D", "text": "require a stack" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 95,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCMA",
+    "statement": "A log pattern must capture any binary string containing 101 as a substring. Which descriptions work?",
+    "options": [
+      { "label": "A", "text": "Regular expression (0+1)*101(0+1)*" },
+      { "label": "B", "text": "A DFA that tracks the longest prefix of 101 seen" },
+      { "label": "C", "text": "An NFA that guesses where 101 begins" },
+      { "label": "D", "text": "A PDA is strictly necessary" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 96,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A parser needs balanced parentheses of arbitrary nesting depth. Which recognizer class is sufficient?",
+    "options": [
+      { "label": "A", "text": "finite automaton" },
+      { "label": "B", "text": "pushdown automaton" },
+      { "label": "C", "text": "Mealy machine with two states" },
+      { "label": "D", "text": "a fixed-length regex without recursive extensions" }
+    ],
+    "answers": ["B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 97,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A tool claims it can always decide whether any submitted program eventually halts on any input. This conflicts with:",
+    "options": [
+      { "label": "A", "text": "halting undecidability" },
+      { "label": "B", "text": "DFA closure" },
+      { "label": "C", "text": "CNF construction" },
+      { "label": "D", "text": "Bayes' theorem" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 98,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A grammar produces the same arithmetic expression with two different parse trees and evaluation orders. The immediate issue is:",
+    "options": [
+      { "label": "A", "text": "ambiguity" },
+      { "label": "B", "text": "unreachability only" },
+      { "label": "C", "text": "finite-state minimization" },
+      { "label": "D", "text": "regular closure" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 99,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCSA",
+    "statement": "A researcher proves 3-SAT <=p NEW and NEW belongs to NP. The conclusion is:",
+    "options": [
+      { "label": "A", "text": "NEW is NP-complete" },
+      { "label": "B", "text": "NEW is undecidable" },
+      { "label": "C", "text": "3-SAT is in P" },
+      { "label": "D", "text": "NEW is regular" }
+    ],
+    "answers": ["A"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 14
+  },
+  {
+    "originalNumber": 100,
+    "subjectSlug": "scenario-based-case-studies",
+    "questionType": "MCMA",
+    "statement": "A verifier checks a proposed schedule in polynomial time. What follows from this fact alone?",
+    "options": [
+      { "label": "A", "text": "The decision problem is in NP if certificates are polynomially bounded" },
+      { "label": "B", "text": "A yes-instance has a polynomially verifiable witness" },
+      { "label": "C", "text": "The decision problem is NP-complete" },
+      { "label": "D", "text": "A polynomial-time solver has been found" }
+    ],
+    "answers": ["A", "B"],
+    "hint": null,
+    "sourcePdf": "DL_Automata_100_MCQ_MSQ_Case_Practice.pdf",
+    "sourcePage": 15
+  }
+]

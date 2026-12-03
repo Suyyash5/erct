@@ -1,0 +1,275 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("STUDENT") // "STUDENT" | "ADMIN"
+  createdAt    DateTime @default(now())
+
+  sessions       PracticeSession[]
+  bookmarks      Bookmark[]
+  notes          QuestionNote[]
+  attemptHistory AttemptHistory[]
+  examPapers     ExamPaper[]
+  importBatches  PdfImportBatch[]
+}
+
+model Subject {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String   @unique
+  description String?
+  orderIndex  Int      @default(0)
+  colorHex    String   @default("#1e3a8a")
+
+  questions Question[]
+  cases     CaseStudy[]
+  sessions  PracticeSession[]
+}
+
+model CaseStudy {
+  id          String   @id @default(cuid())
+  caseNumber  Int      @unique
+  title       String
+  description String
+  difficulty  String?  // "MODERATE" | "DIFFICULT"
+  subjectId   String
+  sourcePdf   String
+  sourcePage  Int
+  createdAt   DateTime @default(now())
+
+  subject        Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  questions      Question[]
+  examPaperCases ExamPaperCase[]
+  sessions       PracticeSession[]
+}
+
+model Question {
+  id             String   @id @default(cuid())
+  subjectId      String
+  caseId         String?
+  caseOrder      Int?
+  originalNumber Int
+  questionType   String   // "MCSA" | "MCMA"
+  statement      String
+  explanation    String?
+  hint           String?
+  sourcePdf      String
+  sourcePage     Int
+  sourceRefsJson String   @default("[]")
+  difficulty     String?  // "MODERATE" | "DIFFICULT"
+  maxMarks       Float    @default(1)
+  isActive       Boolean  @default(true)
+  needsReview    Boolean  @default(false)
+  reviewNotes    String?
+  contentHash    String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  subject            Subject             @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  caseStudy          CaseStudy?          @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  options            Option[]
+  answerKeys         AnswerKey[]
+  studentResponses   StudentResponse[]
+  bookmarks          Bookmark[]
+  notes              QuestionNote[]
+  attemptHistory     AttemptHistory[]
+  examPaperQuestions ExamPaperQuestion[]
+
+  @@index([subjectId])
+  @@index([caseId])
+  @@index([questionType])
+}
+
+model Option {
+  id         String @id @default(cuid())
+  questionId String
+  label      String // "A", "B", "C", "D", ...
+  text       String
+  orderIndex Int
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, label])
+  @@index([questionId])
+}
+
+model AnswerKey {
+  id          String @id @default(cuid())
+  questionId  String
+  optionLabel String // "A", "B", "C", "D"
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, optionLabel])
+  @@index([questionId])
+}
+
+model ExamPaper {
+  id                 String   @id @default(cuid())
+  title              String
+  description        String?
+  totalCases         Int      @default(7)
+  questionsPerCase   Int      @default(10)
+  totalQuestions     Int      @default(70)
+  totalMarks         Float    @default(100)
+  configJson         String   @default("{}")
+  createdById        String?
+  isOfficialTemplate Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  createdBy User?               @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  cases     ExamPaperCase[]
+  questions ExamPaperQuestion[]
+  sessions  PracticeSession[]
+}
+
+model ExamPaperCase {
+  id         String @id @default(cuid())
+  paperId    String
+  caseId     String
+  orderIndex Int
+
+  paper     ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  caseStudy CaseStudy @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, caseId])
+  @@index([paperId])
+}
+
+model ExamPaperQuestion {
+  id         String @id @default(cuid())
+  paperId    String
+  questionId String
+  orderIndex Int
+  marks      Float  @default(1)
+
+  paper    ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  question Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, questionId])
+  @@index([paperId])
+}
+
+model PracticeSession {
+  id                   String    @id @default(cuid())
+  userId               String
+  mode                 String    // "SUBJECT_ALL" | "SUBJECT_MCSA" | "SUBJECT_MCMA" | "SUBJECT_INCORRECT" | "SUBJECT_UNATTEMPTED" | "SUBJECT_RANDOM" | "CASE_STUDY" | "FULL_EXAM" | "BOOKMARKED" | "INCORRECT_REVIEW"
+  title                String
+  subjectId            String?
+  caseId               String?
+  paperId              String?
+  isTimed              Boolean   @default(false)
+  durationSeconds      Int?
+  startedAt            DateTime  @default(now())
+  endsAt               DateTime?
+  submittedAt          DateTime?
+  status               String    @default("IN_PROGRESS") // "IN_PROGRESS" | "SUBMITTED" | "EXPIRED"
+  totalQuestions       Int
+  maxMarks             Float
+  obtainedMarks        Float     @default(0)
+  correctCount         Int       @default(0)
+  partialCount         Int       @default(0)
+  incorrectCount       Int       @default(0)
+  unattemptedCount     Int       @default(0)
+  timeSpentSeconds     Int       @default(0)
+  sessionQuestionsJson String    // Ordered [{questionId, maxMarks, orderIndex, caseId}]
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject   Subject?          @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  caseStudy CaseStudy?        @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  paper     ExamPaper?        @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  responses StudentResponse[]
+  attempts  AttemptHistory[]
+
+  @@index([userId, status])
+  @@index([userId, startedAt])
+}
+
+model StudentResponse {
+  id                  String   @id @default(cuid())
+  sessionId           String
+  questionId          String
+  selectedOptionsJson String   @default("[]")
+  isMarkedForReview   Boolean  @default(false)
+  isVisited           Boolean  @default(false)
+  marksAwarded        Float    @default(0)
+  maxMarks            Float    @default(1)
+  outcome             String   @default("UNATTEMPTED") // "CORRECT" | "PARTIAL" | "INCORRECT" | "UNATTEMPTED"
+  updatedAt           DateTime @updatedAt
+
+  session  PracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, questionId])
+  @@index([sessionId])
+}
+
+model AttemptHistory {
+  id                  String   @id @default(cuid())
+  userId              String
+  questionId          String
+  sessionId           String
+  selectedOptionsJson String
+  marksAwarded        Float
+  maxMarks            Float
+  outcome             String   // "CORRECT" | "PARTIAL" | "INCORRECT" | "UNATTEMPTED"
+  attemptedAt         DateTime @default(now())
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  session  PracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, questionId])
+  @@index([userId, attemptedAt])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId])
+}
+
+model QuestionNote {
+  id         String   @id @default(cuid())
+  userId     String
+  questionId String
+  note       String
+  updatedAt  DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId])
+}
+
+model PdfImportBatch {
+  id                String   @id @default(cuid())
+  filename          String
+  totalExtracted    Int
+  flaggedCount      Int      @default(0)
+  duplicatesSkipped Int      @default(0)
+  status            String   @default("COMPLETED")
+  summaryJson       String   @default("{}")
+  importedById      String?
+  createdAt         DateTime @default(now())
+
+  importedBy User? @relation(fields: [importedById], references: [id], onDelete: SetNull)
+}

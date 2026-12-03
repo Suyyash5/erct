@@ -1,0 +1,573 @@
+[
+  {
+    "caseNumber": 42,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Defect Classifier: Split Design, Class Imbalance and Deployment Drift",
+    "description": "Meridian Components trains a convolutional classifier to flag surface defects on machined parts. The dataset holds 48,000 images at 512x512 pixels drawn from 6 production lines, of which 1,440 (3 per cent) are labelled defective. The model is a ResNet-18 fine-tuned for 40 epochs with batch size 64, Adam at learning rate 1e-4, and binary cross-entropy. The experiment log of 9 October reports 97.0 per cent test accuracy and the project summary describes the model as \"production ready\".\n\nThe split was produced by shuffling all 48,000 images and taking 80/10/10. Each part was photographed 4 times from different angles under the same part identifier, and the identifier was not used in splitting. Data augmentation applies random horizontal flips, rotations up to 15 degrees and brightness jitter; augmentation was applied before the split rather than after.\n\nTraining loss falls to 0.04 by epoch 12 while validation loss reaches a minimum of 0.21 at epoch 9 and rises to 0.38 by epoch 40, and the checkpoint retained is the one from epoch 40. No early stopping was configured and dropout is set to 0.0. A second run with the same configuration but seed 7 instead of seed 0 reports 95.8 per cent accuracy; only the higher figure appears in the summary.\n\nLine 6 was commissioned in September and contributes 300 images, all from the final week of the collection window. In deployment the classifier flags 11 per cent of parts from line 6 against 2 per cent elsewhere. The inference service is modelled with a component diagram separating ingest, preprocess and predict, a sequence diagram for a single prediction, and a state machine over an inspection record across captured, scored, reviewed and closed. The quality manager wants the model live before the December audit; the data lead requires the split rebuilt first.",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 20,
+    "questions": [
+      {
+        "originalNumber": 41,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 11): Each part was photographed 4 times under one identifier and the split shuffled images rather than parts. What does this do to the reported 97.0 per cent?",
+        "options": [
+          { "label": "A", "text": "Images of the same physical part appear in both training and test sets, so the test score partly measures recall of parts already seen and overstates performance on genuinely unseen parts." },
+          { "label": "B", "text": "It has no effect on the reported figure, because the 4 views differ in angle and therefore constitute 4 independent observations for the purposes of evaluation." },
+          { "label": "C", "text": "It lowers the reported figure, because near-duplicate images within the training set reduce the effective diversity the model can learn from." },
+          { "label": "D", "text": "It affects only the validation split, since the test split is drawn last and therefore cannot overlap with training data." }
+        ],
+        "answers": ["A"],
+        "explanation": "Grouped observations must be split by group; splitting by image leaks the same part across the boundary so the test set is no longer held out. Different angles of one part are not independent, and the 80/10/10 shuffle offers no protection to either held-out split.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 42,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 11): The dataset is 3 per cent defective and the log reports 97.0 per cent accuracy. Which conclusions are warranted?",
+        "options": [
+          { "label": "A", "text": "A classifier predicting the majority class for every input would score about 97 per cent, so the reported accuracy is consistent with a model that detects no defects at all." },
+          { "label": "B", "text": "Accuracy is the wrong primary metric under this imbalance, and precision, recall and the confusion matrix for the defective class should be reported instead." },
+          { "label": "C", "text": "Because missing a defect and raising a false alarm have different costs in manufacturing, the operating threshold should be chosen against those costs rather than left at 0.5." },
+          { "label": "D", "text": "The accuracy figure is adequate provided the test split preserves the same 3 per cent defective proportion as the full dataset." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Under 3 per cent prevalence, majority-class prediction alone reaches 97 per cent, so accuracy is uninformative and class-specific metrics with a cost-driven threshold are required. Preserving the proportion makes the metric no more informative, which is the fourth option's error.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 43,
+        "caseOrder": 3,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 11): Training loss falls to 0.04 by epoch 12 while validation loss bottoms at 0.21 at epoch 9 and rises to 0.38 by epoch 40, and the epoch-40 checkpoint was retained. What should be concluded?",
+        "options": [
+          { "label": "A", "text": "The divergence from epoch 9 onward is overfitting, so the epoch-9 checkpoint should have been retained and early stopping configured on validation loss." },
+          { "label": "B", "text": "The rising validation loss indicates the learning rate of 1e-4 is too low, so training should be repeated at a higher rate for the same 40 epochs." },
+          { "label": "C", "text": "The gap indicates underfitting, since a training loss of 0.04 shows the model has not yet reached the capacity the task requires." },
+          { "label": "D", "text": "The epoch-40 checkpoint is correct because validation loss is noisy and the final epoch always reflects the most fully trained weights." }
+        ],
+        "answers": ["A"],
+        "explanation": "Training loss falling while validation loss rises is the signature of overfitting, so the best-validation checkpoint is the one to keep. A training loss of 0.04 is the opposite of underfitting, and the last epoch is not automatically the best.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 44,
+        "caseOrder": 4,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 11): Augmentation was applied before the split rather than after. Which consequences follow?",
+        "options": [
+          { "label": "A", "text": "Augmented variants of one original image can be distributed across training and test, so transformed copies of test images appear during training." },
+          { "label": "B", "text": "The test score is inflated for the same reason as the part-identifier leak, since the boundary no longer separates genuinely distinct source material." },
+          { "label": "C", "text": "Augmentation should be applied only to the training split after the split is made, so that the validation and test splits consist of unmodified images." },
+          { "label": "D", "text": "Applying augmentation before the split is acceptable because the transformations are label-preserving and therefore cannot leak information." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Pre-split augmentation distributes transformed copies of the same image across the boundary, inflating the score, so augmentation belongs after the split and on training data only. Label preservation is irrelevant to the leak, which concerns image identity.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 45,
+        "caseOrder": 5,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 12): Line 6 was commissioned in September, contributes 300 of 48,000 images all from the final week, and is flagged at 11 per cent in deployment against 2 per cent elsewhere. What is the most likely explanation?",
+        "options": [
+          { "label": "A", "text": "Line 6 is under-represented and its images come from one narrow window, so the model has seen too little of its appearance and the elevated flag rate most likely reflects distribution shift rather than genuinely worse parts." },
+          { "label": "B", "text": "Line 6 genuinely produces defects at about 11 per cent, since the classifier achieved 97 per cent accuracy and is therefore reliable on every line." },
+          { "label": "C", "text": "The elevated rate is a threshold artefact that would disappear if the decision threshold were raised uniformly across all 6 lines." },
+          { "label": "D", "text": "Line 6 images were augmented more heavily than the others, which is the only mechanism by which a per-line flag rate can diverge." }
+        ],
+        "answers": ["A"],
+        "explanation": "A 300 images from one week is thin and unrepresentative coverage of a new line, so the gap points to shift between training and serving distributions. The aggregate accuracy says nothing about a subgroup, and a uniform threshold change would move every line's rate together.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 46,
+        "caseOrder": 6,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 12): Which investigative steps would distinguish genuine defects on line 6 from distribution shift?",
+        "options": [
+          { "label": "A", "text": "Have inspectors review a random sample of the parts line 6 flagged, which establishes directly what proportion of the flags are correct." },
+          { "label": "B", "text": "Compare image statistics such as brightness, contrast and framing between line 6 and the other lines, since a systematic capture difference would explain the shift." },
+          { "label": "C", "text": "Report per-line precision and recall rather than a single aggregate figure, so subgroup performance is visible rather than averaged away." },
+          { "label": "D", "text": "Retrain on line 6 images alone, since a model fitted to that line would necessarily resolve whether its parts are defective." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Ground-truth review settles the flags, capture statistics test the shift hypothesis, and per-line metrics make the subgroup visible. Retraining on 300 images from one line would fit that line's appearance without establishing what the parts actually are.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 47,
+        "caseOrder": 7,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 12): A second run with seed 7 reports 95.8 per cent against 97.0 per cent for seed 0, and only the higher figure appears in the summary. What is required?",
+        "options": [
+          { "label": "A", "text": "Both runs should be reported, and with a spread of 1.2 percentage points across seeds the result should be given as a mean with variation over several seeds rather than as a single number." },
+          { "label": "B", "text": "The higher figure is correct to report because it demonstrates the configuration's achievable performance under favourable initialisation." },
+          { "label": "C", "text": "The two runs should be averaged to 96.4 per cent and reported as a single figure without reference to the seeds." },
+          { "label": "D", "text": "Seed variation is an implementation detail and need not be reported, since both runs used an identical configuration." }
+        ],
+        "answers": ["A"],
+        "explanation": "Selecting the better seed is selective reporting; variation across seeds is part of the result and should be reported as a mean with spread. Averaging silently hides that spread, and a 1.2-point range is material rather than an implementation detail.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 48,
+        "caseOrder": 8,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 12): Dropout is set to 0.0 and no early stopping is configured. Which statements about the available regularisation measures are correct?",
+        "options": [
+          { "label": "A", "text": "Early stopping on validation loss would have retained the epoch-9 checkpoint, which is the cheapest available remedy for the observed divergence." },
+          { "label": "B", "text": "Non-zero dropout randomly deactivates units during training, discouraging the network from depending on any single activation path." },
+          { "label": "C", "text": "Weight decay penalises large parameter magnitudes and would act alongside dropout rather than as a substitute for it." },
+          { "label": "D", "text": "Increasing the batch size from 64 would regularise the model, because larger batches produce gradient estimates that generalise better by construction." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Early stopping, dropout and weight decay are the standard measures and act through different mechanisms. Larger batches give lower-variance gradient estimates but are not a regularisation mechanism; if anything the reduced gradient noise cuts the other way.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 49,
+        "caseOrder": 9,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 13): Labels for the defective class are produced by 3 inspectors and no inter-rater agreement was computed. Why does this matter to the 97.0 per cent figure?",
+        "options": [
+          { "label": "A", "text": "Measured performance is bounded by label quality, so without an agreement statistic it is unknown whether residual errors are model failures or label noise." },
+          { "label": "B", "text": "It matters only for the training split, because test labels are used for scoring rather than for fitting and therefore need no agreement check." },
+          { "label": "C", "text": "It does not matter, because binary cross-entropy is robust to label noise by construction and corrects disagreement during training." },
+          { "label": "D", "text": "It matters only if the 3 inspectors labelled disjoint subsets, since overlapping assignments make agreement irrelevant." }
+        ],
+        "answers": ["A"],
+        "explanation": "A model cannot be measured more precisely than its reference labels, so agreement bounds the interpretation of the error rate. Test labels matter most of all, and cross-entropy does not correct noisy labels.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 50,
+        "caseOrder": 10,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 13): The defect rate is 3 per cent and the classifier has recall 0.90 and false-positive rate 0.05. Which statements about a flagged part are correct?",
+        "options": [
+          { "label": "A", "text": "Of 1,000 parts, about 27 true defects are flagged and about 48.5 non-defects are flagged, so a flag corresponds to a defect in roughly 36 per cent of cases." },
+          { "label": "B", "text": "The low prevalence is why precision is far below recall: false positives are drawn from the much larger non-defective population." },
+          { "label": "C", "text": "Reporting precision alongside recall is necessary for the quality manager to know how much review effort each flag implies." },
+          { "label": "D", "text": "A recall of 0.90 means about 90 per cent of flagged parts are genuinely defective, so review effort is minimal." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Of 1,000 parts: 30 defective, 0.90 times 30 is 27 flagged; 970 sound, 0.05 times 970 is 48.5 flagged; precision is 27 divided by 75.5, about 0.36. Recall is the proportion of defects caught, not of flags that are correct, which the fourth option confuses.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 51,
+        "caseOrder": 11,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 13): Which UML artefact records an inspection record moving across captured, scored, reviewed and closed?",
+        "options": [
+          { "label": "A", "text": "A state machine diagram, which models the states one object occupies over its lifetime and the events that move it between them." },
+          { "label": "B", "text": "A component diagram, which separates ingest, preprocess and predict and shows their interfaces." },
+          { "label": "C", "text": "A sequence diagram, which traces the time-ordered messages exchanged during a single prediction." },
+          { "label": "D", "text": "A class diagram, which models inspection record, part and image as entities with their relationships." }
+        ],
+        "answers": ["A"],
+        "explanation": "A single record occupying a succession of named states in response to events is what a state machine diagram captures; the others address decomposition, interaction ordering and static structure.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 52,
+        "caseOrder": 12,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 13): The quality manager's wish to go live before the December audit and the data lead's requirement to rebuild the split are not genuinely in conflict on technical grounds, because the leaked split means the 97.0 per cent figure does not estimate deployment performance and the audit would therefore be shown a number that does not describe the system. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "A leaked split does not estimate generalisation, so going live early would present the audit with an unsupported figure; rebuilding the split serves both positions.",
+        "sourcePage": 24
+      }
+    ]
+  },
+  {
+    "caseNumber": 43,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Sequence Model for Maintenance Alerts: Architecture, Calibration and Serving",
+    "description": "Calderwood Energy predicts turbine faults from sensor streams. Each of 180 turbines reports 24 channels at 1 Hz, retained for 90 days, giving about 2.8 billion readings. The current model is a 2-layer LSTM with hidden size 256 over 600-second windows, trained on 14 months to 31 August and evaluated on the following 2 months. A proposal replaces it with a 4-head transformer encoder of 6 layers, citing better handling of long-range dependence.\n\nThe training set was normalised using the mean and standard deviation computed across all 16 months including the evaluation period. Windows were formed by sliding with a stride of 60 seconds, so consecutive windows share 540 seconds of readings, and the train/test boundary was placed by window index rather than by timestamp. The evaluation reports ROC AUC of 0.94; the maintenance team reports that of 120 alerts raised in October, 31 were confirmed faults.\n\nPredicted probabilities cluster near 0.9 for alerts that were later dismissed. No calibration curve was produced and the operating threshold is 0.5, unchanged since the first prototype. Fault prevalence in the evaluation window is 1.2 per cent.\n\nInference runs in a service reached over mutual TLS; the client certificate's private key is held in a Kubernetes secret mounted into 12 pods, and the secret has not been rotated since the cluster was created on 4 March. Model artefacts are pulled from an object store over HTTPS, and the loader checks the file size but not a digest or signature.\n\nThe serving path is modelled with a component diagram separating feature assembly, model runtime and alert dispatch, a sequence diagram for one scoring call, and a state machine over an alert across raised, acknowledged, confirmed and dismissed. The design note records feature assembly as stateless, although it holds the trailing 600 seconds per turbine in memory. The operations lead wants the transformer deployed before the winter peak; the reliability lead requires calibration first.",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 25,
+    "questions": [
+      {
+        "originalNumber": 53,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 14): Normalisation statistics were computed across all 16 months including the 2-month evaluation period. What is the consequence?",
+        "options": [
+          { "label": "A", "text": "Information from the evaluation period entered the training pipeline through the normalisation statistics, so the reported AUC of 0.94 is optimistically biased and the statistics must be computed on the training period alone." },
+          { "label": "B", "text": "There is no consequence, because the mean and standard deviation are aggregate quantities that reveal nothing about individual evaluation readings." },
+          { "label": "C", "text": "The consequence is restricted to the transformer proposal, since attention weights are more sensitive to input scale than recurrent cells." },
+          { "label": "D", "text": "The evaluation becomes pessimistic, because statistics drawn from a longer period are noisier than statistics drawn from the training period alone." }
+        ],
+        "answers": ["A"],
+        "explanation": "Any quantity derived from the evaluation data and used in training is leakage, however aggregated; the statistics must be fitted on training data and applied to evaluation data. The effect is architecture-independent and optimistic rather than pessimistic.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 54,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 14): Windows slide with a 60-second stride over 600-second spans and the train/test boundary was placed by window index. Which conclusions follow?",
+        "options": [
+          { "label": "A", "text": "Consecutive windows overlap by 540 seconds, so windows adjacent to the boundary share most of their readings across the train/test divide." },
+          { "label": "B", "text": "A time-series split must be placed by timestamp with a gap at least as long as the window, so that no test window contains any reading seen in training." },
+          { "label": "C", "text": "Because overlapping windows are highly correlated, the effective number of independent examples is far smaller than the raw window count suggests." },
+          { "label": "D", "text": "Index-based splitting is acceptable for time series provided the windows are shuffled first, since shuffling removes the temporal dependence between them." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "A 60-second stride on 600-second windows means 90 per cent overlap, so an index split leaks readings across the boundary and the correlated windows overstate the sample size. Shuffling makes leakage worse rather than removing dependence.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 55,
+        "caseOrder": 3,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 14): Of 120 alerts raised in October, 31 were confirmed faults, while the evaluation reports ROC AUC of 0.94. How should the two be reconciled?",
+        "options": [
+          { "label": "A", "text": "Precision is about 26 per cent, and a high AUC is compatible with low precision at a fixed threshold when prevalence is 1.2 per cent, because AUC is threshold-independent while precision is not." },
+          { "label": "B", "text": "The two figures are contradictory, so one of the measurements must be in error and the evaluation should be repeated before any other action." },
+          { "label": "C", "text": "Precision is about 26 per cent, which shows the AUC was miscomputed, since an AUC of 0.94 mathematically implies precision above 0.9." },
+          { "label": "D", "text": "The discrepancy arises because AUC is computed on windows while alerts are counted per event, and the two therefore cannot be compared at all." }
+        ],
+        "answers": ["A"],
+        "explanation": "31 of 120 is 0.258. AUC summarises ranking across all thresholds, whereas precision at a fixed threshold depends heavily on prevalence; at 1.2 per cent the two coexist naturally rather than contradicting.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 56,
+        "caseOrder": 4,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 14): Predicted probabilities cluster near 0.9 for alerts later dismissed, no calibration curve exists and the threshold has stayed at 0.5. Which responses are appropriate?",
+        "options": [
+          { "label": "A", "text": "Produce a calibration curve comparing predicted probabilities against observed fault frequencies, since the clustering suggests the outputs are not calibrated probabilities." },
+          { "label": "B", "text": "Apply a post-hoc calibration method such as Platt scaling or isotonic regression, fitted on held-out data, so the scores can be read as probabilities." },
+          { "label": "C", "text": "Select the operating threshold from the costs of a missed fault against a wasted inspection, rather than retaining 0.5 because it is the default." },
+          { "label": "D", "text": "Treat the 0.9 scores as reliable probabilities, since a model with AUC 0.94 is by definition well calibrated." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Calibration must be measured, can be corrected post hoc on held-out data, and the threshold should follow from costs. AUC measures ranking and is entirely indifferent to calibration, which the fourth option conflates.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 57,
+        "caseOrder": 5,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 15): The proposal replaces a 2-layer LSTM with a 6-layer, 4-head transformer encoder citing better long-range dependence. What is the sound assessment?",
+        "options": [
+          { "label": "A", "text": "Self-attention relates any two positions in one step whereas a recurrent cell must propagate information step by step, so the claim is well founded in principle, but attention cost grows quadratically with sequence length and the benefit must be demonstrated on these 600-second windows." },
+          { "label": "B", "text": "The claim is unfounded, because an LSTM's gating mechanism gives it unbounded memory and therefore strictly greater reach than attention." },
+          { "label": "C", "text": "The claim is correct and requires no evaluation, since transformer encoders have superseded recurrent models on all sequence tasks." },
+          { "label": "D", "text": "The claim is irrelevant at 600 positions, because long-range dependence only arises for sequences beyond several thousand positions." }
+        ],
+        "answers": ["A"],
+        "explanation": "The mechanism argument holds: attention gives a constant path length between positions while recurrence does not, but the quadratic cost and the actual benefit on this window length need measuring. Gating mitigates rather than removes the propagation path, and blanket superiority claims are not warranted.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 58,
+        "caseOrder": 6,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 15): The client certificate's private key is in a Kubernetes secret mounted into 12 pods and unrotated since 4 March. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Mutual TLS binds the client's identity to exclusive control of that key, so a key readable by 12 pods makes any compromised pod able to authenticate as the inference client." },
+          { "label": "B", "text": "An unrotated key extends the window in which a copy taken at any point since 4 March remains valid, since nothing has invalidated earlier copies." },
+          { "label": "C", "text": "A rotation schedule bounds that window, and rotation should be accompanied by narrowing which workloads can read the secret." },
+          { "label": "D", "text": "Mounting the secret into pods is equivalent to key isolation, because a Kubernetes secret is encrypted at rest and therefore not exposed to the workloads that mount it." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Broad mount access defeats exclusivity, non-rotation leaves old copies valid indefinitely, and rotation plus narrower access bounds both. Encryption at rest does not hide a secret from the workload it is mounted into, which is the point of mounting it.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 59,
+        "caseOrder": 7,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 15): Model artefacts are pulled over HTTPS and the loader checks file size but not a digest or signature. What does this permit?",
+        "options": [
+          { "label": "A", "text": "An artefact substituted at the object store would be loaded provided its size matched, since size is not a cryptographic property and collides trivially." },
+          { "label": "B", "text": "Nothing, because HTTPS authenticates the object store and therefore guarantees the integrity of whatever the store returns." },
+          { "label": "C", "text": "Only accidental corruption, since deliberate substitution would necessarily alter the file size and be caught by the existing check." },
+          { "label": "D", "text": "A denial of service only, because an incorrect artefact would fail to deserialise and the service would refuse to start." }
+        ],
+        "answers": ["A"],
+        "explanation": "A size check is trivially satisfiable by a crafted artefact, so the loader would accept a substituted model. HTTPS protects the channel rather than the object at rest, and a substituted model is designed to load successfully.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 60,
+        "caseOrder": 8,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 15): Fault prevalence in the evaluation window is 1.2 per cent, so a model predicting no fault for every window would achieve about 98.8 per cent accuracy, which is why AUC and precision-recall were reported instead of accuracy for this task. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "At 1.2 per cent prevalence the majority-class baseline reaches 98.8 per cent accuracy, so accuracy cannot distinguish a useful model and threshold-free or class-specific metrics are required.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 61,
+        "caseOrder": 9,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 16): The design note records feature assembly as stateless, although it holds the trailing 600 seconds per turbine in memory. What follows for the serving architecture?",
+        "options": [
+          { "label": "A", "text": "The component is stateful as implemented, so a request for a given turbine must reach the instance holding that turbine's trailing window, or the window must be externalised to a shared store." },
+          { "label": "B", "text": "The note is correct, because the trailing window is derived from incoming readings rather than stored permanently and derived data is not state." },
+          { "label": "C", "text": "The contradiction is immaterial, because 600 seconds of 24 channels at 1 Hz is small enough to be reconstructed on every request without cost." },
+          { "label": "D", "text": "The component is stateless provided the load balancer distributes requests uniformly, since uniform distribution gives every instance an equivalent view." }
+        ],
+        "answers": ["A"],
+        "explanation": "Retaining per-turbine history between requests is state, so routing must be affinity-based or the history externalised. Derived data held across requests is still state, and uniform distribution is precisely what breaks an in-memory per-turbine window.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 62,
+        "caseOrder": 10,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 16): The model is to be retrained monthly as new data arrives. Which practices follow from the defects identified in this case?",
+        "options": [
+          { "label": "A", "text": "Fit normalisation statistics on the training period only and apply them unchanged to later data, so each retrain is evaluated without leakage." },
+          { "label": "B", "text": "Place every split by timestamp with a gap at least as long as the window, so no evaluation window shares readings with training." },
+          { "label": "C", "text": "Recompute the calibration curve after each retrain, since calibration is a property of the fitted model and does not transfer across retrains." },
+          { "label": "D", "text": "Carry the previous operating threshold forward unchanged across retrains, since a fixed threshold is what makes successive models comparable." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Leak-free normalisation, timestamped splits with a gap, and recalibration per retrain all follow directly. A threshold tuned for one model's score distribution does not transfer to another, so carrying it forward is what the calibration defect illustrates.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 63,
+        "caseOrder": 11,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 16): Which UML artefact records the time-ordered exchange between feature assembly, model runtime and alert dispatch during one scoring call?",
+        "options": [
+          { "label": "A", "text": "A sequence diagram, which places the participants on one axis and time on the other so message ordering is explicit." },
+          { "label": "B", "text": "A component diagram, which shows the three parts and their interfaces but not the ordering of any single call." },
+          { "label": "C", "text": "A state machine diagram, which models an alert across raised, acknowledged, confirmed and dismissed." },
+          { "label": "D", "text": "A class diagram, which models turbine, reading window and alert as entities with their relationships." }
+        ],
+        "answers": ["A"],
+        "explanation": "Message ordering within one interaction is what a sequence diagram foregrounds; the others address decomposition, object lifecycle and static structure.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 64,
+        "caseOrder": 12,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.d (Section 16): Because the operations lead wants the transformer deployed before the winter peak while the reliability lead requires calibration first, and calibration is fitted to a particular model's score distribution, deploying a new architecture before calibrating would carry the existing uncalibrated behaviour into the peak period rather than resolving it. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "Calibration is model-specific, so a new architecture needs its own calibration; deploying first would enter the peak with scores that have never been checked against observed frequencies.",
+        "sourcePage": 29
+      }
+    ]
+  },
+  {
+    "caseNumber": 44,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Training Infrastructure: Throughput, Reproducibility and Reporting",
+    "description": "A research group trains image models on a shared cluster of 8 nodes, each with 4 accelerators of 40 GB. A single training run on 48,000 images at batch size 64 takes 6 hours for 40 epochs. The group plans 60 runs for a hyperparameter sweep across learning rate, weight decay and dropout, and the cluster allows 4 concurrent runs.\n\nThe job queue records a mean of 3 pre-emptions per day; pre-emptions are modelled as independent events at a constant rate with daily counts Poisson. A run that is pre-empted restarts from its last checkpoint, written every 10 epochs. The capacity note states the sweep will finish in \"about 4 days\" without stating whether pre-emptions were included.\n\nRuns are launched from a shell script that sets no explicit seed, and the data loader uses 8 worker processes with shuffling enabled. Two runs with identical recorded hyperparameters produced test accuracies of 94.1 and 95.6 per cent. The experiment tracker records hyperparameters and final metrics but not the library versions, the commit identifier or the random seed.\n\nThe sweep will select the best configuration by test-set accuracy, and the same test set will be used for the final reported figure. A reviewer has asked for a confidence interval on that figure. Results are classified by the stage at which a run failed, across 5 categories; in the most recent 100 runs one category accounts for 68 per cent of failures while across the previous year the 5 were close to uniform.\n\nCheckpoints are written to a shared NFS volume mounted read-write by all 8 nodes, and the training script writes to a path derived from a run name supplied on the command line without validation. A draft paper states the sweep \"explored the hyperparameter space exhaustively\", although the 60 runs sample 3 values per parameter across 3 parameters.",
+    "sourcePdf": "UNISAGE_ERCT_2026_Practice_Mock.pdf",
+    "sourcePage": 30,
+    "questions": [
+      {
+        "originalNumber": 65,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 17): A run takes 6 hours, 60 runs are planned and 4 may run concurrently. What is the wall-clock time before pre-emptions, and what does it say about the capacity note?",
+        "options": [
+          { "label": "A", "text": "15 sequential batches of 4 runs at 6 hours each gives 90 hours, that is 3.75 days, so the note's 4 days leaves almost no margin and cannot have included pre-emptions." },
+          { "label": "B", "text": "360 hours, that is 15 days, because the 60 runs must each take their own 6 hours regardless of the concurrency the cluster permits." },
+          { "label": "C", "text": "6 hours, because the 4 concurrent slots allow the whole sweep to proceed in parallel within a single run duration." },
+          { "label": "D", "text": "24 hours, because 4 concurrent runs reduce the 60-run sweep to 4 batches of 6 hours each." }
+        ],
+        "answers": ["A"],
+        "explanation": "60 divided by 4 is 15 batches, times 6 hours is 90 hours or 3.75 days. The note's 4 days therefore accounts for the ideal case only, leaving 0.25 days for every pre-emption and restart.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 66,
+        "caseOrder": 2,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 17): Pre-emptions occur at a mean of 3 per day with Poisson daily counts, and checkpoints are written every 10 epochs. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "The probability of no pre-emption on a given day is e to the minus 3, about 0.050, so a pre-emption-free sweep day is unlikely." },
+          { "label": "B", "text": "A pre-empted run loses up to 10 epochs of work, that is up to a quarter of a 40-epoch run, so checkpoint frequency directly determines the cost of each pre-emption." },
+          { "label": "C", "text": "Writing checkpoints more often reduces lost work per pre-emption at the cost of additional writes to the shared volume, which is the trade-off to be stated in the capacity note." },
+          { "label": "D", "text": "Because pre-emptions are modelled as independent at a constant rate, a day that has already seen 3 pre-emptions is unlikely to see a fourth." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "P(0) with mean 3 is e to the minus 3, about 0.0498; losing up to 10 of 40 epochs is a quarter of a run; and checkpoint frequency trades lost work against write load. Independence means past events do not reduce the rate going forward, which the fourth option denies.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 67,
+        "caseOrder": 3,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 17): No explicit seed is set, the data loader uses 8 shuffling workers, and two runs with identical recorded hyperparameters produced 94.1 and 95.6 per cent. What does this establish?",
+        "options": [
+          { "label": "A", "text": "The recorded hyperparameters do not determine the outcome, so a 1.5-point spread must be attributed to uncontrolled sources such as initialisation and data order, and the seed must be recorded for any result to be reproducible." },
+          { "label": "B", "text": "One of the two runs must have been misconfigured, since identical hyperparameters necessarily produce identical results on identical data." },
+          { "label": "C", "text": "The spread is attributable to the 8 worker processes alone, so reducing the loader to a single worker would make the runs deterministic." },
+          { "label": "D", "text": "The spread shows the test set is too small to distinguish configurations, which is the only mechanism that can produce such a difference." }
+        ],
+        "answers": ["A"],
+        "explanation": "Without a recorded seed, initialisation and data order vary between runs, so the configuration does not pin the outcome and the spread is uncontrolled variance. Worker count is one contributor among several, and the spread does not by itself establish anything about the test set's size.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 68,
+        "caseOrder": 4,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 17): The tracker records hyperparameters and final metrics but not library versions, commit identifier or seed. Which items are required for a run to be reproducible?",
+        "options": [
+          { "label": "A", "text": "The random seed, since initialisation and data order otherwise differ between runs with identical hyperparameters." },
+          { "label": "B", "text": "The commit identifier of the training code, so the exact program that produced a metric can be recovered." },
+          { "label": "C", "text": "The versions of the libraries used, since a change in a framework release can alter numerics or default behaviour between runs." },
+          { "label": "D", "text": "The wall-clock duration of each run, since a run reproduced in a different duration cannot have executed the same computation." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Seed, code commit and library versions are the standard reproducibility record. Duration varies with cluster load and hardware contention and says nothing about whether the computation was the same.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 69,
+        "caseOrder": 5,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.a (Section 18): The sweep selects the best configuration by test-set accuracy and the same test set supplies the final reported figure. What is the defect?",
+        "options": [
+          { "label": "A", "text": "Selecting over 60 configurations on the test set makes the reported figure optimistically biased, because the maximum of many noisy estimates exceeds the true performance; selection belongs on a validation split with the test set used once." },
+          { "label": "B", "text": "There is no defect provided the test set was never used during gradient updates, since selection does not change the model's weights." },
+          { "label": "C", "text": "The defect is that 60 configurations are too few for reliable selection, so the sweep should be widened before the figure is reported." },
+          { "label": "D", "text": "The defect concerns only the confidence interval, since the point estimate itself is unaffected by how the configuration was chosen." }
+        ],
+        "answers": ["A"],
+        "explanation": "Maximising over many noisy evaluations on one set biases the winner upward, so a separate validation split must drive selection and the test set is spent once. The bias affects the point estimate, not merely the interval, and widening the sweep would increase the bias.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 70,
+        "caseOrder": 6,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.b (Section 18): A reviewer asks for a confidence interval on the reported accuracy. Which approaches are appropriate?",
+        "options": [
+          { "label": "A", "text": "Report a mean with a confidence interval across several seeds of the selected configuration, so the interval reflects run-to-run variance." },
+          { "label": "B", "text": "Compute an interval for the test-set proportion from the number of test examples, so sampling variation in the evaluation set is quantified." },
+          { "label": "C", "text": "State explicitly which source of variation the interval covers, since a seed-based interval and a test-set-sampling interval answer different questions." },
+          { "label": "D", "text": "Report the range between the best and worst of the 60 sweep runs as the interval, since that range bounds every observed outcome." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Seed variance and test-set sampling are both legitimate and distinct sources, and the interval must say which it covers. The spread across 60 different configurations describes the sweep rather than uncertainty about the selected model.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 71,
+        "caseOrder": 7,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.c (Section 18): Across the previous year the 5 failure-stage categories were close to uniform, while in the most recent 100 runs one category accounts for 68 per cent. What do the entropies convey?",
+        "options": [
+          { "label": "A", "text": "The earlier distribution has entropy near log base 2 of 5, about 2.32 bits, and the recent one lower, so the single figure captures that failures have become concentrated in one stage." },
+          { "label": "B", "text": "The earlier distribution has entropy of 5 bits and the recent one lower, because entropy equals the number of categories under a uniform distribution." },
+          { "label": "C", "text": "Both have entropy near 2.32 bits, because entropy depends on the number of categories and 5 categories appear in both periods." },
+          { "label": "D", "text": "The recent distribution has the higher entropy, because a dominant category adds structure and therefore information to each observation." }
+        ],
+        "answers": ["A"],
+        "explanation": "Uniform over 5 gives log base 2 of 5, about 2.32 bits, the maximum over 5 categories; concentration lowers it. Entropy is the logarithm of the category count under uniformity, not the count itself.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 72,
+        "caseOrder": 8,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.d (Section 18): Checkpoints go to an NFS volume mounted read-write by all 8 nodes, and the script writes to a path derived from an unvalidated run name. Which concerns are legitimate?",
+        "options": [
+          { "label": "A", "text": "An unvalidated run name used in a path permits traversal outside the intended directory, so the name must be validated or the path constructed from a sanitised identifier." },
+          { "label": "B", "text": "Because every node mounts the volume read-write, a defect in one run's path handling can overwrite another run's checkpoints, so runs should be confined to per-run directories with restricted permissions." },
+          { "label": "C", "text": "The draft's claim of an exhaustive exploration is unsupported, since 3 values across 3 parameters is a sampled grid of 27 combinations rather than an exploration of the space." },
+          { "label": "D", "text": "The shared mount is harmless because NFS serialises concurrent writes, which prevents one run from affecting another's files." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Unvalidated path input permits traversal, a shared read-write mount lets one run damage another, and a 3-by-3-by-3 grid is a sample rather than an exhaustive search. Write serialisation prevents interleaved corruption of a single file, not one run writing to another's path.",
+        "sourcePage": 33
+      }
+    ]
+  }
+]

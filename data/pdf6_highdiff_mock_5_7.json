@@ -1,0 +1,503 @@
+[
+  {
+    "caseNumber": 49,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Automated Code & Essay Grading Pipeline: Sequence Models, Formal Limits, and Bayesian Scoring",
+    "description": "EduGrade builds an automated grading platform for university programming assignments and essays. For essay scoring, the team compares a deep vanilla RNN using tanh activations against an LSTM and a Transformer encoder over 2,000-token submissions. During vanilla RNN training, gradients with respect to early tokens shrink to ~10⁻¹². To compress the 50,000-dimensional term-document matrix before feeding an auxiliary classifier, the team applies Singular Value Decomposition (SVD). A junior researcher tunes the learning rate and hidden dimension on the training set and calls them \"learned model parameters.\"\n\nFor programming assignments, a syntax checker parses student code using a Deterministic Pushdown Automaton (DPDA). A faculty member asks whether the platform can automatically detect if a student's Context-Free Grammar is ambiguous, or solve an arbitrary Post Correspondence Problem (PCP) instance embedded in a logic-puzzle assignment, with a guaranteed halting decision procedure.\n\nTo flag AI-generated essays, EduGrade uses a detector with sensitivity (true positive rate) 0.90 and false positive rate 0.05. In a class where 10% of essays are actually AI-generated, a student's essay is flagged, and an administrator declares \"there is a 90% chance this student cheated.\" The research team is also drafting a formal research proposal to secure grant funding, but the draft omits a clear problem statement, scope boundaries, and evaluation methodology.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 20,
+    "questions": [
+      {
+        "originalNumber": 45,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q12.a (Section 12): Why do gradients with respect to early tokens shrink to ~10⁻¹² in the vanilla tanh RNN over 2,000 tokens, and how does an LSTM mitigate this?",
+        "options": [
+          { "label": "A", "text": "Backpropagation through time multiplies Jacobian matrices and tanh derivatives (bounded by ≤ 1) across 2,000 steps, causing vanishing gradients; an LSTM introduces an additive cell-state highway regulated by forget/input gates that preserves gradient flow." },
+          { "label": "B", "text": "tanh outputs are always negative, which cancels out weight updates; an LSTM replaces tanh with a discontinuous step function." },
+          { "label": "C", "text": "Vanilla RNNs cannot process variable-length sequences, so tokens beyond position 100 are zeroed out." },
+          { "label": "D", "text": "LSTMs eliminate vanishing gradients by removing all recurrent connections and using self-attention instead." }
+        ],
+        "answers": ["A"],
+        "explanation": "Repeated multiplication of Jacobians and tanh' ≤ 1 causes vanishing gradients over 2,000 steps; LSTM's additive gated cell state preserves gradients.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 46,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q12.b (Section 12): Consider SVD compression, parameters vs. hyperparameters, and step vs. tanh activations. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Truncated SVD factors matrix A ≈ U_k Σ_k V_k^T, retaining the top-k singular values to achieve the best rank-k approximation in Frobenius norm while reducing dimensionality." },
+          { "label": "B", "text": "Learning rate and hidden dimension are hyperparameters (set prior to training and tuned via validation), whereas weights and biases are parameters learned via gradient descent." },
+          { "label": "C", "text": "A binary step function has zero derivative everywhere (and is undefined at 0), making it unsuitable for gradient-based backpropagation, unlike smooth activations such as tanh or sigmoid." },
+          { "label": "D", "text": "Hyperparameters are updated automatically on every minibatch by standard backpropagation alongside the weight matrices." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Truncated SVD gives optimal low-rank approximation; learning rate/hidden size are hyperparameters; step function has zero derivative so it breaks backprop.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 47,
+        "caseOrder": 3,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q12.c (Section 12): In a class with 10% AI-generated essays, the detector (sensitivity 0.90, false-positive rate 0.05) flags an essay. Using Bayes' theorem, what is the posterior probability that the essay is actually AI-generated?",
+        "options": [
+          { "label": "A", "text": "Approximately 66.7% (0.09 / (0.09 + 0.045) = 2/3), so the administrator's claim of 90% commits the base-rate fallacy by confusing P(Flag | AI) with P(AI | Flag)." },
+          { "label": "B", "text": "90.0%, because sensitivity directly equals the probability that a flagged essay is AI-generated." },
+          { "label": "C", "text": "95.0%, because a 5% false-positive rate guarantees 95% precision on flagged essays." },
+          { "label": "D", "text": "10.0%, because the prior prevalence never changes after observing a test result." }
+        ],
+        "answers": ["A"],
+        "explanation": "P(AI | Flag) = (0.10 × 0.90) / (0.10 × 0.90 + 0.90 × 0.05) = 0.09 / 0.135 = 66.7%. Claiming 90% is the base-rate fallacy.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 48,
+        "caseOrder": 4,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q12.d (Section 12): Regarding the faculty member's requests (deciding CFG ambiguity, solving arbitrary PCP instances) and DPDAs vs. NPDAs, which theoretical statements are true?",
+        "options": [
+          { "label": "A", "text": "The Post Correspondence Problem (PCP) is undecidable, so no general algorithm can halt and decide every arbitrary PCP instance." },
+          { "label": "B", "text": "Determining whether an arbitrary Context-Free Grammar is ambiguous is undecidable (provable via reduction from PCP)." },
+          { "label": "C", "text": "Unlike finite automata (where DFA = NFA), Deterministic PDAs are strictly less powerful than Non-deterministic PDAs (DCFLs are a proper subset of CFLs)." },
+          { "label": "D", "text": "Every Context-Free Language can be recognized by a Deterministic PDA if the grammar is first converted to Chomsky Normal Form." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "PCP and CFG ambiguity are both undecidable; DPDAs are strictly weaker than NPDAs (DCFL ⊂ CFL).",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 49,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q13.a (Section 13): How do Frequentist and Bayesian interpretations differ when EduGrade estimates the unknown rate θ of AI-assisted submissions in a course?",
+        "options": [
+          { "label": "A", "text": "Frequentists treat θ as a fixed unknown constant and express uncertainty via long-run sampling distributions (confidence intervals), whereas Bayesians treat θ as a random variable with a prior distribution updated via likelihood to a posterior distribution." },
+          { "label": "B", "text": "Frequentists use Bayes' theorem exclusively, while Bayesians reject conditional probability." },
+          { "label": "C", "text": "Bayesian estimation requires infinite data to compute a posterior, whereas Frequentist estimation works without any data." },
+          { "label": "D", "text": "The two frameworks always produce identical point estimates and intervals regardless of prior or sample size." }
+        ],
+        "answers": ["A"],
+        "explanation": "Frequentists treat θ as fixed and data as random; Bayesians place a prior distribution on θ and update it to a posterior via Bayes' theorem.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 50,
+        "caseOrder": 6,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q13.b (Section 13): The grant research proposal omits a clear problem statement, scope boundaries, and evaluation methodology. Which elements are essential for a defensible CS research proposal?",
+        "options": [
+          { "label": "A", "text": "A well-defined, feasible, and significant research problem with explicit scope and measurable objectives." },
+          { "label": "B", "text": "A critical literature review situating the work against existing baselines and identifying the specific research gap." },
+          { "label": "C", "text": "A concrete methodology specifying datasets, instrumentation, evaluation metrics, and threats to validity so a review committee can assess feasibility." },
+          { "label": "D", "text": "Guaranteed final experimental results already completed before the proposal is submitted, since proposals cannot state hypotheses." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "A sound CS research proposal requires a clear problem/scope, critical literature review, and concrete evaluation methodology (not pre-completed final results).",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 51,
+        "caseOrder": 7,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q13.c (Section 13): What does the Church-Turing Thesis assert in the context of EduGrade's programming-language autograder?",
+        "options": [
+          { "label": "A", "text": "Any function computable by an intuitive effective algorithm (or any modern programming language like Python/C++) is computable by a Turing Machine; it is a thesis rather than a formal theorem because \"intuitive algorithm\" is informal." },
+          { "label": "B", "text": "Every problem solvable by a Turing Machine can be solved in polynomial time on a multi-core CPU." },
+          { "label": "C", "text": "Turing Machines can solve the Halting Problem if given two tapes instead of one." },
+          { "label": "D", "text": "Modern GPUs compute functions that are strictly non-Turing-computable." }
+        ],
+        "answers": ["A"],
+        "explanation": "The Church-Turing Thesis equates intuitive algorithmic computability with Turing Machine computability; it is a thesis, not a formal theorem.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 52,
+        "caseOrder": 8,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q13.d (Section 13): If X and Y are jointly distributed random variables representing a student's essay length and rubric score, then by the Law of Total Expectation, E[E[Y | X]] = E[Y]. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "The Law of Total Expectation (tower property) states E[E[Y | X]] = E[Y].",
+        "sourcePage": 23
+      }
+    ]
+  },
+  {
+    "caseNumber": 50,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Smart-Grid Anomaly Engine: Perceptrons, Number Theory, and Requirement Modeling",
+    "description": "GridPulse deploys edge controllers to detect two-phase voltage anomalies. A legacy rule engine uses a single McCulloch-Pitts neuron to classify a binary XOR fault condition (fault occurs when exactly one of two sensors triggers). When it fails to converge, the team upgrades to a Multilayer Perceptron (MLP) with sigmoid activations trained via backpropagation. Separately, an unsupervised clustering module groups feeder load profiles using competitive learning (winner-take-all), while a teammate confuses it with Hebbian learning.\n\nField controllers authenticate commands using HMAC-SHA256. A contractor proposes replacing HMAC-SHA256 with a \"simpler\" construction SHA256(key || message). For key generation, the firmware uses Euclid's Algorithm to check gcd(e, φ(n)) = 1 and applies Euler's Theorem a^{φ(n)} ≡ 1 (mod n) for modular exponentiation; a bug occurs when the firmware applies Euler's Theorem to a base a that shares a common factor with n.\n\nEach substation gateway has two power supplies in parallel (each independently reliable with probability 0.95) feeding a single CPU board in series (reliable with probability 0.98). During firmware audits, an inspector samples 5 controllers without replacement from a batch of 20 controllers containing 4 defective units and models the number of defects found as Binomial(5, 0.2). In the software engineering phase, the team uses CRC cards to assign class responsibilities and creates a Use Case Diagram where AuthenticateOperator is mandatory for every IssueGridCommand, while LogEmergencyOverride happens only conditionally.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 23,
+    "questions": [
+      {
+        "originalNumber": 53,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q14.a (Section 14): Why did the single McCulloch-Pitts neuron fail on the binary XOR fault condition, and why does an MLP succeed?",
+        "options": [
+          { "label": "A", "text": "A single linear threshold neuron can only separate linearly separable classes, and XOR is not linearly separable; an MLP with at least one hidden layer and non-linear activations can combine linear boundaries to represent XOR (and approximate arbitrary continuous functions)." },
+          { "label": "B", "text": "McCulloch-Pitts neurons only accept continuous inputs, whereas XOR is binary." },
+          { "label": "C", "text": "An MLP succeeds only because it uses a higher learning rate than a single neuron." },
+          { "label": "D", "text": "XOR is undecidable for any neural network with fewer than 10 hidden layers." }
+        ],
+        "answers": ["A"],
+        "explanation": "Single threshold neurons only solve linearly separable problems; XOR requires a hidden layer with non-linear activations.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 54,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q14.b (Section 14): Which statements accurately distinguish Hebbian learning, Competitive learning, and Error-Correction learning (backpropagation)?",
+        "options": [
+          { "label": "A", "text": "Hebbian learning is unsupervised and strengthens synaptic weights proportionally to the correlation of pre- and post-synaptic neuron activations (\"cells that fire together, wire together\")." },
+          { "label": "B", "text": "Competitive learning is unsupervised; output neurons compete so only the winning neuron (and possibly its neighborhood) updates its weights toward the input pattern, making it suited for clustering." },
+          { "label": "C", "text": "Error-correction learning is supervised; it computes the discrepancy between predicted and target outputs and updates weights via gradient descent/chain rule to minimize a loss function." },
+          { "label": "D", "text": "Competitive learning requires ground-truth class labels for every training example to select the winning neuron." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Hebbian (unsupervised correlation), Competitive (unsupervised winner-take-all clustering), and Error-Correction (supervised gradient descent) are distinct paradigms.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 55,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q14.c (Section 14): Why is replacing HMAC-SHA256 with SHA256(key || message) cryptographically flawed?",
+        "options": [
+          { "label": "A", "text": "SHA-256 uses the Merkle-Damgård construction, making SHA256(key || message) vulnerable to length-extension attacks where an attacker can compute valid tags for message || padding || extra without knowing the key; HMAC's nested two-pass structure prevents this." },
+          { "label": "B", "text": "SHA-256 cannot hash concatenated strings longer than 256 bits." },
+          { "label": "C", "text": "SHA256(key || message) leaks the secret key in plaintext inside the first 64 bits of the digest." },
+          { "label": "D", "text": "HMAC-SHA256 encrypts the message for confidentiality, whereas SHA256(key || message) only provides integrity." }
+        ],
+        "answers": ["A"],
+        "explanation": "Merkle-Damgård hashes like SHA-256 suffer from length-extension attacks under H(key || msg); HMAC's nested construction prevents this.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 56,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q14.d (Section 14): Regarding Euler's Theorem, Fermat's Little Theorem, and Euclid's Algorithm in the firmware, which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Euler's Theorem a^{φ(n)} ≡ 1 (mod n) holds only when gcd(a, n) = 1 (a and n are relatively prime), which explains the firmware bug when a shares a factor with n." },
+          { "label": "B", "text": "Fermat's Little Theorem is the special case of Euler's Theorem where n = p is prime, giving φ(p) = p − 1 and a^{p−1} ≡ 1 (mod p) for p ∤ a." },
+          { "label": "C", "text": "The Extended Euclidean Algorithm not only verifies gcd(e, φ(n)) = 1 but also efficiently computes the modular multiplicative inverse d ≡ e⁻¹ (mod φ(n))." },
+          { "label": "D", "text": "For n = p · q (product of two distinct primes), Euler's totient function is φ(n) = p · q − 1." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Euler's theorem requires gcd(a, n) = 1; Fermat's is the prime case; Extended Euclid finds d = e⁻¹ mod φ(n). For n = pq, φ(n) = (p−1)(q−1), not pq − 1.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 57,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q15.a (Section 15): The substation gateway has two parallel power supplies (each R = 0.95) in series with a CPU board (R = 0.98). What is the overall system reliability?",
+        "options": [
+          { "label": "A", "text": "Approximately 0.9776, calculated as [1 − (1 − 0.95)²] × 0.98 = 0.9975 × 0.98." },
+          { "label": "B", "text": "Approximately 0.8845, calculated as 0.95 × 0.95 × 0.98." },
+          { "label": "C", "text": "Approximately 0.9999, calculated as 1 − (0.05 × 0.05 × 0.02)." },
+          { "label": "D", "text": "Approximately 0.9600, the unweighted arithmetic mean of the three components." }
+        ],
+        "answers": ["A"],
+        "explanation": "Parallel power supplies: 1 − (0.05)² = 0.9975. In series with CPU (0.98): 0.9975 × 0.98 = 0.97755 ≈ 0.9776.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 58,
+        "caseOrder": 6,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q15.b (Section 15): The inspector samples 5 controllers without replacement from a batch of 20 containing 4 defects, and models the count as Binomial(5, 0.2). Which probability conclusions are accurate?",
+        "options": [
+          { "label": "A", "text": "Sampling without replacement from a finite population follows the Hypergeometric distribution, not the Binomial distribution, because the trials are dependent." },
+          { "label": "B", "text": "Both the Hypergeometric(N=20, K=4, n=5) and Binomial(n=5, p=0.2) distributions share the same expected value E[X] = 1, but the Hypergeometric distribution has a strictly smaller variance due to the finite-population correction factor (N − n) / (N − 1)." },
+          { "label": "C", "text": "Under the Hypergeometric model, observing 5 defects in a sample of 5 has probability 0 (since only 4 exist), whereas the Binomial model assigns a non-zero probability (0.2⁵)." },
+          { "label": "D", "text": "Sampling without replacement increases the variance compared to sampling with replacement." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Sampling without replacement is Hypergeometric; same mean (1) as Binomial, strictly smaller variance, and P(X=5) = 0 when only 4 defects exist.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 59,
+        "caseOrder": 7,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q15.c (Section 15): In the Use Case Diagram, AuthenticateOperator is mandatory for every IssueGridCommand, while LogEmergencyOverride occurs only conditionally. Which UML relationships represent these correctly?",
+        "options": [
+          { "label": "A", "text": "IssueGridCommand <<include>> AuthenticateOperator (arrow pointing to the included use case), and LogEmergencyOverride <<extend>> IssueGridCommand (arrow pointing to the base use case)." },
+          { "label": "B", "text": "IssueGridCommand <<extend>> AuthenticateOperator, and LogEmergencyOverride <<include>> IssueGridCommand." },
+          { "label": "C", "text": "Both relationships should be drawn as <<include>> with arrows pointing toward IssueGridCommand." },
+          { "label": "D", "text": "Use Case Diagrams only allow inheritance arrows between use cases; conditional behavior must be omitted." }
+        ],
+        "answers": ["A"],
+        "explanation": "Mandatory sub-behavior uses <<include>> (base → included); optional/conditional behavior uses <<extend>> (extension → base).",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 60,
+        "caseOrder": 8,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q15.d (Section 15): A CRC (Class-Responsibility-Collaborator) card is an informal object-oriented design tool used to identify classes, specify their responsibilities (what they know and do), and map which other classes they collaborate with to fulfill those responsibilities. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "CRC cards capture Class name, Responsibilities, and Collaborators during OO analysis and design.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 61,
+        "caseOrder": 9,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q16.a (Section 16): In the Rational Unified Process (RUP), during which phase is the executable architectural baseline established and key technical risks mitigated before full-scale construction?",
+        "options": [
+          { "label": "A", "text": "Elaboration phase." },
+          { "label": "B", "text": "Inception phase." },
+          { "label": "C", "text": "Transition phase." },
+          { "label": "D", "text": "Maintenance phase." }
+        ],
+        "answers": ["A"],
+        "explanation": "In RUP, the Elaboration phase establishes the executable architectural baseline and addresses high-risk requirements before Construction.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 62,
+        "caseOrder": 10,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q16.b (Section 16): In GridPulse's alert-sorting module, Randomized Quicksort sorts n distinct timestamps. Using indicator random variables, which statements about its expected comparisons are true?",
+        "options": [
+          { "label": "A", "text": "Defining I_ij = 1 if the i-th and j-th smallest elements are ever compared (and 0 otherwise), linearity of expectation yields E[C] = ∑_{i<j} P(I_ij = 1) even though the indicators are not independent." },
+          { "label": "B", "text": "The probability that the i-th and j-th smallest elements are compared is 2 / (j − i + 1), because they are compared if and only if one of them is chosen as the first pivot from the slice [i..j]." },
+          { "label": "C", "text": "Summing these probabilities yields an expected comparison count of Θ(n log n)." },
+          { "label": "D", "text": "Linearity of expectation requires all indicator random variables I_ij to be mutually independent." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Linearity of expectation holds without independence; P(I_ij = 1) = 2/(j−i+1), summing to Θ(n log n) expected comparisons.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 63,
+        "caseOrder": 11,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q16.c (Section 16): In Information Theory, if a rare grid-blackout event occurs with probability p = 1/1024, what is its self-information (surprise) in bits?",
+        "options": [
+          { "label": "A", "text": "10 bits, since I(x) = −log₂(1/1024) = log₂(1024) = 10." },
+          { "label": "B", "text": "1/1024 bits, since information is directly proportional to probability." },
+          { "label": "C", "text": "1024 bits, since surprise equals 1/p." },
+          { "label": "D", "text": "0 bits, because rare events carry no entropy." }
+        ],
+        "answers": ["A"],
+        "explanation": "Self-information I(x) = −log₂(p) = log₂(1024) = 10 bits.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 64,
+        "caseOrder": 12,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q16.d (Section 16): During backpropagation in an MLP with sigmoid activations, the derivative σ'(z) = σ(z)(1 − σ(z)) reaches a maximum value of 0.25 at z = 0, which contributes to vanishing gradients in deep sigmoid networks. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "The sigmoid derivative peaks at 0.25 (at z = 0), so multiplying many such derivatives across deep layers causes gradients to vanish exponentially.",
+        "sourcePage": 27
+      }
+    ]
+  },
+  {
+    "caseNumber": 51,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "DIFFICULT",
+    "title": "Enterprise Biometric Vault: Wireless Security, Computability, and Technology Transfer",
+    "description": "BioVault secures physical access across a corporate campus using biometric terminals connected over enterprise Wi-Fi. A hardware entropy source on the terminal outputs biased bits with P(1) = 0.7 and P(0) = 0.3 independently on each sample; an engineer applies von Neumann's extractor (reading pairs: 01 → 0, 10 → 1, discarding 00 and 11) to generate unbiased cryptographic bits. The terminal also compresses 8-symbol biometric event logs whose Shannon entropy is H = 2.15 bits/symbol, while a vendor claims their lossless compressor achieves an average code length of 1.80 bits/symbol on the same source.\n\nTerminals authenticate to the vault server using X.509 certificates over TLS 1.3; however, the client ignores Certificate Revocation Lists (CRLs) and OCSP stapling to save 15 ms during handshake. On the wireless LAN, an older warehouse wing still uses WPA2-PSK with a weak dictionary passphrase instead of WPA3-SAE (Simultaneous Authentication of Equals).\n\nThe vault's audit-log analyzer is theoretically modelled as a 3-tape Turing Machine; a developer claims a 3-tape Turing Machine can decide strictly more languages than a 1-tape Turing Machine. Another module checks whether a language L is both Recursively Enumerable (RE) and its complement L̄ is also RE. Finally, the university incubator that developed BioVault's sensor hardware wants to commercialize it: they must distinguish between patenting the sensor mechanism, registering its industrial casing design, and licensing the technology to an external manufacturer.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 28,
+    "questions": [
+      {
+        "originalNumber": 65,
+        "caseOrder": 1,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q17.a (Section 17): The biased hardware source outputs P(1) = 0.7, P(0) = 0.3 independently. Why does von Neumann's pair extractor produce a perfectly fair coin, and what is its yield per pair?",
+        "options": [
+          { "label": "A", "text": "Because P(01) = 0.3 × 0.7 = 0.21 equals P(10) = 0.7 × 0.3 = 0.21, conditional on outputting a bit, 0 and 1 are equally likely (0.5 each), with a bit emitted on 42% of pairs." },
+          { "label": "B", "text": "It works by XORing every pair of bits, which always produces P(1) = 0.5 for any bias." },
+          { "label": "C", "text": "It emits a bit on 58% of pairs (when 00 or 11 occurs) and discards 01 and 10." },
+          { "label": "D", "text": "It only produces a fair coin if P(1) = 0.5 originally." }
+        ],
+        "answers": ["A"],
+        "explanation": "P(01) = P(10) = 0.3 × 0.7 = 0.21, so conditional on emitting a bit (probability 0.42), 0 and 1 are each 50%.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 66,
+        "caseOrder": 2,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q17.b (Section 17): The biometric log source has Shannon entropy H = 2.15 bits/symbol, and a vendor claims lossless compression at 1.80 bits/symbol. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "By Shannon's Source Coding Theorem, no lossless compression scheme can achieve an average code length strictly less than the source entropy H = 2.15 bits/symbol, so the vendor's claim is mathematically impossible for an i.i.d. source with that entropy." },
+          { "label": "B", "text": "If the vendor truly achieved 1.80 bits/symbol losslessly, either the compression is actually lossy, or the log symbols have temporal correlations making the true entropy rate lower than the per-symbol marginal entropy 2.15." },
+          { "label": "C", "text": "Huffman coding on single symbols achieves an average length L satisfying H ≤ L < H + 1." },
+          { "label": "D", "text": "Shannon's entropy bound applies only to lossy compression algorithms like JPEG, not to lossless compressors." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Shannon's Source Coding Theorem lower-bounds lossless compression by H; beating 2.15 requires either lossy compression or exploiting inter-symbol dependence; Huffman satisfies H ≤ L < H + 1.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 67,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q17.c (Section 17): Why is ignoring CRLs and OCSP stapling in X.509 / TLS 1.3 a serious operational security flaw, and why is WPA3-SAE preferred over WPA2-PSK?",
+        "options": [
+          { "label": "A", "text": "Without revocation checks, a compromised certificate remains trusted until its expiry date; meanwhile, WPA3-SAE uses a zero-knowledge Dragonfly handshake that resists offline dictionary attacks and provides forward secrecy, unlike WPA2-PSK's 4-way handshake." },
+          { "label": "B", "text": "Ignoring CRLs disables TLS 1.3 encryption entirely, falling back to plaintext HTTP." },
+          { "label": "C", "text": "WPA2-PSK uses 56-bit DES, whereas WPA3-SAE introduces AES for the first time." },
+          { "label": "D", "text": "OCSP stapling requires the client to contact the CA on every packet, which is why disabling it is recommended in TLS 1.3." }
+        ],
+        "answers": ["A"],
+        "explanation": "Ignoring CRLs/OCSP leaves compromised certs trusted until expiry; WPA3-SAE (Dragonfly) defeats offline dictionary attacks and adds forward secrecy.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 68,
+        "caseOrder": 4,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q17.d (Section 17): Regarding the 3-tape Turing Machine claim and the language L where both L and its complement L̄ are Recursively Enumerable (RE), which computability results hold?",
+        "options": [
+          { "label": "A", "text": "A 3-tape Turing Machine is equivalent in computability power to a 1-tape Turing Machine (a 1-tape TM can simulate a k-tape TM with at most quadratic time overhead), so it does not decide strictly more languages." },
+          { "label": "B", "text": "If both L and its complement L̄ are Recursively Enumerable, then L is guaranteed to be Recursive (Decidable), because we can run both recognizers in parallel and halt as soon as one accepts." },
+          { "label": "C", "text": "Because the Halting Language HALT is RE but undecidable, its complement HALT̄ cannot be Recursively Enumerable." },
+          { "label": "D", "text": "Every Recursively Enumerable language is also Recursive (Decidable)." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Multi-tape and 1-tape TMs recognize the exact same languages; L ∈ RE and L̄ ∈ RE ⇔ L is decidable; thus HALT̄ is not RE.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 69,
+        "caseOrder": 5,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q18.a (Section 18): In the university incubator's IPR strategy for BioVault, how should the novel biometric sensor mechanism, the ergonomic plastic casing, and the firmware source code be protected?",
+        "options": [
+          { "label": "A", "text": "Patent for the novel technical sensor mechanism, Industrial Design registration for the ornamental/ergonomic casing appearance, and Copyright for the firmware source code expression." },
+          { "label": "B", "text": "Copyright for the sensor mechanism, Patent for the casing color, and Trademark for the source code." },
+          { "label": "C", "text": "A single Industrial Design registration covers the functional electronics, software, and casing simultaneously for 70 years." },
+          { "label": "D", "text": "Educational institutes are legally prohibited from filing patents or licensing technology to external manufacturers." }
+        ],
+        "answers": ["A"],
+        "explanation": "Patents protect technical inventions, Industrial Designs protect ornamental product appearance, and Copyright protects source code expression.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 70,
+        "caseOrder": 6,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q18.b (Section 18): When the university licenses its BioVault patent to an external manufacturer (technology transfer), which IPR statements are accurate?",
+        "options": [
+          { "label": "A", "text": "In a patent license, the university retains ownership of the patent while granting the manufacturer defined rights (exclusive or non-exclusive) to make/sell the product in exchange for royalties or fees." },
+          { "label": "B", "text": "In a patent assignment, ownership of the patent rights is permanently transferred to the assignee, unlike a license." },
+          { "label": "C", "text": "Searching public patent databases (e.g., WIPO PATENTSCOPE, Espacenet, USPTO) before filing is essential to assess prior art and freedom to operate." },
+          { "label": "D", "text": "Licensing a patent automatically cancels the patent's protection in all foreign jurisdictions." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Licensing grants usage rights while retaining ownership; assignment transfers ownership; patent database searches check prior art and freedom to operate.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 71,
+        "caseOrder": 7,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q18.c (Section 18): If inter-arrival times of biometric scan requests at a terminal are independent Exponential(λ) random variables, what is the distribution of the total time until the k-th scan request arrives?",
+        "options": [
+          { "label": "A", "text": "A Gamma (Erlang) distribution with shape parameter k and rate parameter λ." },
+          { "label": "B", "text": "An Exponential distribution with rate k · λ." },
+          { "label": "C", "text": "A Uniform distribution on [0, k/λ]." },
+          { "label": "D", "text": "A Pareto distribution with shape k." }
+        ],
+        "answers": ["A"],
+        "explanation": "The sum of k independent Exponential(λ) random variables follows a Gamma(k, λ) (Erlang) distribution.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 72,
+        "caseOrder": 8,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q18.d (Section 18): Stirling's approximation, n! ≈ √(2πn) · (n/e)ⁿ, is useful in probability and information theory for approximating large factorials and binomial coefficients when exact computation overflows. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "Stirling's approximation accurately estimates large factorials in asymptotic probability and information theory.",
+        "sourcePage": 31
+      }
+    ]
+  }
+]

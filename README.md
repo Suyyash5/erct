@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ERCT Preparation & Practice Portal
 
-## Getting Started
+Full-stack preparation and competency assessment platform for the **Employability Readiness and Competency Test (ERCT)** featuring **936 verified questions**, **58 industry case studies**, and **3 ready-made 72-question / 100-mark mock papers** across 7 PDF banks.
 
-First, run the development server:
+## Features
+
+- **Authentication-first Access**: Visits redirect to `/login`; all practice sessions, responses, bookmarks, and notes persist per user account in SQLite via Prisma.
+- **Subject-wise Practice (`/subjects`)**: Practice All, MCSA, MCMA, Incorrect, Unattempted, or Random sets across all 10 subjects.
+- **Industry Case Studies (`/cases`)**: 58 multi-subject case scenarios with pinned case descriptions and integrated MCSA/MCMA questions.
+- **Ready-Made Mock Papers (`/mock-papers`)**: Curated 7-case, 72-question, 100-mark simulations (`UNISAGE ERCT 2026 Practice Mock`, `ERCT High-Difficulty Practice Mock`, and `Proposed ERCT Sem 5 Practice Paper`) with timed/untimed modes and exact MCMA partial-marking rules.
+- **Analytics, Bookmarks & Saved Sessions (`/analytics`, `/bookmarks`)**: Resume paused sessions or review completed assessments and personal notes across sign-outs.
+
+## Setup
 
 ```bash
+npm install
+cp .env.example .env
+npx prisma generate
+npx prisma db push
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To run tests and production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+python scripts/verify_question_bank.py
+npm test
+npm run lint
+npm run build
+npm run start
+```

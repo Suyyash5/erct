@@ -1,0 +1,1442 @@
+[
+  {
+    "originalNumber": 161,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "An item is marked 25% above cost and then discounted 12%. What is the profit percentage?",
+    "options": [
+      { "label": "A", "text": "13%" },
+      { "label": "B", "text": "10%" },
+      { "label": "C", "text": "11%" },
+      { "label": "D", "text": "12%" }
+    ],
+    "answers": ["B"],
+    "hint": "1.25*0.88=1.10 times cost.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 162,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A sum earns simple interest of Rs 1,800 at 12% per year in 3 years. Find principal.",
+    "options": [
+      { "label": "A", "text": "Rs 4,500" },
+      { "label": "B", "text": "Rs 6,000" },
+      { "label": "C", "text": "Rs 4,000" },
+      { "label": "D", "text": "Rs 5,000" }
+    ],
+    "answers": ["D"],
+    "hint": "P=1800/(.12*3).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 163,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A train 180 m long crosses a 120 m platform in 15 s. Speed in km/h?",
+    "options": [
+      { "label": "A", "text": "80" },
+      { "label": "B", "text": "60" },
+      { "label": "C", "text": "90" },
+      { "label": "D", "text": "72" }
+    ],
+    "answers": ["D"],
+    "hint": "300/15=20 m/s; multiply by 3.6.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 164,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A can finish a task in 12 days and B in 18 days. Together they need:",
+    "options": [
+      { "label": "A", "text": "7.2 days" },
+      { "label": "B", "text": "9 days" },
+      { "label": "C", "text": "6 days" },
+      { "label": "D", "text": "8 days" }
+    ],
+    "answers": ["A"],
+    "hint": "Combined rate=1/12+1/18=5/36.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 165,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A container has milk and water 5:3. Add 8 L water to 40 L of mixture. New ratio?",
+    "options": [
+      { "label": "A", "text": "5:4" },
+      { "label": "B", "text": "25:23" },
+      { "label": "C", "text": "25:19" },
+      { "label": "D", "text": "5:5" }
+    ],
+    "answers": ["B"],
+    "hint": "Initial milk 25 L, water 15 L; new ratio 25:23.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 166,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "Average of five numbers is 28; replacing 20 with 35 gives new average:",
+    "options": [
+      { "label": "A", "text": "29" },
+      { "label": "B", "text": "32" },
+      { "label": "C", "text": "31" },
+      { "label": "D", "text": "30" }
+    ],
+    "answers": ["C"],
+    "hint": "Total increases 15, average by 3.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 167,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A bag contains 4 red, 3 blue, 3 green balls. Probability of drawing blue then green without replacement?",
+    "options": [
+      { "label": "A", "text": "1/8" },
+      { "label": "B", "text": "1/6" },
+      { "label": "C", "text": "1/10" },
+      { "label": "D", "text": "1/9" }
+    ],
+    "answers": ["C"],
+    "hint": "3/10*3/9=1/10.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 28
+  },
+  {
+    "originalNumber": 168,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "Two dice are rolled. Probability their sum equals 9?",
+    "options": [
+      { "label": "A", "text": "1/9" },
+      { "label": "B", "text": "1/18" },
+      { "label": "C", "text": "1/6" },
+      { "label": "D", "text": "1/12" }
+    ],
+    "answers": ["A"],
+    "hint": "Four ordered outcomes among 36.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 169,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "Number of distinct arrangements of letters in LEVEL?",
+    "options": [
+      { "label": "A", "text": "60" },
+      { "label": "B", "text": "30" },
+      { "label": "C", "text": "120" },
+      { "label": "D", "text": "20" }
+    ],
+    "answers": ["B"],
+    "hint": "5!/(2!*2!)=30.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 170,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "Find the smallest positive integer divisible by 12, 18 and 30.",
+    "options": [
+      { "label": "A", "text": "120" },
+      { "label": "B", "text": "180" },
+      { "label": "C", "text": "360" },
+      { "label": "D", "text": "90" }
+    ],
+    "answers": ["B"],
+    "hint": "LCM prime powers 2**2*3**2*5.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 171,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A shop's sales rise 20% and then fall 20%. Net change?",
+    "options": [
+      { "label": "A", "text": "4% decrease" },
+      { "label": "B", "text": "No change" },
+      { "label": "C", "text": "8% decrease" },
+      { "label": "D", "text": "4% increase" }
+    ],
+    "answers": ["A"],
+    "hint": "1.2*.8=.96.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 172,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "Compound interest on Rs 10,000 at 10% per year for 2 years is:",
+    "options": [
+      { "label": "A", "text": "Rs 2,050" },
+      { "label": "B", "text": "Rs 2,200" },
+      { "label": "C", "text": "Rs 2,000" },
+      { "label": "D", "text": "Rs 2,100" }
+    ],
+    "answers": ["D"],
+    "hint": "10000*(1.1**2-1).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 173,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "If 3x+2y=19 and x-y=3, find x.",
+    "options": [
+      { "label": "A", "text": "4" },
+      { "label": "B", "text": "6" },
+      { "label": "C", "text": "5" },
+      { "label": "D", "text": "7" }
+    ],
+    "answers": ["C"],
+    "hint": "y=x-3, so 5x-6=19.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 174,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A person drives equal distances at 40 and 60 km/h. Average speed?",
+    "options": [
+      { "label": "A", "text": "55" },
+      { "label": "B", "text": "48" },
+      { "label": "C", "text": "50" },
+      { "label": "D", "text": "52" }
+    ],
+    "answers": ["B"],
+    "hint": "Harmonic mean 2*40*60/(40+60).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 175,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A pipe fills a tank in 6 h; another empties it in 9 h. Both open: filling time?",
+    "options": [
+      { "label": "A", "text": "12 h" },
+      { "label": "B", "text": "15 h" },
+      { "label": "C", "text": "24 h" },
+      { "label": "D", "text": "18 h" }
+    ],
+    "answers": ["D"],
+    "hint": "Net rate=1/6-1/9=1/18.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 29
+  },
+  {
+    "originalNumber": 176,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "The ratio of ages A:B is 3:4. After 6 years it becomes 4:5. Present age of A?",
+    "options": [
+      { "label": "A", "text": "18" },
+      { "label": "B", "text": "12" },
+      { "label": "C", "text": "24" },
+      { "label": "D", "text": "15" }
+    ],
+    "answers": ["A"],
+    "hint": "Solve (3k+6)/(4k+6)=4/5 giving k=6.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 177,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "An item costs Rs 800, sells for Rs 920. Profit as percentage of cost?",
+    "options": [
+      { "label": "A", "text": "15%" },
+      { "label": "B", "text": "20%" },
+      { "label": "C", "text": "12%" },
+      { "label": "D", "text": "18%" }
+    ],
+    "answers": ["A"],
+    "hint": "120/800=15%.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 178,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "How many 3-digit numbers can be formed from digits 1,2,3,4 without repetition?",
+    "options": [
+      { "label": "A", "text": "12" },
+      { "label": "B", "text": "24" },
+      { "label": "C", "text": "18" },
+      { "label": "D", "text": "64" }
+    ],
+    "answers": ["B"],
+    "hint": "4*3*2=24.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 179,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A rectangle has perimeter 50 cm and length 15 cm. Area?",
+    "options": [
+      { "label": "A", "text": "175" },
+      { "label": "B", "text": "125" },
+      { "label": "C", "text": "150" },
+      { "label": "D", "text": "200" }
+    ],
+    "answers": ["C"],
+    "hint": "Width=25-15=10, area=150.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 180,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "The median of 7, 3, 12, 8, 4 is:",
+    "options": [
+      { "label": "A", "text": "8" },
+      { "label": "B", "text": "12" },
+      { "label": "C", "text": "4" },
+      { "label": "D", "text": "7" }
+    ],
+    "answers": ["D"],
+    "hint": "Sorted order 3,4,7,8,12.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 181,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A worker completes 2/5 of a job in 4 days at constant speed. Days for the full job?",
+    "options": [
+      { "label": "A", "text": "10" },
+      { "label": "B", "text": "12" },
+      { "label": "C", "text": "16" },
+      { "label": "D", "text": "8" }
+    ],
+    "answers": ["A"],
+    "hint": "4 divided by 2/5=10.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 182,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A number is increased by 25%. What percentage decrease restores the original?",
+    "options": [
+      { "label": "A", "text": "30%" },
+      { "label": "B", "text": "20%" },
+      { "label": "C", "text": "25%" },
+      { "label": "D", "text": "33.33%" }
+    ],
+    "answers": ["B"],
+    "hint": "From 1.25 to 1 needs drop .25/1.25.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 30
+  },
+  {
+    "originalNumber": 183,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "In an AP, first term is 7 and common difference 4. What is the 15th term?",
+    "options": [
+      { "label": "A", "text": "59" },
+      { "label": "B", "text": "63" },
+      { "label": "C", "text": "61" },
+      { "label": "D", "text": "67" }
+    ],
+    "answers": ["B"],
+    "hint": "7+14*4=63.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 184,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A box contains 6 good and 4 defective pieces. Probability both drawn without replacement are good?",
+    "options": [
+      { "label": "A", "text": "1/2" },
+      { "label": "B", "text": "1/3" },
+      { "label": "C", "text": "1/4" },
+      { "label": "D", "text": "2/5" }
+    ],
+    "answers": ["B"],
+    "hint": "6/10*5/9=1/3.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 185,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A machine's output doubles every 3 hours. Relative output after 9 hours is:",
+    "options": [
+      { "label": "A", "text": "9 times" },
+      { "label": "B", "text": "6 times" },
+      { "label": "C", "text": "8 times" },
+      { "label": "D", "text": "12 times" }
+    ],
+    "answers": ["C"],
+    "hint": "Three doubling intervals give 2**3.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 186,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "What is the remainder when 7**4 is divided by 5?",
+    "options": [
+      { "label": "A", "text": "4" },
+      { "label": "B", "text": "0" },
+      { "label": "C", "text": "2" },
+      { "label": "D", "text": "1" }
+    ],
+    "answers": ["D"],
+    "hint": "7 mod 5=2 and 2**4 mod 5=1.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 187,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A discount of 10% followed by 20% is equivalent to a single discount of:",
+    "options": [
+      { "label": "A", "text": "28%" },
+      { "label": "B", "text": "32%" },
+      { "label": "C", "text": "35%" },
+      { "label": "D", "text": "30%" }
+    ],
+    "answers": ["A"],
+    "hint": "Remaining price .9*.8=.72.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 188,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A class has 18 boys and 12 girls. Percentage of girls?",
+    "options": [
+      { "label": "A", "text": "30%" },
+      { "label": "B", "text": "40%" },
+      { "label": "C", "text": "36%" },
+      { "label": "D", "text": "45%" }
+    ],
+    "answers": ["B"],
+    "hint": "12/30=40%.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 189,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "The roots of x**2-5x+6=0 are:",
+    "options": [
+      { "label": "A", "text": "3 and 5" },
+      { "label": "B", "text": "-2 and -3" },
+      { "label": "C", "text": "1 and 6" },
+      { "label": "D", "text": "2 and 3" }
+    ],
+    "answers": ["D"],
+    "hint": "Factor (x-2)(x-3).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 190,
+    "subjectSlug": "quantitative-aptitude",
+    "questionType": "MCSA",
+    "statement": "A 2,000 m race is run in 8 min 20 s. Average speed in m/s?",
+    "options": [
+      { "label": "A", "text": "4" },
+      { "label": "B", "text": "3" },
+      { "label": "C", "text": "6" },
+      { "label": "D", "text": "5" }
+    ],
+    "answers": ["A"],
+    "hint": "500 seconds gives 2000/500=4.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 31
+  },
+  {
+    "originalNumber": 191,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Find next term: 4, 9, 19, 39, 79, ?",
+    "options": [
+      { "label": "A", "text": "139" },
+      { "label": "B", "text": "169" },
+      { "label": "C", "text": "119" },
+      { "label": "D", "text": "159" }
+    ],
+    "answers": ["D"],
+    "hint": "Each term doubles then adds one.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 192,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Find next term: 2, 6, 12, 20, 30, ?",
+    "options": [
+      { "label": "A", "text": "40" },
+      { "label": "B", "text": "44" },
+      { "label": "C", "text": "48" },
+      { "label": "D", "text": "42" }
+    ],
+    "answers": ["D"],
+    "hint": "Terms n(n+1).",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 193,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "If TRAIN becomes USBJO by shifting each letter forward by one, how is PLANE coded?",
+    "options": [
+      { "label": "A", "text": "QMBof" },
+      { "label": "B", "text": "OKZMD" },
+      { "label": "C", "text": "QMBOF" },
+      { "label": "D", "text": "RNCPG" }
+    ],
+    "answers": ["C"],
+    "hint": "Each letter moves one alphabet position.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 194,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "A faces north, turns right, walks 3 km, turns left, walks 4 km. Distance from starting point?",
+    "options": [
+      { "label": "A", "text": "7 km" },
+      { "label": "B", "text": "4 km" },
+      { "label": "C", "text": "5 km" },
+      { "label": "D", "text": "3 km" }
+    ],
+    "answers": ["C"],
+    "hint": "Perpendicular legs 3 and 4.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 195,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "M is the sister of N; N is the father of P. How is M related to P?",
+    "options": [
+      { "label": "A", "text": "Sister" },
+      { "label": "B", "text": "Mother" },
+      { "label": "C", "text": "Grandmother" },
+      { "label": "D", "text": "Aunt" }
+    ],
+    "answers": ["D"],
+    "hint": "Father's sister is aunt.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 196,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "All poets are writers. Some writers are editors. Which conclusion necessarily follows?",
+    "options": [
+      { "label": "A", "text": "All editors are poets" },
+      { "label": "B", "text": "No writers are editors" },
+      { "label": "C", "text": "All poets are writers" },
+      { "label": "D", "text": "Some poets are editors" }
+    ],
+    "answers": ["C"],
+    "hint": "Only the universal premise is guaranteed.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 197,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Five people A B C D E stand in a line. A is left of B; B is left of C; C is left of D; D is left of E. Who is in middle?",
+    "options": [
+      { "label": "A", "text": "Cannot determine" },
+      { "label": "B", "text": "D" },
+      { "label": "C", "text": "B" },
+      { "label": "D", "text": "C" }
+    ],
+    "answers": ["D"],
+    "hint": "Order is A B C D E.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 32
+  },
+  {
+    "originalNumber": 198,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Choose the odd one out: 16, 25, 36, 49, 63.",
+    "options": [
+      { "label": "A", "text": "25" },
+      { "label": "B", "text": "63" },
+      { "label": "C", "text": "49" },
+      { "label": "D", "text": "36" }
+    ],
+    "answers": ["B"],
+    "hint": "63 is not a perfect square.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 199,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "If Monday is day 1, what day is day 100?",
+    "options": [
+      { "label": "A", "text": "Tuesday" },
+      { "label": "B", "text": "Wednesday" },
+      { "label": "C", "text": "Monday" },
+      { "label": "D", "text": "Thursday" }
+    ],
+    "answers": ["A"],
+    "hint": "99 days after Monday has remainder 1 modulo 7.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 200,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "R is 7th from the left and 9th from the right in a row. Number of people?",
+    "options": [
+      { "label": "A", "text": "15" },
+      { "label": "B", "text": "16" },
+      { "label": "C", "text": "14" },
+      { "label": "D", "text": "17" }
+    ],
+    "answers": ["A"],
+    "hint": "7+9-1=15.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 201,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Find missing number: 3, 8, 15, 24, 35, ?",
+    "options": [
+      { "label": "A", "text": "46" },
+      { "label": "B", "text": "50" },
+      { "label": "C", "text": "49" },
+      { "label": "D", "text": "48" }
+    ],
+    "answers": ["D"],
+    "hint": "Differences 5,7,9,11,13.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 202,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "If 6 workers complete 6 units in 6 days at equal rates, how many units do 12 workers complete in 3 days?",
+    "options": [
+      { "label": "A", "text": "12" },
+      { "label": "B", "text": "6" },
+      { "label": "C", "text": "24" },
+      { "label": "D", "text": "3" }
+    ],
+    "answers": ["B"],
+    "hint": "Worker-days remain 36.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 203,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Pointing to a photograph, K says, 'This woman's father is my father's only son.' K is male with no brothers. Who is the woman?",
+    "options": [
+      { "label": "A", "text": "K's mother" },
+      { "label": "B", "text": "K's daughter" },
+      { "label": "C", "text": "K's wife" },
+      { "label": "D", "text": "K's sister" }
+    ],
+    "answers": ["B"],
+    "hint": "Only son is K; he is woman's father.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 204,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "A clock shows 3:30. Smaller angle between hands?",
+    "options": [
+      { "label": "A", "text": "75 degrees" },
+      { "label": "B", "text": "105 degrees" },
+      { "label": "C", "text": "60 degrees" },
+      { "label": "D", "text": "90 degrees" }
+    ],
+    "answers": ["A"],
+    "hint": "Minute hand 180 degrees, hour hand 105 degrees.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 33
+  },
+  {
+    "originalNumber": 205,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Complete analogy: Seed : Tree :: Egg : ?",
+    "options": [
+      { "label": "A", "text": "Feather" },
+      { "label": "B", "text": "Bird" },
+      { "label": "C", "text": "Wing" },
+      { "label": "D", "text": "Nest" }
+    ],
+    "answers": ["B"],
+    "hint": "An egg develops into a bird.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 206,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "A is taller than B; B is taller than C; D is taller than A. Who is shortest?",
+    "options": [
+      { "label": "A", "text": "D" },
+      { "label": "B", "text": "C" },
+      { "label": "C", "text": "A" },
+      { "label": "D", "text": "B" }
+    ],
+    "answers": ["B"],
+    "hint": "Order D>A>B>C.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 207,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Find next term: AZ, BY, CX, DW, ?",
+    "options": [
+      { "label": "A", "text": "EW" },
+      { "label": "B", "text": "EV" },
+      { "label": "C", "text": "EU" },
+      { "label": "D", "text": "FV" }
+    ],
+    "answers": ["B"],
+    "hint": "First letter ascends; second descends.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 208,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "If 1 January is Friday, what day is 15 January of same year?",
+    "options": [
+      { "label": "A", "text": "Sunday" },
+      { "label": "B", "text": "Friday" },
+      { "label": "C", "text": "Saturday" },
+      { "label": "D", "text": "Thursday" }
+    ],
+    "answers": ["B"],
+    "hint": "14 days later is same weekday.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 209,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "In a code, CAT=24 using alphabetical positions summed. What is DOG?",
+    "options": [
+      { "label": "A", "text": "24" },
+      { "label": "B", "text": "26" },
+      { "label": "C", "text": "25" },
+      { "label": "D", "text": "27" }
+    ],
+    "answers": ["B"],
+    "hint": "D=4,O=15,G=7 total 26.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 210,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "A cube has every face painted and is cut into 27 equal small cubes. How many have exactly two painted faces?",
+    "options": [
+      { "label": "A", "text": "12" },
+      { "label": "B", "text": "24" },
+      { "label": "C", "text": "8" },
+      { "label": "D", "text": "6" }
+    ],
+    "answers": ["A"],
+    "hint": "Twelve edge-center cubes for 3x3x3.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 211,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "No nurses are pilots. Some pilots are musicians. What necessarily follows?",
+    "options": [
+      { "label": "A", "text": "Some musicians are not nurses" },
+      { "label": "B", "text": "No musicians are pilots" },
+      { "label": "C", "text": "Some nurses are pilots" },
+      { "label": "D", "text": "All musicians are nurses" }
+    ],
+    "answers": ["A"],
+    "hint": "The pilot-musicians cannot be nurses.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 212,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "An event occurred 45 days after a Tuesday. What day was it?",
+    "options": [
+      { "label": "A", "text": "Friday" },
+      { "label": "B", "text": "Saturday" },
+      { "label": "C", "text": "Sunday" },
+      { "label": "D", "text": "Thursday" }
+    ],
+    "answers": ["A"],
+    "hint": "45 mod 7=3, Tuesday plus three is Friday.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 34
+  },
+  {
+    "originalNumber": 213,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Find next term: 81, 27, 9, 3, ?",
+    "options": [
+      { "label": "A", "text": "2" },
+      { "label": "B", "text": "6" },
+      { "label": "C", "text": "0" },
+      { "label": "D", "text": "1" }
+    ],
+    "answers": ["D"],
+    "hint": "Divide each term by three.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 214,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Which word comes third in dictionary order: BRAVE, BRAND, BRAKE, BRACE?",
+    "options": [
+      { "label": "A", "text": "BRAND" },
+      { "label": "B", "text": "BRAVE" },
+      { "label": "C", "text": "BRAKE" },
+      { "label": "D", "text": "BRACE" }
+    ],
+    "answers": ["A"],
+    "hint": "Order BRACE, BRAKE, BRAND, BRAVE.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 215,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "At a table each of 8 people shakes hands with each other exactly once. Number of handshakes?",
+    "options": [
+      { "label": "A", "text": "32" },
+      { "label": "B", "text": "24" },
+      { "label": "C", "text": "16" },
+      { "label": "D", "text": "28" }
+    ],
+    "answers": ["D"],
+    "hint": "Choose any unordered pair: 8*7/2.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 216,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "A walks 4 km west and 3 km south. Direction from start to current location?",
+    "options": [
+      { "label": "A", "text": "Northwest" },
+      { "label": "B", "text": "Southwest" },
+      { "label": "C", "text": "Southeast" },
+      { "label": "D", "text": "Northeast" }
+    ],
+    "answers": ["B"],
+    "hint": "West plus south gives southwest.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 217,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Four boxes have weights: P>Q, R>P, S<Q. Which is heaviest?",
+    "options": [
+      { "label": "A", "text": "S" },
+      { "label": "B", "text": "R" },
+      { "label": "C", "text": "Q" },
+      { "label": "D", "text": "P" }
+    ],
+    "answers": ["B"],
+    "hint": "R>P>Q>S.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 218,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Find next term: 1, 4, 9, 16, 25, ?",
+    "options": [
+      { "label": "A", "text": "32" },
+      { "label": "B", "text": "36" },
+      { "label": "C", "text": "35" },
+      { "label": "D", "text": "30" }
+    ],
+    "answers": ["B"],
+    "hint": "Consecutive squares.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 219,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "In a queue, T is 5th from the front and 6th from back. How many people are there?",
+    "options": [
+      { "label": "A", "text": "10" },
+      { "label": "B", "text": "11" },
+      { "label": "C", "text": "9" },
+      { "label": "D", "text": "12" }
+    ],
+    "answers": ["A"],
+    "hint": "5+6-1=10.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 35
+  },
+  {
+    "originalNumber": 220,
+    "subjectSlug": "logical-reasoning",
+    "questionType": "MCSA",
+    "statement": "Every engineer is a graduate. No graduate is absent. Which must be true?",
+    "options": [
+      { "label": "A", "text": "All graduates are engineers" },
+      { "label": "B", "text": "No engineer is absent" },
+      { "label": "C", "text": "All absentees are engineers" },
+      { "label": "D", "text": "Some engineers are absent" }
+    ],
+    "answers": ["B"],
+    "hint": "Engineers are contained in graduates.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 36
+  },
+  {
+    "originalNumber": 221,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the grammatically correct sentence.",
+    "options": [
+      { "label": "A", "text": "Neither reports is ready." },
+      { "label": "B", "text": "Neither of the reports is ready." },
+      { "label": "C", "text": "Neither of the reports are ready." },
+      { "label": "D", "text": "Neither reports are ready." }
+    ],
+    "answers": ["B"],
+    "hint": "Neither is singular in standard formal usage.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 222,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the word closest in meaning to 'mitigate'.",
+    "options": [
+      { "label": "A", "text": "Confirm" },
+      { "label": "B", "text": "Intensify" },
+      { "label": "C", "text": "Ignore" },
+      { "label": "D", "text": "Alleviate" }
+    ],
+    "answers": ["D"],
+    "hint": "Mitigate means lessen severity.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 223,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the antonym of 'lucid'.",
+    "options": [
+      { "label": "A", "text": "Direct" },
+      { "label": "B", "text": "Clear" },
+      { "label": "C", "text": "Obscure" },
+      { "label": "D", "text": "Coherent" }
+    ],
+    "answers": ["C"],
+    "hint": "Obscure is opposite of clear.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 224,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Complete the sentence: The committee has postponed the meeting ___ Monday.",
+    "options": [
+      { "label": "A", "text": "at" },
+      { "label": "B", "text": "in" },
+      { "label": "C", "text": "from" },
+      { "label": "D", "text": "to" }
+    ],
+    "answers": ["D"],
+    "hint": "Postpone something to a later day.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 225,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Identify the error: 'Each of the candidates have submitted their résumé.'",
+    "options": [
+      { "label": "A", "text": "Each of" },
+      { "label": "B", "text": "have submitted" },
+      { "label": "C", "text": "their résumé" },
+      { "label": "D", "text": "the candidates" }
+    ],
+    "answers": ["B"],
+    "hint": "Singular each takes has.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 226,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the correct passive voice: 'The manager approved the proposal.'",
+    "options": [
+      { "label": "A", "text": "The proposal had approve by manager." },
+      { "label": "B", "text": "The proposal has approve." },
+      { "label": "C", "text": "The proposal is approved by the manager yesterday." },
+      { "label": "D", "text": "The proposal was approved by the manager." }
+    ],
+    "answers": ["D"],
+    "hint": "Past simple passive uses was plus past participle.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 227,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Fill in: She is proficient ___ Python and SQL.",
+    "options": [
+      { "label": "A", "text": "in" },
+      { "label": "B", "text": "with" },
+      { "label": "C", "text": "on" },
+      { "label": "D", "text": "at" }
+    ],
+    "answers": ["A"],
+    "hint": "Proficient in a subject or skill.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 37
+  },
+  {
+    "originalNumber": 228,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the correctly spelled word.",
+    "options": [
+      { "label": "A", "text": "Acommodation" },
+      { "label": "B", "text": "Accomodation" },
+      { "label": "C", "text": "Accommodetion" },
+      { "label": "D", "text": "Accommodation" }
+    ],
+    "answers": ["D"],
+    "hint": "Accommodation contains double c and double m.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 229,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the closest meaning of 'pragmatic'.",
+    "options": [
+      { "label": "A", "text": "Reckless" },
+      { "label": "B", "text": "Idealistic" },
+      { "label": "C", "text": "Ambiguous" },
+      { "label": "D", "text": "Practical" }
+    ],
+    "answers": ["D"],
+    "hint": "Pragmatic concerns practical results.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 230,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the best concise rewrite: 'Due to the fact that the server failed, the test stopped.'",
+    "options": [
+      { "label": "A", "text": "Server failed; due to fact the test stopped." },
+      { "label": "B", "text": "In light of the fact of server failure, the test stopped." },
+      { "label": "C", "text": "Because the server failed, the test stopped." },
+      { "label": "D", "text": "The test stopped due to the server failed." }
+    ],
+    "answers": ["C"],
+    "hint": "Because is direct and grammatical.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 231,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the correct sentence.",
+    "options": [
+      { "label": "A", "text": "He has been working here since three years." },
+      { "label": "B", "text": "He works here since three years." },
+      { "label": "C", "text": "He has been working here for three years." },
+      { "label": "D", "text": "He is working here since three years." }
+    ],
+    "answers": ["C"],
+    "hint": "Use for with duration.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 232,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Fill in: Had I known about the delay, I ___ earlier.",
+    "options": [
+      { "label": "A", "text": "would leave" },
+      { "label": "B", "text": "would have left" },
+      { "label": "C", "text": "had left" },
+      { "label": "D", "text": "will leave" }
+    ],
+    "answers": ["B"],
+    "hint": "Third conditional uses would have plus participle.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 233,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the antonym of 'obsolete'.",
+    "options": [
+      { "label": "A", "text": "Current" },
+      { "label": "B", "text": "Ancient" },
+      { "label": "C", "text": "Discarded" },
+      { "label": "D", "text": "Outdated" }
+    ],
+    "answers": ["A"],
+    "hint": "Current is opposite of obsolete.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 234,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the sentence with correct subject-verb agreement.",
+    "options": [
+      { "label": "A", "text": "The issues list are long." },
+      { "label": "B", "text": "The list of issues is long." },
+      { "label": "C", "text": "The list are a long one." },
+      { "label": "D", "text": "The list of issues are long." }
+    ],
+    "answers": ["B"],
+    "hint": "Subject is singular list.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 235,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Fill in: This role requires attention ___ detail.",
+    "options": [
+      { "label": "A", "text": "on" },
+      { "label": "B", "text": "to" },
+      { "label": "C", "text": "for" },
+      { "label": "D", "text": "at" }
+    ],
+    "answers": ["B"],
+    "hint": "The fixed phrase is attention to detail.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 38
+  },
+  {
+    "originalNumber": 236,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the best reported speech: She said, 'I am busy.'",
+    "options": [
+      { "label": "A", "text": "She said that she was busy." },
+      { "label": "B", "text": "She says that she were busy." },
+      { "label": "C", "text": "She said that I am busy." },
+      { "label": "D", "text": "She said that she is busy yesterday." }
+    ],
+    "answers": ["A"],
+    "hint": "Backshift present to past in past reporting.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 237,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the meaning of 'red herring' in an argument.",
+    "options": [
+      { "label": "A", "text": "A final summary" },
+      { "label": "B", "text": "A mathematical error" },
+      { "label": "C", "text": "A relevant proof" },
+      { "label": "D", "text": "A distracting point" }
+    ],
+    "answers": ["D"],
+    "hint": "A red herring diverts attention.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 238,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Complete the sentence: The project will proceed, ___ the budget is approved.",
+    "options": [
+      { "label": "A", "text": "whereas" },
+      { "label": "B", "text": "provided that" },
+      { "label": "C", "text": "despite" },
+      { "label": "D", "text": "unless" }
+    ],
+    "answers": ["B"],
+    "hint": "Provided that states the required condition.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 239,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the correct punctuation.",
+    "options": [
+      { "label": "A", "text": "However, the results were inconclusive." },
+      { "label": "B", "text": "However the results, were inconclusive." },
+      { "label": "C", "text": "However the results were inconclusive." },
+      { "label": "D", "text": "However; the results, were inconclusive." }
+    ],
+    "answers": ["A"],
+    "hint": "Introductory however takes a comma.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 240,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the closest meaning of 'scrutinize'.",
+    "options": [
+      { "label": "A", "text": "Postpone indefinitely" },
+      { "label": "B", "text": "Inspect closely" },
+      { "label": "C", "text": "Ignore completely" },
+      { "label": "D", "text": "Approve instantly" }
+    ],
+    "answers": ["B"],
+    "hint": "Scrutinize means examine carefully.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 241,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Fill in: By next Friday, they ___ the audit.",
+    "options": [
+      { "label": "A", "text": "had completing" },
+      { "label": "B", "text": "complete" },
+      { "label": "C", "text": "completed" },
+      { "label": "D", "text": "will have completed" }
+    ],
+    "answers": ["D"],
+    "hint": "Future perfect marks completion before a future date.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 242,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the error: 'The information were shared with all applicants.'",
+    "options": [
+      { "label": "A", "text": "were" },
+      { "label": "B", "text": "The" },
+      { "label": "C", "text": "information" },
+      { "label": "D", "text": "with all applicants" }
+    ],
+    "answers": ["A"],
+    "hint": "Information is uncountable and takes was.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 243,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the most professional email sentence.",
+    "options": [
+      { "label": "A", "text": "Why are you so late with that file?" },
+      { "label": "B", "text": "Send me that file ASAP or else." },
+      { "label": "C", "text": "Could you please send the file by 3 PM today?" },
+      { "label": "D", "text": "Give file now." }
+    ],
+    "answers": ["C"],
+    "hint": "Clear request and deadline, polite tone.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 39
+  },
+  {
+    "originalNumber": 244,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the word that best completes: 'Her findings are consistent ___ the earlier study.'",
+    "options": [
+      { "label": "A", "text": "at" },
+      { "label": "B", "text": "to" },
+      { "label": "C", "text": "with" },
+      { "label": "D", "text": "for" }
+    ],
+    "answers": ["C"],
+    "hint": "Consistent with is the standard collocation.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  },
+  {
+    "originalNumber": 245,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the correctly parallel sentence.",
+    "options": [
+      { "label": "A", "text": "The role requires coding, testing, and documentation." },
+      { "label": "B", "text": "The role requires coding, to test, and documentation." },
+      { "label": "C", "text": "The role requires coding, testing, and to document." },
+      { "label": "D", "text": "The role requires to code, testing, and documentation." }
+    ],
+    "answers": ["A"],
+    "hint": "Parallel nouns or gerunds should match.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  },
+  {
+    "originalNumber": 246,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Select the antonym of 'abundant'.",
+    "options": [
+      { "label": "A", "text": "Copious" },
+      { "label": "B", "text": "Scarce" },
+      { "label": "C", "text": "Ample" },
+      { "label": "D", "text": "Plentiful" }
+    ],
+    "answers": ["B"],
+    "hint": "Scarce means in short supply.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  },
+  {
+    "originalNumber": 247,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Fill in: The company implemented a policy ___ improve data security.",
+    "options": [
+      { "label": "A", "text": "for" },
+      { "label": "B", "text": "to" },
+      { "label": "C", "text": "by" },
+      { "label": "D", "text": "at" }
+    ],
+    "answers": ["B"],
+    "hint": "Infinitive of purpose: to improve.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  },
+  {
+    "originalNumber": 248,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Choose the correct sentence.",
+    "options": [
+      { "label": "A", "text": "If I was you, I would revise the report." },
+      { "label": "B", "text": "If I am you, I revised the report." },
+      { "label": "C", "text": "If I were you, I would revise the report." },
+      { "label": "D", "text": "If I be you, I revise the report." }
+    ],
+    "answers": ["C"],
+    "hint": "Hypothetical condition uses were.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  },
+  {
+    "originalNumber": 249,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Read: 'All interns who completed training received a certificate. Ravi received a certificate.' What can be concluded?",
+    "options": [
+      { "label": "A", "text": "Ravi certainly completed training." },
+      { "label": "B", "text": "Ravi certainly did not complete training." },
+      { "label": "C", "text": "No intern completed training." },
+      { "label": "D", "text": "The statement alone does not establish whether Ravi completed training." }
+    ],
+    "answers": ["D"],
+    "hint": "Receiving a certificate does not prove the stated sufficient condition.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  },
+  {
+    "originalNumber": 250,
+    "subjectSlug": "verbal-ability",
+    "questionType": "MCSA",
+    "statement": "Read: 'The deployment was delayed because a security review identified a critical issue.' What caused the delay?",
+    "options": [
+      { "label": "A", "text": "A critical issue found in security review" },
+      { "label": "B", "text": "Low customer demand" },
+      { "label": "C", "text": "Lack of deployment engineers" },
+      { "label": "D", "text": "A scheduled holiday" }
+    ],
+    "answers": ["A"],
+    "hint": "The sentence explicitly identifies the cause.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 40
+  }
+]

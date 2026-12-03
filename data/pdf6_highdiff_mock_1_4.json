@@ -1,0 +1,786 @@
+[
+  {
+    "caseNumber": 45,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Autonomous Inspection Drone Fleet: Edge Vision, Telemetry Security, and Patent Filing",
+    "description": "VayuGrid operates 60 autonomous drones inspecting high-voltage transmission lines. Each drone runs an onboard object detector to flag insulator cracks from 1080p frames at 30 FPS. The perception team replaced a two-stage Faster R-CNN with a single-stage YOLO variant to meet the 33 ms latency budget; the vision lead claims the new model \"preserves detection quality across all crack sizes,\" though small hairline cracks (<16×16 pixels) were excluded from the benchmark table. Because real crack images are scarce (1,100 frames), the team trained a GAN to generate 15,000 synthetic crack images; inspection of the latent space shows 80% of generated samples cluster around 4 distinct crack templates. Batch Normalization is used with a micro-batch size of 2 during edge fine-tuning.\n\nTelemetry and control frames are encrypted using AES-128 in CTR mode. To avoid flash wear on the flight controller, the 96-bit nonce is derived from a 32-bit boot counter (reset to 0 whenever firmware is reflashed) concatenated with a 64-bit packet counter. Ground-station operators authenticate via Kerberos; however, 9 field laptops operate offline in mountain valleys where NTP sync fails and system clocks drift by up to 12 minutes from the KDC.\n\nFleet safety logs show that Firmware v2.1 has a lower overall false-alarm rate (4.2%) than Firmware v2.0 (5.1%). However, when disaggregated by weather (Clear vs. Fog), v2.0 has a lower false-alarm rate than v2.1 in both Clear and Fog conditions—v2.1 was predominantly flown in Clear weather. Hardware motor failures are modelled with a Weibull distribution with shape parameter β = 2.5, yet the maintenance schedule assumes a constant failure rate and replaces motors only after failure. To detect sensor drift, the team computes the Kullback-Leibler divergence D_KL(P ∥ Q) between live feature distributions P and training baseline Q, and treats D_KL(P ∥ Q) as a symmetric distance metric.\n\nThe fleet backend is modelled with an Event-Driven Architecture (EDA), an Activity Diagram with swimlanes separating Drone, Edge Gateway, and Maintenance Dispatch, and a Class Diagram where an abstract SensorAdapter class defines a readFrame() method overridden by ThermalAdapter and OpticalAdapter. The R&D head submitted a conference paper describing the novel crack-detection pipeline on 10 March; on 25 March, the university tech-transfer office is asked to file an international patent under the PCT for the same pipeline, while the CTO insists on publishing the full codebase under an MIT license before the patent filing.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 1,
+    "questions": [
+      {
+        "originalNumber": 1,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q1.a (Section 1): The team replaced Faster R-CNN with YOLO and claimed preserved quality across all crack sizes while excluding <16×16 pixel cracks from the benchmark. What is the primary architectural and methodological defect?",
+        "options": [
+          { "label": "A", "text": "Single-stage detectors like YOLO rely on coarse spatial grids and historically struggle with dense small-object localization compared to two-stage RPN-based detectors, so excluding small cracks hides the exact regime where the architecture trade-off manifests." },
+          { "label": "B", "text": "Faster R-CNN cannot run on 1080p frames because Region Proposal Networks require square 224×224 inputs, making the comparison invalid regardless of crack size." },
+          { "label": "C", "text": "Excluding <16×16 pixel cracks is standard practice because convolutional receptive fields cannot represent features smaller than 32×32 pixels." },
+          { "label": "D", "text": "YOLO's latency advantage comes solely from using fewer channels, so its accuracy on small cracks is mathematically guaranteed to equal Faster R-CNN." }
+        ],
+        "answers": ["A"],
+        "explanation": "Two-stage detectors (Faster R-CNN) use RPNs and multi-scale features that generally excel on tiny objects compared to single-stage grid detectors; excluding <16×16 cracks conceals the exact failure mode.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 2,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q1.b (Section 1): The GAN generated 15,000 synthetic images where 80% cluster around 4 templates, and edge fine-tuning uses Batch Normalization with batch size 2. Which conclusions are warranted?",
+        "options": [
+          { "label": "A", "text": "The GAN exhibits mode collapse, meaning the synthetic dataset has low diversity and will cause the detector to overfit to 4 crack appearances rather than generalizing." },
+          { "label": "B", "text": "Batch Normalization computes mean and variance across the batch dimension, so a batch size of 2 yields highly noisy statistics that destabilize training and degrade generalization." },
+          { "label": "C", "text": "Replacing Batch Normalization with Group Normalization or Layer Normalization—or freezing BN running statistics during fine-tuning—directly mitigates the small-batch instability." },
+          { "label": "D", "text": "Mode collapse is benign for object detection because repeating high-confidence templates acts as an implicit regularizer similar to weight decay." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "80% clustering on 4 templates is classic mode collapse. Batch Normalization with batch size 2 has extreme variance; GroupNorm/LayerNorm or frozen BN fixes this. Mode collapse hurts generalization rather than regularizing it.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 3,
+        "caseOrder": 3,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q1.c (Section 1): Firmware v2.1 has a lower overall false-alarm rate (4.2% vs. 5.1%) than v2.0, yet v2.0 outperforms v2.1 in both Clear and Fog conditions individually. What phenomenon is occurring, and what is the correct decision?",
+        "options": [
+          { "label": "A", "text": "Simpson's Paradox, caused by confounding weather conditions (v2.1 was flown mostly in easier Clear weather); v2.0 is superior within each operating regime and should not be replaced based on the aggregated rate." },
+          { "label": "B", "text": "Central Limit Theorem breakdown, because the two firmware versions were tested on unequal sample sizes, making both aggregated and disaggregated rates invalid." },
+          { "label": "C", "text": "Overfitting, because v2.1 memorized the Clear-weather distribution; v2.1 should still be deployed because the aggregate rate is what matters for fleet-wide SLAs." },
+          { "label": "D", "text": "Data leakage, because Fog and Clear flights share the same drones; the two rates should be averaged to 4.65%." }
+        ],
+        "answers": ["A"],
+        "explanation": "Simpson's Paradox occurs when a lurking variable (weather) reverses a trend upon aggregation. Firmware v2.0 is superior in both regimes.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 4,
+        "caseOrder": 4,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q1.d (Section 1): Motor failures follow a Weibull distribution with β = 2.5, and sensor drift is tracked via D_KL(P ∥ Q) treated as a symmetric metric. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "A Weibull shape parameter β > 1 indicates an increasing failure rate (wear-out), so assuming a constant (memoryless) failure rate underestimates risk on aging motors and argues for preventive replacement." },
+          { "label": "B", "text": "KL divergence is asymmetric (D_KL(P ∥ Q) ≠ D_KL(Q ∥ P)) and does not satisfy the triangle inequality, so it is not a true distance metric." },
+          { "label": "C", "text": "If Q(x) = 0 where P(x) > 0 (e.g., a novel sensor reading unseen in training), D_KL(P ∥ Q) diverges to infinity, requiring smoothing or a bounded alternative like Jensen-Shannon divergence." },
+          { "label": "D", "text": "Because β = 2.5, the Weibull distribution is memoryless, which validates the maintenance team's run-to-failure policy." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Weibull β > 1 means increasing hazard (wear-out), not memoryless (β = 1). KL divergence is asymmetric and diverges when Q(x) = 0 and P(x) > 0.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 5,
+        "caseOrder": 5,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q2.a (Section 2): The drone uses AES-128-CTR with a nonce derived from a boot counter (reset to 0 on firmware reflash) and a packet counter. What is the critical cryptographic failure after a reflash?",
+        "options": [
+          { "label": "A", "text": "Nonce reuse under the same key causes identical keystreams to be generated; XORing two ciphertexts encrypted with the same keystream cancels the keystream and exposes the XOR of the two plaintexts (C₁ ⊕ C₂ = P₁ ⊕ P₂)." },
+          { "label": "B", "text": "AES-CTR falls back to ECB mode whenever the boot counter is 0, exposing block-level patterns in the telemetry." },
+          { "label": "C", "text": "Resetting the boot counter weakens the 128-bit AES key to 64 bits, allowing a brute-force key recovery in 2⁶⁴ operations." },
+          { "label": "D", "text": "There is no failure, because AES-CTR's diffusion property ensures that different plaintexts produce unrelated keystreams even when the nonce repeats." }
+        ],
+        "answers": ["A"],
+        "explanation": "CTR mode operates as a stream cipher; reusing a nonce with the same key reuses the keystream, so XORing ciphertexts yields C₁ ⊕ C₂ = P₁ ⊕ P₂.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 6,
+        "caseOrder": 6,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q2.b (Section 2): Field laptops authenticate via Kerberos, but offline operation causes clock drifts up to 12 minutes from the KDC. Which consequences and remediations are accurate?",
+        "options": [
+          { "label": "A", "text": "Kerberos relies on timestamps inside authenticators to prevent replay attacks; a 12-minute drift exceeds the standard 5-minute skew tolerance, causing legitimate authentication requests to be rejected." },
+          { "label": "B", "text": "Simply increasing the KDC's clock-skew tolerance to 30 minutes widens the window in which a captured authenticator can be replayed." },
+          { "label": "C", "text": "Because Kerberos requires online access to the KDC/TGS to obtain fresh service tickets, disconnected field laptops need a local time-sync mechanism (e.g., GPS-disciplined clocks) or an offline-capable authentication fallback." },
+          { "label": "D", "text": "Clock drift only affects Ticket Granting Tickets (TGTs) and has no effect on service tickets once the user has logged in." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Kerberos enforces ~5-minute clock skew to block replay attacks; widening it increases replay risk. Offline laptops need local time sync or an offline auth fallback.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 7,
+        "caseOrder": 7,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q2.c (Section 2): In the OOAD Class Diagram, SensorAdapter is an abstract class declaring readFrame(), which ThermalAdapter and OpticalAdapter override differently. Which core OO concept does this specifically enable for the Event-Driven Gateway?",
+        "options": [
+          { "label": "A", "text": "Runtime polymorphism, allowing the gateway to invoke readFrame() on a SensorAdapter reference without coupling to the concrete sensor subclass." },
+          { "label": "B", "text": "Multiple inheritance, allowing each adapter to inherit state from both the gateway and the hardware bus simultaneously." },
+          { "label": "C", "text": "Procedural abstraction, ensuring that ThermalAdapter and OpticalAdapter execute in a fixed sequential order." },
+          { "label": "D", "text": "Encapsulation violation, because abstract classes expose their internal implementation details to all subclasses." }
+        ],
+        "answers": ["A"],
+        "explanation": "An abstract base class with overridden methods enables runtime polymorphism and decouples callers from concrete subclasses.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 8,
+        "caseOrder": 8,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q2.d (Section 2): The team uses an Activity Diagram with swimlanes for Drone, Edge Gateway, and Maintenance Dispatch. Which statements about this UML choice are correct?",
+        "options": [
+          { "label": "A", "text": "Swimlanes partition the workflow by responsibility, making it explicit which component executes each action and where handoffs occur." },
+          { "label": "B", "text": "An Activity Diagram models control flow, branching, and concurrent forks/joins across a business or system process, rather than the internal lifecycle states of a single object." },
+          { "label": "C", "text": "To verify strict time-ordered message exchanges and latency budgets for a single telemetry frame, a Sequence Diagram should complement the Activity Diagram." },
+          { "label": "D", "text": "Swimlanes replace the need for a Deployment Diagram because they specify the physical hardware nodes and network protocols connecting the components." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Swimlanes show responsibility and workflow handoffs; Sequence Diagrams show time-ordered messaging; Deployment Diagrams show physical hardware nodes.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 9,
+        "caseOrder": 9,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q3.a (Section 3): The R&D head publicly presented/submitted the pipeline in a conference paper on 10 March, and the tech-transfer office plans a PCT patent filing on 25 March. What is the primary IPR risk?",
+        "options": [
+          { "label": "A", "text": "Public disclosure prior to filing can destroy novelty (becoming prior art against the invention itself) in absolute-novelty jurisdictions, even under the PCT, unless a specific grace period applies in the target countries." },
+          { "label": "B", "text": "A PCT filing automatically grants a single worldwide patent that overrides any prior academic publication." },
+          { "label": "C", "text": "Software and ML pipelines are automatically protected by patents the moment a conference paper is submitted, so the 25 March filing is redundant." },
+          { "label": "D", "text": "Copyright on the conference paper legally prevents any competitor from implementing the described crack-detection algorithm." }
+        ],
+        "answers": ["A"],
+        "explanation": "Prior public disclosure destroys novelty in absolute-novelty jurisdictions; a PCT filing does not grant a global patent or erase prior art.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 10,
+        "caseOrder": 10,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q3.b (Section 3): The CTO wants to release the full codebase under an MIT license before patent filing. Which IPR distinctions are correct?",
+        "options": [
+          { "label": "A", "text": "Copyright protects the specific expression (the source code), whereas a patent protects the underlying novel technical invention/process; releasing code under MIT grants broad copyright permissions without automatically conferring patent protection to the university." },
+          { "label": "B", "text": "Publishing the source code publicly before filing constitutes an enabling public disclosure that further jeopardizes patentability." },
+          { "label": "C", "text": "Under the PCT, filing an international application establishes a single international filing date and delays the cost of entering individual national phases, but patent grants are still decided by each national/regional office." },
+          { "label": "D", "text": "Releasing code under the MIT license transfers ownership of the university's patent rights to the open-source community." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Copyright covers code expression; patents cover technical inventions. Pre-filing MIT release is a public disclosure. PCT delays national phase but grants are decided nationally.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 11,
+        "caseOrder": 11,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q3.c (Section 3): In the conference paper, the authors claim their crack-detection pipeline is \"provably optimal\" based on higher mAP across 3 test flights. In Research Methodology for CS, what type of argument is this?",
+        "options": [
+          { "label": "A", "text": "An empirical/inductive evaluation on a limited sample, which cannot support a deductive mathematical proof of optimality; the claim must be narrowed to empirical improvement on the tested dataset." },
+          { "label": "B", "text": "A mathematical proof by demonstration, which is sufficient to establish global optimality once at least 3 independent trials succeed." },
+          { "label": "C", "text": "A deductive proof, because YOLO's loss function is differentiable." },
+          { "label": "D", "text": "An ethical violation, because empirical benchmarks are not permitted in computing science research." }
+        ],
+        "answers": ["A"],
+        "explanation": "Testing on 3 flights is empirical/inductive evidence, never a deductive mathematical proof of global optimality.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 12,
+        "caseOrder": 12,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q3.d (Section 3): Because the CTO's goal (open-source adoption) and the tech-transfer office's goal (patent protection) conflict on timing, filing the patent application before public code release and paper publication is the only sequence that preserves the option to do both. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "Filing before public disclosure preserves patent novelty while still allowing open-source code release and publication afterward.",
+        "sourcePage": 6
+      }
+    ]
+  },
+  {
+    "caseNumber": 46,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": "DIFFICULT",
+    "title": "Zero-Trust Policy Compiler: Formal Verification, Cryptographic Proofs, and Microservices",
+    "description": "SentinelCloud is building a Policy Compiler for a Zero-Trust access language (ZLang). ZLang supports nested boolean expressions and role-inheritance hierarchies. The compiler front-end uses a Context-Free Grammar (CFG) converted to Chomsky Normal Form (CNF) to run the CYK parsing algorithm. A junior engineer proposes adding a syntax rule requiring that every policy file contain an exact triplet of matching sections of equal length: aⁿbⁿcⁿ (where a, b, c are header, rule, and audit tokens) and expects the existing CFG/PDA parser to validate it.\n\nThe verification team is asked to build a \"Conflict Optimizer\" that takes a set of k boolean access rules and determines whether any assignment of user attributes can satisfy all k rules simultaneously (to detect shadow-admin escalation). The product manager demands an algorithm guaranteed to run in polynomial time O(n³) for all possible rule sets. Meanwhile, a second tool checks whether two arbitrary Turing-complete policy scripts accept the exact same set of access requests.\n\nPolicy bundles are hashed using a legacy 64-bit truncated SHA-256 digest to save bandwidth on IoT gateways. The security architect claims that since 2⁶⁴ is huge, finding two different policy bundles with the same digest (a collision) requires roughly 2⁶⁴ attempts. Bundles are signed using RSA with public exponent e = 3 and no padding (textbook RSA) to speed up verification on constrained devices; the same small policy hash m (where m³ < N) is signed and broadcast.\n\nWhen an IoT gateway fails to fetch a policy bundle due to packet loss, it retries independently with probability p = 0.2 of success on each attempt. The architecture uses Domain-Driven Design (DDD) with bounded contexts for PolicyAuthoring and EdgeEnforcement, deployed as microservices. A developer directly imports PolicyAuthoring's internal database entity classes into EdgeEnforcement to avoid writing a translation layer.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 7,
+    "questions": [
+      {
+        "originalNumber": 13,
+        "caseOrder": 1,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q4.a (Section 4): The engineer expects the existing CFG/PDA parser to validate the language L = { aⁿbⁿcⁿ | n ≥ 1 }. Why is this impossible?",
+        "options": [
+          { "label": "A", "text": "By the Pumping Lemma for Context-Free Languages, aⁿbⁿcⁿ is not context-free (a single stack in a PDA can match two counts, not three simultaneously); recognizing it requires at least a Linearly Bounded Automaton (LBA) / Context-Sensitive Grammar." },
+          { "label": "B", "text": "aⁿbⁿcⁿ is context-free, but it cannot be converted into Chomsky Normal Form (CNF) for the CYK algorithm." },
+          { "label": "C", "text": "A PDA can recognize aⁿbⁿcⁿ, but only if it is non-deterministic rather than deterministic." },
+          { "label": "D", "text": "The language is regular, so it should be handled by the lexer rather than the parser." }
+        ],
+        "answers": ["A"],
+        "explanation": "aⁿbⁿcⁿ fails the Pumping Lemma for CFLs and requires an LBA / Context-Sensitive Grammar rather than a single-stack PDA.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 14,
+        "caseOrder": 2,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q4.b (Section 4): Consider the \"Conflict Optimizer\" (boolean satisfiability over k rules) and the \"Equivalence Checker\" (checking if two Turing-complete scripts accept the same language). Which theoretical conclusions are correct?",
+        "options": [
+          { "label": "A", "text": "The Conflict Optimizer is equivalent to SAT, which by the Cook-Levin Theorem is NP-complete; therefore, unless P = NP, no worst-case polynomial-time O(n³) algorithm exists for all inputs." },
+          { "label": "B", "text": "Practical conflict checking should use heuristic SAT/SMT solvers or restrict the rule language (e.g., to 2-SAT or Horn clauses) rather than promising worst-case polynomial time on general boolean formulas." },
+          { "label": "C", "text": "Checking whether two arbitrary Turing-complete scripts accept the same language is undecidable (reducible from the Halting Problem / Rice's Theorem), so no general algorithm can always halt with the right answer." },
+          { "label": "D", "text": "Because the Conflict Optimizer is in NP, it is undecidable in the same sense as the Equivalence Checker." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "SAT is NP-complete (Cook-Levin), so no general O(n³) algorithm is known; language equivalence for Turing-complete scripts is undecidable. NP-complete problems are decidable, not undecidable.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 15,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q4.c (Section 4): The security architect claims finding a collision in a 64-bit truncated SHA-256 digest requires roughly 2⁶⁴ attempts. Why is this dangerously wrong?",
+        "options": [
+          { "label": "A", "text": "By the Birthday Paradox, a collision is expected with ~50% probability after roughly 2⁶⁴/² = 2³² (≈ 4.3 billion) hash evaluations, which is trivially feasible on commodity hardware." },
+          { "label": "B", "text": "Truncating SHA-256 breaks its avalanche effect, reducing collision resistance to 2¹⁶ attempts." },
+          { "label": "C", "text": "2⁶⁴ is only the complexity for finding a collision; finding a pre-image takes 2³² attempts." },
+          { "label": "D", "text": "Truncated hashes cannot be used for integrity because they are no longer deterministic." }
+        ],
+        "answers": ["A"],
+        "explanation": "The Birthday bound for an n-bit hash is 2^(n/2), so 64-bit hashes collide in ≈ 2³² evaluations.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 16,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q4.d (Section 4): The system uses textbook RSA (no padding) with e = 3 on small messages where m³ < N. Which vulnerabilities apply?",
+        "options": [
+          { "label": "A", "text": "If m³ < N, no modular reduction occurs during encryption (c = m³ mod N = m³), so an attacker can recover m directly by taking the ordinary integer cube root ³√c." },
+          { "label": "B", "text": "Textbook RSA is malleable (multiplicatively homomorphic: E(m₁) · E(m₂) ≡ E(m₁m₂) (mod N)), allowing an attacker to forge valid ciphertexts/signatures from existing ones." },
+          { "label": "C", "text": "Proper probabilistic padding (such as OAEP for encryption or PSS for signatures) is required to prevent small-message, algebraic, and chosen-ciphertext attacks." },
+          { "label": "D", "text": "Using e = 3 is insecure solely because 3 is not relatively prime to φ(N) for any valid RSA modulus N." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Without padding, m³ < N allows direct cube-root recovery, and textbook RSA is multiplicatively malleable. gcd(3, φ(N)) = 1 is easily satisfied by choosing primes p, q ≢ 1 (mod 3).",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 17,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q5.a (Section 5): An IoT gateway retries a policy fetch independently with success probability p = 0.2 per attempt. Given that it has already failed 4 times in a row, what is the expected number of additional attempts needed to succeed?",
+        "options": [
+          { "label": "A", "text": "5 additional attempts, because the number of trials follows a Geometric distribution with mean 1/p = 5, which is memoryless—past failures do not change the expected remaining trials." },
+          { "label": "B", "text": "1 additional attempt, because the mean is 5 and 4 attempts have already been made." },
+          { "label": "C", "text": "9 additional attempts, because consecutive failures increase the conditional variance of the geometric distribution." },
+          { "label": "D", "text": "0.8 additional attempts, because 1 − p = 0.8." }
+        ],
+        "answers": ["A"],
+        "explanation": "The Geometric distribution is memoryless; expected remaining trials is still 1/p = 1/0.2 = 5.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 18,
+        "caseOrder": 6,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q5.b (Section 5): The developer directly imports PolicyAuthoring's internal database entity classes into EdgeEnforcement across DDD bounded contexts. Which architectural consequences follow?",
+        "options": [
+          { "label": "A", "text": "It violates Bounded Context isolation, creating tight coupling so that any internal schema change in PolicyAuthoring can break EdgeEnforcement at compile or deploy time." },
+          { "label": "B", "text": "It undermines independent deployability, which is a core benefit of a microservices architecture." },
+          { "label": "C", "text": "The two contexts should communicate via explicit contracts (e.g., versioned APIs, DTOs, or an Anti-Corruption Layer) rather than sharing internal persistence models." },
+          { "label": "D", "text": "Sharing internal entity classes is recommended in DDD because it guarantees a single global domain model across all microservices." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Importing internal database entities breaks Bounded Context isolation and independent deployability; explicit contracts or an Anti-Corruption Layer should be used instead.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 19,
+        "caseOrder": 7,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q5.c (Section 5): Suppose the mean time to compile a policy bundle is μ = 20 ms, with no variance or distribution shape known. Using Markov's inequality, what is the tightest upper bound on the probability that compilation takes at least 100 ms?",
+        "options": [
+          { "label": "A", "text": "P(T ≥ 100) ≤ 20 / 100 = 0.20 (20%)." },
+          { "label": "B", "text": "P(T ≥ 100) ≤ (20 / 100)² = 0.04 (4%)." },
+          { "label": "C", "text": "P(T ≥ 100) ≤ 1 − (20 / 100) = 0.80 (80%)." },
+          { "label": "D", "text": "Markov's inequality cannot be applied because compilation time is a continuous random variable." }
+        ],
+        "answers": ["A"],
+        "explanation": "For a non-negative random variable T, Markov's inequality gives P(T ≥ a) ≤ E[T] / a = 20 / 100 = 0.20.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 20,
+        "caseOrder": 8,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q5.d (Section 5): Converting ZLang's Context-Free Grammar into Chomsky Normal Form (CNF) changes the language recognized by the grammar by eliminating all strings of length greater than 2. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["False"],
+        "explanation": "Every Context-Free Grammar (excluding ε) has an equivalent CNF grammar that generates the exact same language.",
+        "sourcePage": 10
+      }
+    ]
+  },
+  {
+    "caseNumber": 47,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "Federated Medical Imaging Platform: Segmentation, Cloud Security, and Research Ethics",
+    "description": "MedMesh operates a federated radiology platform across 14 hospitals to count and measure individual pulmonary nodules in 3D CT scans. The vision team initially deployed a 50-layer plain CNN without residual connections; training loss plateaued at a higher value than a 20-layer plain CNN on the same dataset, which an engineer attributed to \"overfitting from too many parameters.\" They switched to a ResNet-50 backbone and trained a semantic segmentation model, then attempted to count individual overlapping nodules directly from the binary pixel mask. To augment rare scans, a Variational Autoencoder (VAE) was trained, but its KL-divergence term in the ELBO loss was set to weight 0 to sharpen reconstructions.\n\nHospital gateways transmit model gradients to a cloud aggregator over an IPSec VPN tunnel. To reduce key-exchange overhead on low-power radiology workstations, the security team compares 256-bit Elliptic Curve Cryptography (ECC) against 3072-bit RSA. Meanwhile, a junior developer embeds patient hospital IDs into the least significant bits (LSBs) of exported PNG slices using steganography, claiming this \"encrypts patient metadata\" for cloud storage.\n\nThe platform's C++ inference engine uses a base class InferenceNode with a non-virtual destructor and a virtual execute() method; derived classes allocate GPU buffers in their constructors and release them in their destructors, and the scheduler deletes nodes via InferenceNode* pointers. The system architecture is documented with a Component Diagram and a Deployment Diagram showing containerized microservices in a public cloud. Finally, the research team plans to publish a paper using retrospective scans from 4 hospitals without Institutional Review Board (IRB) exemption or de-identification audit, and reuses three full paragraphs verbatim from their own previously published workshop paper without citation.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 10,
+    "questions": [
+      {
+        "originalNumber": 21,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q6.a (Section 6): The 50-layer plain CNN had higher training loss than the 20-layer plain CNN, and an engineer blamed overfitting. Why is this diagnosis wrong, and how does ResNet fix it?",
+        "options": [
+          { "label": "A", "text": "Higher training error in a deeper network is the degradation/optimization problem (vanishing gradients and difficulty learning identity mappings), not overfitting; ResNet's skip connections allow layers to learn residual functions F(x) = H(x) − x and provide unimpeded gradient flow." },
+          { "label": "B", "text": "Overfitting always increases training loss while decreasing validation loss, and ResNet fixes it by dropping 50% of layers at random." },
+          { "label": "C", "text": "Plain CNNs cannot process 3D CT volumes, whereas ResNet replaces all convolutions with recurrent layers." },
+          { "label": "D", "text": "The 50-layer network had fewer parameters than the 20-layer network, causing underfitting that skip connections resolve by doubling parameter count." }
+        ],
+        "answers": ["A"],
+        "explanation": "Higher training error in deeper plain CNNs is the optimization/degradation problem, not overfitting. ResNet skip connections ease identity learning and gradient flow.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 22,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q6.b (Section 6): The team uses semantic segmentation to count overlapping nodules and sets the VAE's KL-divergence weight to 0. Which consequences follow?",
+        "options": [
+          { "label": "A", "text": "Semantic segmentation assigns a class label to each pixel without distinguishing separate objects of the same class, so overlapping nodules merge into a single blob; instance segmentation is required to count individual nodules." },
+          { "label": "B", "text": "Setting the VAE's KL-divergence weight to 0 collapses it into a standard deterministic autoencoder with an unregularized latent space, making random sampling from a prior N(0, I) produce poor or nonsensical synthetic scans." },
+          { "label": "C", "text": "In a VAE, the KL term regularizes the approximate posterior q(z|x) toward the prior p(z), trading off reconstruction sharpness against a smooth, continuous latent space." },
+          { "label": "D", "text": "Semantic segmentation automatically outputs bounding boxes and unique instance IDs for every connected component, so overlapping nodules are separated without further work." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Semantic segmentation merges overlapping instances of the same class; instance segmentation separates them. Removing the KL term turns a VAE into an unregularized autoencoder, breaking prior sampling.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 23,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q6.c (Section 6): When comparing 256-bit ECC against 3072-bit RSA for hospital workstations, which cryptographic assessment is accurate?",
+        "options": [
+          { "label": "A", "text": "256-bit ECC provides roughly equivalent classical security (~128-bit) to 3072-bit RSA while requiring much smaller keys, lower bandwidth, and faster operations on constrained workstations." },
+          { "label": "B", "text": "3072-bit RSA is 12 times more secure than 256-bit ECC because security scales linearly with key bit-length across all public-key algorithms." },
+          { "label": "C", "text": "ECC is a symmetric-key algorithm, so it cannot be used for key exchange or digital signatures in place of RSA." },
+          { "label": "D", "text": "256-bit ECC is immune to quantum computers, whereas 3072-bit RSA is vulnerable to Shor's algorithm." }
+        ],
+        "answers": ["A"],
+        "explanation": "256-bit ECC ≈ 3072-bit RSA (~128-bit classical security) with much smaller keys and faster computation. Both are broken by Shor's algorithm on a large quantum computer.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 24,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q6.d (Section 6): A developer embeds patient IDs into PNG LSBs via steganography and claims it \"encrypts patient metadata\" for cloud storage. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Steganography conceals the existence of a message (security through obscurity) rather than mathematically scrambling its content under a secret key; anyone who suspects LSB embedding can extract the plaintext IDs." },
+          { "label": "B", "text": "Lossy re-compression or image normalization in the ML pipeline can destroy LSB-embedded metadata, making it fragile as a storage mechanism." },
+          { "label": "C", "text": "Confidentiality of sensitive metadata requires authenticated encryption (e.g., AES-GCM) with proper key management, or complete de-identification before cloud upload." },
+          { "label": "D", "text": "LSB steganography provides Shannon-perfect secrecy because human observers cannot visually detect the modified pixel bits." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Steganography hides existence, not content; it is fragile to re-compression and provides no cryptographic confidentiality. Authenticated encryption or de-identification is required.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 25,
+        "caseOrder": 5,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q7.a (Section 7): In the C++ inference engine, InferenceNode has a non-virtual destructor, yet derived nodes holding GPU buffers are deleted through InferenceNode* pointers. What happens?",
+        "options": [
+          { "label": "A", "text": "Deleting a derived object via a base pointer without a virtual destructor causes undefined behavior—typically skipping the derived destructor and leaking GPU memory buffers." },
+          { "label": "B", "text": "Because execute() is virtual, C++ automatically treats the destructor as virtual and invokes the derived destructor safely." },
+          { "label": "C", "text": "The compiler rejects the program at compile time whenever a base class with virtual methods lacks a virtual destructor." },
+          { "label": "D", "text": "Only CPU stack variables are leaked; GPU buffers are automatically garbage-collected by the C++ runtime." }
+        ],
+        "answers": ["A"],
+        "explanation": "Deleting a derived object through a base pointer with a non-virtual destructor is undefined behavior in C++ and leaks derived resources (GPU buffers).",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 26,
+        "caseOrder": 6,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q7.b (Section 7): Which statements accurately distinguish the Component Diagram and Deployment Diagram used for MedMesh's cloud microservices?",
+        "options": [
+          { "label": "A", "text": "The Component Diagram models logical software modules, their provided/required interfaces, and dependencies (e.g., Aggregator depending on AuthService)." },
+          { "label": "B", "text": "The Deployment Diagram maps physical/execution nodes (cloud VMs, Kubernetes clusters, hospital edge gateways) and communication links to the deployed artifacts." },
+          { "label": "C", "text": "Containerization and microservices allow independent scaling of the GPU inference service without scaling the lightweight authentication service." },
+          { "label": "D", "text": "A Deployment Diagram must list every C++ class attribute and method signature inside each server node to be UML-compliant." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Component diagrams show logical modules/interfaces; Deployment diagrams show physical/execution nodes and artifacts; microservices enable independent scaling.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 27,
+        "caseOrder": 7,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q7.c (Section 7): During training of the 3D segmentation network, the team switches from standard Momentum GD to Nesterov Accelerated Gradient (NAG). What is the key mathematical difference?",
+        "options": [
+          { "label": "A", "text": "NAG computes the gradient at the \"look-ahead\" position (after applying the momentum step) rather than at the current parameters, allowing earlier correction when the update is about to overshoot a minimum." },
+          { "label": "B", "text": "NAG adapts a separate per-parameter learning rate using squared past gradients, eliminating the need to tune a global learning rate." },
+          { "label": "C", "text": "NAG computes the exact second-order Hessian matrix at every step, guaranteeing convergence in a single epoch." },
+          { "label": "D", "text": "NAG removes the momentum term completely and averages gradients across all 14 hospitals synchronously." }
+        ],
+        "answers": ["A"],
+        "explanation": "Nesterov Accelerated Gradient evaluates the gradient at the look-ahead position after the momentum step, dampening oscillations.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 28,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q7.d (Section 7): The team plans to publish using retrospective hospital scans without IRB review or de-identification audit, and copies three paragraphs verbatim from their own prior workshop paper without citation. Which ethical findings apply?",
+        "options": [
+          { "label": "A", "text": "Reusing verbatim text from one's own prior publication without attribution constitutes self-plagiarism (text recycling) and violates publication ethics." },
+          { "label": "B", "text": "Medical imaging (including DICOM headers and 3D anatomical features) can re-identify patients, so formal de-identification and IRB/ethics review or documented exemption are mandatory before research use." },
+          { "label": "C", "text": "Federated learning does not automatically eliminate privacy risk, because shared model gradients can still leak training data via gradient-inversion attacks." },
+          { "label": "D", "text": "Authors own their prior words, so copying paragraphs verbatim from their own workshop paper is never an ethical issue in computing science." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Verbatim reuse without citation is self-plagiarism; medical scans require IRB/de-identification; federated gradients can still leak data.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 29,
+        "caseOrder": 9,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q8.a (Section 8): In IPSec VPN tunnel mode between hospital gateways and the cloud aggregator, what is encrypted compared to transport mode?",
+        "options": [
+          { "label": "A", "text": "Tunnel mode encrypts the entire original IP packet (header and payload) and encapsulates it in a new IP header, hiding internal hospital host IP addresses from on-path observers." },
+          { "label": "B", "text": "Tunnel mode encrypts only the TCP/UDP payload while leaving the original hospital host IP header exposed." },
+          { "label": "C", "text": "Tunnel mode provides authentication only (AH) and never encrypts payloads." },
+          { "label": "D", "text": "Tunnel mode operates exclusively at the Application Layer, replacing TLS." }
+        ],
+        "answers": ["A"],
+        "explanation": "IPSec tunnel mode encrypts the entire original IP packet (header + payload) and wraps it in a new IP header, concealing internal addresses.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 30,
+        "caseOrder": 10,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q8.b (Section 8): A 3D convolution kernel of size 3×3×3 is applied to an input volume with 16 channels to produce 32 output channels (with bias). Which tensor-computation statements are correct?",
+        "options": [
+          { "label": "A", "text": "Each of the 32 output filters has 3 × 3 × 3 × 16 = 432 weights, giving 32 × 432 + 32 = 13,856 trainable parameters in that layer." },
+          { "label": "B", "text": "Unlike 2D convolution on independent slices, 3D convolution captures volumetric spatial context along the depth (z) axis as well as height and width." },
+          { "label": "C", "text": "The weight tensor has shape (32, 16, 3, 3, 3) in channel-first notation, and adding the 32-element bias vector across spatial dimensions relies on array broadcasting." },
+          { "label": "D", "text": "Increasing the input volume's spatial dimensions from 64×64×64 to 128×128×128 doubles the number of trainable weights in the 3D convolutional layer." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Parameters = 32 × (3×3×3×16) + 32 = 13,856; 3D conv captures depth context; bias addition uses broadcasting. Convolutional weight count is independent of input spatial resolution.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 31,
+        "caseOrder": 11,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q8.c (Section 8): In a Layered Architecture vs. Microservices Architecture decision for MedMesh, why might a strict monolithic Layered Architecture hinder hospital-specific compliance updates?",
+        "options": [
+          { "label": "A", "text": "In a monolithic layered deployment, changing one hospital's compliance adapter requires rebuilding and redeploying the entire application, whereas microservices isolate changes to a single deployable unit." },
+          { "label": "B", "text": "Layered architectures prohibit the use of databases or encrypted network connections." },
+          { "label": "C", "text": "Microservices eliminate all network latency and distributed-system failure modes." },
+          { "label": "D", "text": "Layered architectures cannot be represented using UML diagrams." }
+        ],
+        "answers": ["A"],
+        "explanation": "Monolithic layered systems couple deployment of all modules together, whereas microservices allow independent deployment of compliance adapters.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 32,
+        "caseOrder": 12,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q8.d (Section 8): Because the 14 hospitals already signed a general IT hosting agreement, the research team can bypass IRB review and publish findings from patient CT scans as long as the hospital names are omitted. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["False"],
+        "explanation": "Operational IT hosting agreements do not authorize human-subjects research or waive IRB/ethics review and de-identification requirements.",
+        "sourcePage": 15
+      }
+    ]
+  },
+  {
+    "caseNumber": 48,
+    "subjectSlug": "probability-entropy-monte-carlo",
+    "difficulty": "DIFFICULT",
+    "title": "Algorithmic Trading Engine: Monte-Carlo Pricing, Block Ciphers, and Finite-State Execution",
+    "description": "QuantPulse runs a low-latency options pricing and order-routing engine. To price exotic derivatives, the quant team runs Monte-Carlo simulations generating standard normal variates via the Box-Muller transform from a uniform generator U(0, 1). For extreme market-crash stress tests, asset return magnitudes are modelled using a heavy-tailed Pareto distribution with tail index α = 1.5 (which has a finite mean but infinite variance); an analyst applies the classical Central Limit Theorem (CLT) to claim the sample mean of 10,000 simulated crash losses is approximately normally distributed with standard error σ / √10,000. Two assets X and Y have covariance Cov(X, Y) = 0, and the risk report concludes X and Y are statistically independent.\n\nOrder-book snapshots are encrypted in transit using AES-256 in ECB mode for \"parallelizable speed,\" while a legacy clearing bridge still uses single DES (56-bit key, 16-round Feistel network). Session nonces for an internal MAC protocol are generated using a standard 32-bit Linear Congruential Generator (LCG): X_{n+1} = (aX_n + c) mod m, chosen because it passed basic statistical uniformity tests in the Monte-Carlo library.\n\nThe order-execution controller is specified as a finite automaton with outputs: it emits a routing signal immediately upon receiving a tick symbol and current state (a Mealy machine). A senior engineer wants to convert it to a Moore machine without changing its input-output behavior (aside from an initial output). Separately, a compliance filter checks whether an order stream matches the intersection of two regular languages L₁ ∩ L₂, and the team debates whether a single DFA can recognize L₁ ∩ L₂. The engine's multi-threaded order-matching core is modelled with UML State Machine Diagrams and concurrent threads sharing an in-memory order book.",
+    "sourcePdf": "ERCT_Practice_Mock_Sem5_AIML_HighDifficulty.pdf",
+    "sourcePage": 15,
+    "questions": [
+      {
+        "originalNumber": 33,
+        "caseOrder": 1,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q9.a (Section 9): The analyst applies the classical Central Limit Theorem to a Pareto distribution with tail index α = 1.5 (finite mean, infinite variance). Why does the CLT break down here?",
+        "options": [
+          { "label": "A", "text": "The classical CLT requires finite variance (σ² < ∞); when variance is infinite, sample means do not converge to a Gaussian distribution (they converge to a heavy-tailed stable law), so Gaussian confidence intervals severely underestimate tail risk." },
+          { "label": "B", "text": "The CLT only applies to discrete random variables such as Binomial and Poisson, never to continuous distributions." },
+          { "label": "C", "text": "10,000 runs is below the minimum sample size required by the CLT, which requires at least 1,000,000 runs." },
+          { "label": "D", "text": "Pareto distributions are negative-valued, which violates the non-negativity assumption of the CLT." }
+        ],
+        "answers": ["A"],
+        "explanation": "The classical CLT requires finite variance. Pareto(α = 1.5) has infinite variance, so sample means do not converge to a normal distribution.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 34,
+        "caseOrder": 2,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q9.b (Section 9): Consider the Box-Muller transform, the zero-covariance claim Cov(X, Y) = 0, and Monte-Carlo integral estimation. Which statements are correct?",
+        "options": [
+          { "label": "A", "text": "Zero covariance implies zero linear correlation, but does not imply statistical independence—X and Y can have strong non-linear dependence (e.g., Y = X² for symmetric X) unless (X, Y) are jointly bivariate normal." },
+          { "label": "B", "text": "The Box-Muller transform converts two independent U(0, 1) random variables into two independent standard normal N(0, 1) variates using polar coordinates." },
+          { "label": "C", "text": "In Monte-Carlo integration, the standard error of the estimator decreases as O(1 / √N), meaning halving the estimation error requires quadrupling the number of samples N." },
+          { "label": "D", "text": "If Cov(X, Y) = 0, then E[XY] must always equal 0 regardless of E[X] and E[Y]." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Zero covariance does not imply independence in general; Box-Muller maps 2 uniform variates to 2 standard normals; MC error scales as O(1/√N). E[XY] = E[X]E[Y] when Cov = 0, not necessarily 0.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 35,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q9.c (Section 9): Order-book snapshots are encrypted with AES-256 in ECB mode. What is the fundamental security flaw of ECB mode?",
+        "options": [
+          { "label": "A", "text": "Identical 128-bit plaintext blocks always encrypt to identical ciphertext blocks under the same key, leaking structural patterns, repeated order prices, and allowing block-reordering attacks." },
+          { "label": "B", "text": "ECB mode uses only 128 bits of the 256-bit AES key, halving brute-force resistance." },
+          { "label": "C", "text": "ECB mode cannot be decrypted without knowing the previous ciphertext block, causing error propagation across the entire snapshot." },
+          { "label": "D", "text": "ECB mode lacks Shannon's confusion property inside the AES S-box." }
+        ],
+        "answers": ["A"],
+        "explanation": "ECB encrypts identical plaintext blocks identically, leaking patterns and allowing block-reordering attacks.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 36,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q9.d (Section 9): The legacy bridge uses single DES (56-bit key, Feistel structure) and the MAC protocol uses a 32-bit LCG for nonces. Which security conclusions are valid?",
+        "options": [
+          { "label": "A", "text": "Single DES's 56-bit key space (2⁵⁶) is vulnerable to practical exhaustive key search; migrating to AES (or at minimum Triple DES with 3 independent keys as an interim step) is required." },
+          { "label": "B", "text": "In a Feistel network, the round function F need not be invertible for decryption to work, because decryption uses the same structure with round subkeys applied in reverse order." },
+          { "label": "C", "text": "A standard LCG is cryptographically insecure because observing a few consecutive outputs allows an attacker to solve for the internal state/parameters and predict all future nonces." },
+          { "label": "D", "text": "Any pseudo-random generator that passes Monte-Carlo uniformity tests is automatically a Cryptographically Secure PRNG (CSPRNG)." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "56-bit DES is brute-forceable; Feistel round functions need not be invertible; LCGs are predictable and not CSPRNGs.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 37,
+        "caseOrder": 5,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q10.a (Section 10): How does a Mealy machine differ from a Moore machine, and what happens when converting the Mealy routing controller to an equivalent Moore machine?",
+        "options": [
+          { "label": "A", "text": "A Mealy machine's output depends on both current state and current input, whereas a Moore machine's output depends only on the current state; conversion is always possible by splitting states that have multiple incoming outputs, potentially increasing the state count." },
+          { "label": "B", "text": "Mealy machines can recognize context-free languages, whereas Moore machines are restricted to regular languages, so conversion is impossible in general." },
+          { "label": "C", "text": "Moore machines always have strictly fewer states than equivalent Mealy machines." },
+          { "label": "D", "text": "A Mealy machine produces an output of length n + 1 for an input of length n, whereas a Moore machine produces an output of length n." }
+        ],
+        "answers": ["A"],
+        "explanation": "Mealy outputs depend on (state, input); Moore outputs depend on (state). Converting Mealy to Moore splits states with differing incoming outputs.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 38,
+        "caseOrder": 6,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q10.b (Section 10): The compliance filter checks the intersection L₁ ∩ L₂ of two regular languages. Which formal-language properties apply?",
+        "options": [
+          { "label": "A", "text": "Regular languages are closed under intersection, union, and complementation, so L₁ ∩ L₂ is guaranteed to be regular and recognizable by a single product-construction DFA." },
+          { "label": "B", "text": "If DFA₁ has m states and DFA₂ has n states, the product DFA for L₁ ∩ L₂ has at most m × n states." },
+          { "label": "C", "text": "By the Myhill-Nerode theorem, the number of states in the minimal DFA for L₁ ∩ L₂ equals the number of equivalence classes of its indistinguishability relation." },
+          { "label": "D", "text": "Intersection of two regular languages produces a context-free language that requires a Pushdown Automaton." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Regular languages are closed under intersection (product DFA has ≤ m × n states), and Myhill-Nerode equivalence classes give the minimal DFA state count.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 39,
+        "caseOrder": 7,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q10.c (Section 10): In Shannon's theory of symmetric-key cryptography, what do confusion and diffusion specifically accomplish in AES?",
+        "options": [
+          { "label": "A", "text": "Confusion obscures the statistical relationship between the ciphertext and the key (via non-linear SubBytes S-boxes), while diffusion spreads the influence of a single plaintext or key bit across many ciphertext bits (via ShiftRows and MixColumns)." },
+          { "label": "B", "text": "Confusion encrypts the message header while diffusion encrypts the payload." },
+          { "label": "C", "text": "Confusion is achieved by XORing the plaintext with an IV, while diffusion is achieved by hashing the ciphertext with SHA-256." },
+          { "label": "D", "text": "Confusion and diffusion only apply to public-key algorithms like RSA and Diffie-Hellman." }
+        ],
+        "answers": ["A"],
+        "explanation": "Confusion hides key-ciphertext relationship (SubBytes); diffusion spreads plaintext/key bit changes across the block (ShiftRows, MixColumns).",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 40,
+        "caseOrder": 8,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q10.d (Section 10): In the multi-threaded reactive order-matching core, which OOAD behavioral modeling practices are appropriate?",
+        "options": [
+          { "label": "A", "text": "Using orthogonal (concurrent) regions in a UML State Machine Diagram to model independent sub-states of an order (e.g., risk-check status and execution status) evolving simultaneously." },
+          { "label": "B", "text": "Explicitly modeling guard conditions and atomic transitions so race conditions on the shared in-memory order book are identified during design." },
+          { "label": "C", "text": "Distinguishing active objects (which own their own thread of control) from passive data objects in behavioral and concurrency models." },
+          { "label": "D", "text": "Omitting thread synchronization from behavioral models because UML assumes all state transitions in a multi-threaded system are automatically lock-free." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Orthogonal regions model concurrent sub-states; guard conditions and active objects capture concurrency and synchronization needs.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 41,
+        "caseOrder": 9,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q11.a (Section 11): If QuantPulse needs to sample from a non-standard continuous density f(x) whose cumulative distribution function F(x) has no closed-form inverse, which Monte-Carlo sampling method is appropriate?",
+        "options": [
+          { "label": "A", "text": "The Acceptance-Rejection method, using an easy-to-sample proposal density g(x) and constant c ≥ 1 such that f(x) ≤ c · g(x) for all x." },
+          { "label": "B", "text": "The Inverse Transform method, because every continuous density has an elementary closed-form inverse CDF." },
+          { "label": "C", "text": "Buffon's needle simulation, which directly generates samples from any arbitrary density f(x)." },
+          { "label": "D", "text": "Replacing f(x) with a discrete Uniform distribution over {0, 1}." }
+        ],
+        "answers": ["A"],
+        "explanation": "Acceptance-Rejection samples from f(x) without needing F⁻¹(u) by bounding f(x) ≤ c · g(x).",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 42,
+        "caseOrder": 10,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q11.b (Section 11): Why is Triple DES (3DES) with two keys (EDE: E_K1(D_K2(E_K1(P)))) used instead of Double DES (E_K2(E_K1(P)))?",
+        "options": [
+          { "label": "A", "text": "Double DES is vulnerable to a Meet-in-the-Middle (MITM) attack that reduces its effective security from 2¹¹² to roughly 2⁵⁷ operations (with 2⁵⁶ memory), barely stronger than single DES." },
+          { "label": "B", "text": "Using EDE mode in 3DES provides backward compatibility with single DES when K₁ = K₂ = K₃." },
+          { "label": "C", "text": "Even 3DES has a 64-bit block size, making it vulnerable to birthday-bound block collisions (Sweet32) after ~2³² blocks under one key, which is why AES (128-bit block) is preferred." },
+          { "label": "D", "text": "Double DES is insecure because DES forms a mathematical group, meaning E_K2(E_K1(P)) always equals E_K3(P) for some single key K₃." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Double DES falls to Meet-in-the-Middle (~2⁵⁷ work); 3DES-EDE is backward compatible when keys match; 64-bit blocks face Sweet32 birthday collisions. DES is not a group.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 43,
+        "caseOrder": 11,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q11.c (Section 11): When replacing ECB mode with CBC (Cipher Block Chaining) mode for order-book snapshots, what property must the Initialization Vector (IV) satisfy?",
+        "options": [
+          { "label": "A", "text": "The IV must be unpredictable (cryptographically random) and unique per message so that identical plaintexts encrypt to different ciphertexts and chosen-plaintext attacks are prevented." },
+          { "label": "B", "text": "The IV must be kept secret and never transmitted alongside the ciphertext." },
+          { "label": "C", "text": "A fixed all-zero IV is safe in CBC mode as long as the AES key is 256 bits." },
+          { "label": "D", "text": "CBC mode does not use an IV; it uses a 32-bit LCG counter instead." }
+        ],
+        "answers": ["A"],
+        "explanation": "CBC requires a unique, unpredictable IV per message (sent in the clear) to ensure semantic security.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 44,
+        "caseOrder": 12,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q11.d (Section 11): Because the Law of Large Numbers guarantees that the sample mean converges to the expected value μ whenever E[|X|] < ∞, the sample mean of the Pareto(α = 1.5) crash losses still converges to its true mean even though the classical CLT fails. Is this correct?",
+        "options": [
+          { "label": "True", "text": "True" },
+          { "label": "False", "text": "False" }
+        ],
+        "answers": ["True"],
+        "explanation": "The Strong Law of Large Numbers requires only a finite mean E[|X|] < ∞ (which holds for Pareto α = 1.5 > 1), even when variance is infinite.",
+        "sourcePage": 20
+      }
+    ]
+  }
+]

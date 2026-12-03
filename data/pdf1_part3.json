@@ -1,0 +1,1250 @@
+[
+  {
+    "originalNumber": 83,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A gateway accepts any event string ending with 011. Which recognizer class suffices?",
+    "options": [
+      { "label": "A", "text": "PDA exclusively" },
+      { "label": "B", "text": "LBA exclusively" },
+      { "label": "C", "text": "DFA" },
+      { "label": "D", "text": "Turing machine exclusively" }
+    ],
+    "answers": ["C"],
+    "hint": "Fixed suffix matching is regular.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 16
+  },
+  {
+    "originalNumber": 84,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "A stream filter tracks whether substring ERROR occurred. Which implement it correctly?",
+    "options": [
+      { "label": "A", "text": "Regular expression any-prefix ERROR any-suffix" },
+      { "label": "B", "text": "NFA guessing substring start" },
+      { "label": "C", "text": "A stack is strictly required" },
+      { "label": "D", "text": "Finite automaton tracking matched prefix" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Substring detection is a regular-language task.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 16
+  },
+  {
+    "originalNumber": 85,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A URL syntax requires correctly nested brackets of unbounded depth. Which theoretical model directly supplies needed memory?",
+    "options": [
+      { "label": "A", "text": "Two-state DFA" },
+      { "label": "B", "text": "Mealy machine without stack" },
+      { "label": "C", "text": "Pushdown automaton" },
+      { "label": "D", "text": "Finite lookup table" }
+    ],
+    "answers": ["C"],
+    "hint": "A stack tracks arbitrary nesting depth.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 16
+  },
+  {
+    "originalNumber": 86,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A DFA recognizes binary strings with number of 1s divisible by 3. Minimum states are:",
+    "options": [
+      { "label": "A", "text": "3" },
+      { "label": "B", "text": "6" },
+      { "label": "C", "text": "2" },
+      { "label": "D", "text": "4" }
+    ],
+    "answers": ["A"],
+    "hint": "Track remainder modulo 3.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 16
+  },
+  {
+    "originalNumber": 87,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "An input validator accepts IDs with any number of A symbols followed by exactly one B. Which regex fits?",
+    "options": [
+      { "label": "A", "text": "BA*" },
+      { "label": "B", "text": "A+B*" },
+      { "label": "C", "text": "(AB)*" },
+      { "label": "D", "text": "A*B" }
+    ],
+    "answers": ["D"],
+    "hint": "A* allows zero or more A then one B.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 16
+  },
+  {
+    "originalNumber": 88,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "A team composes two regular validators L1 and L2. Which resulting languages stay regular?",
+    "options": [
+      { "label": "A", "text": "L1 intersection L2" },
+      { "label": "B", "text": "L1 union L2" },
+      { "label": "C", "text": "L1 concatenated with L2" },
+      { "label": "D", "text": "Complement of L1" }
+    ],
+    "answers": ["A", "B", "C", "D"],
+    "hint": "Regular languages are closed under all listed operations.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 16
+  },
+  {
+    "originalNumber": 89,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A DFA uses different states after prefix x and prefix y because a suffix z makes exactly one prefix accepted. This follows from:",
+    "options": [
+      { "label": "A", "text": "Huffman optimality" },
+      { "label": "B", "text": "Bayes' theorem" },
+      { "label": "C", "text": "Myhill-Nerode distinguishability" },
+      { "label": "D", "text": "TCP congestion control" }
+    ],
+    "answers": ["C"],
+    "hint": "A distinguishing suffix requires distinct equivalence classes.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 90,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A protocol engine emits ACK or NACK on transitions according to received byte. Which model fits?",
+    "options": [
+      { "label": "A", "text": "Moore machine output only at states" },
+      { "label": "B", "text": "Unrestricted rewrite system only" },
+      { "label": "C", "text": "Context-free grammar only" },
+      { "label": "D", "text": "Mealy machine" }
+    ],
+    "answers": ["D"],
+    "hint": "Mealy outputs label transitions.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 91,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A grammar gives two parse trees for one expression and different evaluation results. This is:",
+    "options": [
+      { "label": "A", "text": "An empty language" },
+      { "label": "B", "text": "Ambiguity" },
+      { "label": "C", "text": "A nonterminal without productions only" },
+      { "label": "D", "text": "DFA minimization" }
+    ],
+    "answers": ["B"],
+    "hint": "Two parses for one sentence show ambiguity.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 92,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "For a parser with a CFG, which transformations can preserve the generated language when applied correctly?",
+    "options": [
+      { "label": "A", "text": "Remove useless symbols" },
+      { "label": "B", "text": "Convert to Chomsky normal form" },
+      { "label": "C", "text": "Remove epsilon productions with required start-case handling" },
+      { "label": "D", "text": "Replace every nonterminal with a random terminal" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Standard grammar simplifications preserve language with care.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 93,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A service wants to accept balanced a tokens followed by the same number of b tokens. Which language class includes this?",
+    "options": [
+      { "label": "A", "text": "Not recursively enumerable" },
+      { "label": "B", "text": "Only finite" },
+      { "label": "C", "text": "Context-free" },
+      { "label": "D", "text": "Only regular" }
+    ],
+    "answers": ["C"],
+    "hint": "A stack can count matching a and b.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 94,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A parser accepts valid JSON-style nesting via a stack. What kind of memory is essential for arbitrary depth?",
+    "options": [
+      { "label": "A", "text": "A fixed count of two states" },
+      { "label": "B", "text": "An Ethernet MAC table" },
+      { "label": "C", "text": "A single parity bit" },
+      { "label": "D", "text": "Unbounded last-in-first-out stack" }
+    ],
+    "answers": ["D"],
+    "hint": "Nested structures need stack depth.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 95,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A compiler converts a CFG to Chomsky normal form. Which binary production is permitted?",
+    "options": [
+      { "label": "A", "text": "A -> aBC" },
+      { "label": "B", "text": "A -> BC" },
+      { "label": "C", "text": "A -> BCD" },
+      { "label": "D", "text": "A -> epsilon for every variable" }
+    ],
+    "answers": ["B"],
+    "hint": "CNF admits variable pairs or single terminals.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 17
+  },
+  {
+    "originalNumber": 96,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which automata and language relationships are valid?",
+    "options": [
+      { "label": "A", "text": "Every regular language is context-free" },
+      { "label": "B", "text": "Every CFL is regular" },
+      { "label": "C", "text": "A PDA can recognize some nonregular languages" },
+      { "label": "D", "text": "Every DFA language is regular" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "The regular languages form a strict subclass of CFLs.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 97,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A static analyzer claims to decide whether every possible program will eventually halt on every input. Which obstacle applies?",
+    "options": [
+      { "label": "A", "text": "Only insufficient RAM" },
+      { "label": "B", "text": "The pigeonhole principle alone" },
+      { "label": "C", "text": "DFA minimization" },
+      { "label": "D", "text": "Halting undecidability in the general case" }
+    ],
+    "answers": ["D"],
+    "hint": "A universal halting decider is impossible.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 98,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A recognizer eventually accepts all valid inputs but may loop forever for invalid ones. Its accepted language is:",
+    "options": [
+      { "label": "A", "text": "Decidable by that recognizer alone" },
+      { "label": "B", "text": "Necessarily finite" },
+      { "label": "C", "text": "Recursively enumerable" },
+      { "label": "D", "text": "Necessarily regular" }
+    ],
+    "answers": ["C"],
+    "hint": "Recognition need not halt on nonmembers.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 99,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A program halts on every input and correctly accepts or rejects membership. Its language is:",
+    "options": [
+      { "label": "A", "text": "Only co-RE but not RE" },
+      { "label": "B", "text": "Decidable" },
+      { "label": "C", "text": "Necessarily NP-complete" },
+      { "label": "D", "text": "Necessarily finite" }
+    ],
+    "answers": ["B"],
+    "hint": "Total decision procedures halt on all inputs.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 100,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "Which program-property questions can fall under Rice's theorem?",
+    "options": [
+      { "label": "A", "text": "Is the recognized language empty?" },
+      { "label": "B", "text": "Does the TM-recognized language contain any string?" },
+      { "label": "C", "text": "Does the source file contain five comment lines?" },
+      { "label": "D", "text": "Does the recognized language equal all strings?" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Rice addresses nontrivial semantic language properties.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 101,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "An engineer proposes exhaustive search for a Post Correspondence Problem instance and claims guaranteed termination on no-instances. Why is this unsound?",
+    "options": [
+      { "label": "A", "text": "Every PCP instance has a solution" },
+      { "label": "B", "text": "PCP is undecidable generally" },
+      { "label": "C", "text": "PCP is regular" },
+      { "label": "D", "text": "PCP is finite by definition" }
+    ],
+    "answers": ["B"],
+    "hint": "Search may run forever if there is no match.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 102,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A scheduling problem has polynomial-time verifiable certificates and a polynomial reduction from 3-SAT to it. Which classification follows?",
+    "options": [
+      { "label": "A", "text": "Outside NP" },
+      { "label": "B", "text": "Regular" },
+      { "label": "C", "text": "Undecidable" },
+      { "label": "D", "text": "NP-complete" }
+    ],
+    "answers": ["D"],
+    "hint": "In NP plus NP-hard implies NP-complete.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 18
+  },
+  {
+    "originalNumber": 103,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "A team uses reductions in complexity analysis. Which implications are correct?",
+    "options": [
+      { "label": "A", "text": "Reducing known NP-hard A to B can establish B is NP-hard" },
+      { "label": "B", "text": "Polynomial reduction proves identical running times for A and B" },
+      { "label": "C", "text": "Polynomial reduction proves identical memory use for A and B" },
+      { "label": "D", "text": "If A reduces polynomially to B and B is in P, A is in P" }
+    ],
+    "answers": ["A", "D"],
+    "hint": "Reduction direction transfers hardness or tractability, not identical costs.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 19
+  },
+  {
+    "originalNumber": 104,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "An NFA with n states is determinized for a production rule engine. Worst-case number of DFA states is:",
+    "options": [
+      { "label": "A", "text": "2n" },
+      { "label": "B", "text": "n" },
+      { "label": "C", "text": "2**n" },
+      { "label": "D", "text": "n!" }
+    ],
+    "answers": ["C"],
+    "hint": "Subset construction ranges over sets of NFA states.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 19
+  },
+  {
+    "originalNumber": 105,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A validator language is {a**n b**n c**n : n >= 0}. Which claim holds?",
+    "options": [
+      { "label": "A", "text": "It is regular" },
+      { "label": "B", "text": "It is finite" },
+      { "label": "C", "text": "A two-state DFA recognizes it" },
+      { "label": "D", "text": "It is not context-free" }
+    ],
+    "answers": ["D"],
+    "hint": "Three equal counts exceed CFL power.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 19
+  },
+  {
+    "originalNumber": 106,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCMA",
+    "statement": "An engineer needs a deterministic parser for a language. Which claims are sound?",
+    "options": [
+      { "label": "A", "text": "Every regular language is deterministic context-free" },
+      { "label": "B", "text": "Every PDA can be determinized without changing its language" },
+      { "label": "C", "text": "Some CFLs are not deterministic CFLs" },
+      { "label": "D", "text": "A DPDA is a type of PDA" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Determinism restricts the CFL class.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 19
+  },
+  {
+    "originalNumber": 107,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A minimal DFA has five states. Which statement must be true?",
+    "options": [
+      { "label": "A", "text": "All five states are accepting" },
+      { "label": "B", "text": "Its NFA needs at least 32 states" },
+      { "label": "C", "text": "There are five distinguishable right-congruence classes" },
+      { "label": "D", "text": "It accepts exactly five strings" }
+    ],
+    "answers": ["C"],
+    "hint": "Minimal DFA states correspond to distinguishable residuals.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 19
+  },
+  {
+    "originalNumber": 108,
+    "subjectSlug": "formal-languages-automata",
+    "questionType": "MCSA",
+    "statement": "A pattern is specified by two independent regular conditions, and all valid strings must satisfy both. Which construction works?",
+    "options": [
+      { "label": "A", "text": "Erase transitions from one DFA" },
+      { "label": "B", "text": "Union alone" },
+      { "label": "C", "text": "A single unrestricted stack only" },
+      { "label": "D", "text": "Product automaton with acceptance when both components accept" }
+    ],
+    "answers": ["D"],
+    "hint": "Cartesian-product states model intersection.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 19
+  },
+  {
+    "originalNumber": 109,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "An e-commerce system has PaymentMethod with card and wallet implementations. Which principle lets checkout invoke pay() without knowing the concrete type?",
+    "options": [
+      { "label": "A", "text": "Polymorphism" },
+      { "label": "B", "text": "Checksum validation" },
+      { "label": "C", "text": "Global state" },
+      { "label": "D", "text": "Copy-paste inheritance" }
+    ],
+    "answers": ["A"],
+    "hint": "One interface supports multiple implementations.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 20
+  },
+  {
+    "originalNumber": 110,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A design review of a payment service seeks low coupling. Which choices help?",
+    "options": [
+      { "label": "A", "text": "Depend on a payment interface" },
+      { "label": "B", "text": "Keep provider details inside adapters" },
+      { "label": "C", "text": "Inject implementations at configuration time" },
+      { "label": "D", "text": "Make every caller switch on provider names" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Hide implementation detail behind an abstraction.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 20
+  },
+  {
+    "originalNumber": 111,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "An Order object hides its mutable status field and exposes validated transitions. This illustrates:",
+    "options": [
+      { "label": "A", "text": "Ambiguous parsing" },
+      { "label": "B", "text": "Randomized routing" },
+      { "label": "C", "text": "Insecure serialization" },
+      { "label": "D", "text": "Encapsulation" }
+    ],
+    "answers": ["D"],
+    "hint": "Object controls access to its internal state.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 20
+  },
+  {
+    "originalNumber": 112,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A domain model says each invoice has one customer, while a customer has many invoices. Which UML multiplicity best expresses invoice-to-customer?",
+    "options": [
+      { "label": "A", "text": "Exactly 2" },
+      { "label": "B", "text": "Exactly 1" },
+      { "label": "C", "text": "Zero or many" },
+      { "label": "D", "text": "Unbounded but not 1" }
+    ],
+    "answers": ["B"],
+    "hint": "Each invoice associates with one customer.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 20
+  },
+  {
+    "originalNumber": 113,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A booking team writes use cases. Which items belong in a user-goal use case?",
+    "options": [
+      { "label": "A", "text": "Trigger and preconditions" },
+      { "label": "B", "text": "Main success scenario" },
+      { "label": "C", "text": "CPU instruction sequence for every library call" },
+      { "label": "D", "text": "Primary actor" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Use cases capture actor goals and flow.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 20
+  },
+  {
+    "originalNumber": 114,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A checkout flow alternates among Cart, Payment, Shipment, and Notification objects. Which diagram best shows messages ordered over time?",
+    "options": [
+      { "label": "A", "text": "Class inheritance chart only" },
+      { "label": "B", "text": "Package diagram" },
+      { "label": "C", "text": "Sequence diagram" },
+      { "label": "D", "text": "Deployment diagram" }
+    ],
+    "answers": ["C"],
+    "hint": "Sequence diagrams show lifelines and message order.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 20
+  },
+  {
+    "originalNumber": 115,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A transaction has Draft, Submitted, Approved and Cancelled states. Which UML diagram best expresses permitted transitions?",
+    "options": [
+      { "label": "A", "text": "Deployment diagram only" },
+      { "label": "B", "text": "State machine diagram" },
+      { "label": "C", "text": "Object diagram only" },
+      { "label": "D", "text": "Component diagram only" }
+    ],
+    "answers": ["B"],
+    "hint": "State machines represent states and transitions.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 116,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A product team maps approval steps to Sales, Finance, and Legal departments. Which activity-diagram feature makes responsibility clear?",
+    "options": [
+      { "label": "A", "text": "Swimlanes" },
+      { "label": "B", "text": "Constructor overloading" },
+      { "label": "C", "text": "Composition only" },
+      { "label": "D", "text": "Class visibility markers" }
+    ],
+    "answers": ["A"],
+    "hint": "Partitions assign activities to roles.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 117,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "An architect reviews a microservice design. Which concerns should a deployment diagram represent?",
+    "options": [
+      { "label": "A", "text": "Every method's local variable value" },
+      { "label": "B", "text": "Communication links between nodes" },
+      { "label": "C", "text": "Nodes and execution environments" },
+      { "label": "D", "text": "Which service artifact runs on which node" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Deployment diagrams describe runtime placement.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 118,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A dashboard must update whenever a sensor publishes an event without each sensor calling every subscriber directly. Choose:",
+    "options": [
+      { "label": "A", "text": "Class inheritance of all screens" },
+      { "label": "B", "text": "Observer pattern" },
+      { "label": "C", "text": "Singleton solely" },
+      { "label": "D", "text": "Bubble sort" }
+    ],
+    "answers": ["B"],
+    "hint": "Observers subscribe to event notifications.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 119,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A backend offers one common interface to several incompatible third-party shipping APIs. Choose:",
+    "options": [
+      { "label": "A", "text": "Memoization only" },
+      { "label": "B", "text": "Prototype without translation" },
+      { "label": "C", "text": "Adapter pattern" },
+      { "label": "D", "text": "A recursive descent parser" }
+    ],
+    "answers": ["C"],
+    "hint": "Adapters translate external interfaces.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 120,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A system has Order composed of OrderLine items. Which statements fit strong composition?",
+    "options": [
+      { "label": "A", "text": "Deleting the Order can remove its owned lines" },
+      { "label": "B", "text": "An Order can contain multiple lines" },
+      { "label": "C", "text": "OrderLine lifetime is tied to its owning Order in this model" },
+      { "label": "D", "text": "Every line must be shared freely by many Orders at once" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Composition expresses strong ownership.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 121,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A set of pricing rules varies by customer region and can switch at runtime. Choose:",
+    "options": [
+      { "label": "A", "text": "Strategy pattern" },
+      { "label": "B", "text": "Only hard-coded if chains throughout code" },
+      { "label": "C", "text": "Memento for rollback" },
+      { "label": "D", "text": "Singleton database" }
+    ],
+    "answers": ["A"],
+    "hint": "Strategies encapsulate interchangeable behavior.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 21
+  },
+  {
+    "originalNumber": 122,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A warehouse model's InventoryItem must never expose negative stock from any public operation. This is:",
+    "options": [
+      { "label": "A", "text": "DNS invariant" },
+      { "label": "B", "text": "Loss function" },
+      { "label": "C", "text": "Regular language" },
+      { "label": "D", "text": "Class invariant" }
+    ],
+    "answers": ["D"],
+    "hint": "Invariants must hold in valid object states.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 123,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A class diagram labels a balance member with minus (-) visibility. This means:",
+    "options": [
+      { "label": "A", "text": "Static" },
+      { "label": "B", "text": "Public" },
+      { "label": "C", "text": "Protected" },
+      { "label": "D", "text": "Private" }
+    ],
+    "answers": ["D"],
+    "hint": "UML minus denotes private visibility.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 124,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A team moves from a monolith to services. Which considerations matter?",
+    "options": [
+      { "label": "A", "text": "Service boundaries around coherent capabilities" },
+      { "label": "B", "text": "Network failure and latency" },
+      { "label": "C", "text": "Assuming all calls remain local and atomic" },
+      { "label": "D", "text": "Independent deployment needs" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "Distribution adds latency and partial failure.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 125,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A mobile app updates a UI view from a changing view model and seeks clear presentation separation. Which pattern is commonly suited?",
+    "options": [
+      { "label": "A", "text": "RSA" },
+      { "label": "B", "text": "Ford-Fulkerson" },
+      { "label": "C", "text": "MVVM" },
+      { "label": "D", "text": "KMP" }
+    ],
+    "answers": ["C"],
+    "hint": "MVVM separates view and view model.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 126,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A service emits events and consumers process them asynchronously. Which architectural style best describes this?",
+    "options": [
+      { "label": "A", "text": "Event-driven architecture" },
+      { "label": "B", "text": "Finite-state minimization" },
+      { "label": "C", "text": "Purely single-threaded local procedure calls" },
+      { "label": "D", "text": "Only shared-memory monolith" }
+    ],
+    "answers": ["A"],
+    "hint": "Producers and consumers communicate via events.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 127,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A team models an order's lifecycle. Which checks improve the behavior model?",
+    "options": [
+      { "label": "A", "text": "Terminal states are documented" },
+      { "label": "B", "text": "State changes can bypass all validation without consequence" },
+      { "label": "C", "text": "Every transition has a defined trigger or guard" },
+      { "label": "D", "text": "Invalid transitions are rejected" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Explicit transitions prevent inconsistent lifecycle behavior.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 128,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A Square subtype of mutable Rectangle breaks callers that independently set width and height. Which remedies or assessments fit?",
+    "options": [
+      { "label": "A", "text": "Review the substitutability contract" },
+      { "label": "B", "text": "Ignore broken behavior because inheritance syntax compiles" },
+      { "label": "C", "text": "Test subtype behavior against base-class expectations" },
+      { "label": "D", "text": "Prefer a common immutable shape abstraction when suitable" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Behavioral substitutability matters beyond syntax.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 22
+  },
+  {
+    "originalNumber": 129,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A project has many independent bounded domains with distinct language and rules. Which approach fits domain-driven design?",
+    "options": [
+      { "label": "A", "text": "Bounded contexts" },
+      { "label": "B", "text": "One universal mutable entity for all domains" },
+      { "label": "C", "text": "Class names chosen by database IDs" },
+      { "label": "D", "text": "No domain experts involved" }
+    ],
+    "answers": ["A"],
+    "hint": "Bounded contexts separate models and meanings.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 23
+  },
+  {
+    "originalNumber": 130,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A brief architectural decision record should capture the decision and its rationale. Which belong?",
+    "options": [
+      { "label": "A", "text": "Only a diagram with no explanation" },
+      { "label": "B", "text": "Only the code author's name" },
+      { "label": "C", "text": "Consequences and tradeoffs" },
+      { "label": "D", "text": "Decision and context" }
+    ],
+    "answers": ["C", "D"],
+    "hint": "Capture the choice, context and impact.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 23
+  },
+  {
+    "originalNumber": 131,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "An automated refund workflow asks an external payment provider to reverse a charge and waits for a callback. Which diagram best captures message exchange?",
+    "options": [
+      { "label": "A", "text": "Only a component namespace" },
+      { "label": "B", "text": "Only deployment rack layout" },
+      { "label": "C", "text": "Sequence diagram" },
+      { "label": "D", "text": "Only class visibility list" }
+    ],
+    "answers": ["C"],
+    "hint": "Sequence models request and callback interactions.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 23
+  },
+  {
+    "originalNumber": 132,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A hosted service scales one stateless worker separately from its database. Which diagram best shows runtime placements?",
+    "options": [
+      { "label": "A", "text": "Pure class diagram" },
+      { "label": "B", "text": "Use case diagram" },
+      { "label": "C", "text": "Only a CRC card" },
+      { "label": "D", "text": "Deployment diagram" }
+    ],
+    "answers": ["D"],
+    "hint": "Deployment diagrams map software to infrastructure.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 23
+  },
+  {
+    "originalNumber": 133,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCSA",
+    "statement": "A service's interfaces are stable but its internals change. Which diagram highlights provided and required service interfaces?",
+    "options": [
+      { "label": "A", "text": "NFA transition table" },
+      { "label": "B", "text": "State chart of one order" },
+      { "label": "C", "text": "Histogram" },
+      { "label": "D", "text": "Component diagram" }
+    ],
+    "answers": ["D"],
+    "hint": "Component diagrams show interface dependencies.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 23
+  },
+  {
+    "originalNumber": 134,
+    "subjectSlug": "object-oriented-analysis-design",
+    "questionType": "MCMA",
+    "statement": "A code review checks inheritance usage. Which are sound?",
+    "options": [
+      { "label": "A", "text": "Inherit every class from a database connection class" },
+      { "label": "B", "text": "Document overridden behavior contracts" },
+      { "label": "C", "text": "Favor composition when behavior reuse does not imply substitutability" },
+      { "label": "D", "text": "Use inheritance for a true is-a relationship" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Substitution and ownership guide reuse.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 23
+  },
+  {
+    "originalNumber": 135,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A research proposal says 'AI will make healthcare better.' Which revision gives a testable problem?",
+    "options": [
+      { "label": "A", "text": "Compare a defined triage model against baseline on a specified dataset and metric" },
+      { "label": "B", "text": "Report only favorable anecdotes" },
+      { "label": "C", "text": "Add more adjectives" },
+      { "label": "D", "text": "Remove the research question" }
+    ],
+    "answers": ["A"],
+    "hint": "A research question needs scope and measurable outcomes.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 24
+  },
+  {
+    "originalNumber": 136,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A company evaluates a new fraud model. Which design choices support reproducible empirical research?",
+    "options": [
+      { "label": "A", "text": "Publish evaluation metrics and protocol where permitted" },
+      { "label": "B", "text": "Document datasets and splits" },
+      { "label": "C", "text": "Fix and report random seeds" },
+      { "label": "D", "text": "Change baselines after viewing test outcomes without disclosure" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Reproducibility needs methods and controls.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 24
+  },
+  {
+    "originalNumber": 137,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A team tests the same model on the training set and reports it as deployment accuracy. The core methodological error is:",
+    "options": [
+      { "label": "A", "text": "Double-blind review" },
+      { "label": "B", "text": "Patent novelty" },
+      { "label": "C", "text": "Lack of independent evaluation" },
+      { "label": "D", "text": "Excessive citation" }
+    ],
+    "answers": ["C"],
+    "hint": "Training scores do not measure generalization.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 24
+  },
+  {
+    "originalNumber": 138,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A result shows a correlation between app notifications and churn. What conclusion is justified by correlation alone?",
+    "options": [
+      { "label": "A", "text": "Churn necessarily causes notifications" },
+      { "label": "B", "text": "Notifications necessarily cause churn" },
+      { "label": "C", "text": "An association exists; causality is not established" },
+      { "label": "D", "text": "There is no relationship" }
+    ],
+    "answers": ["C"],
+    "hint": "Confounding and direction remain unresolved.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 24
+  },
+  {
+    "originalNumber": 139,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A randomized A/B experiment is planned. Which help isolate treatment effects?",
+    "options": [
+      { "label": "A", "text": "Predefined outcome metric" },
+      { "label": "B", "text": "Random assignment" },
+      { "label": "C", "text": "Consistent eligibility rules" },
+      { "label": "D", "text": "Changing outcome definition after seeing results without disclosure" }
+    ],
+    "answers": ["A", "B", "C"],
+    "hint": "Randomization and preregistration reduce bias.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 24
+  },
+  {
+    "originalNumber": 140,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A student copies paragraphs from a paper into a report with a citation but no quotation or paraphrase. Main issue:",
+    "options": [
+      { "label": "A", "text": "Only the word count matters" },
+      { "label": "B", "text": "No ethical issue if the report is graded" },
+      { "label": "C", "text": "Plagiarism still may occur" },
+      { "label": "D", "text": "Citation alone makes verbatim copying always acceptable" }
+    ],
+    "answers": ["C"],
+    "hint": "Direct copying needs quotation/permission as appropriate.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 24
+  },
+  {
+    "originalNumber": 141,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A benchmark reports 1 ms latency based on a single run while other runs vary widely. Best improvement:",
+    "options": [
+      { "label": "A", "text": "Delete all slow runs" },
+      { "label": "B", "text": "Claim zero variance" },
+      { "label": "C", "text": "Use only one more favorable example" },
+      { "label": "D", "text": "Report repeated measurements and dispersion" }
+    ],
+    "answers": ["D"],
+    "hint": "Repeat and quantify measurement variability.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 142,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A research review of a deployed health AI model should consider:",
+    "options": [
+      { "label": "A", "text": "Patient privacy" },
+      { "label": "B", "text": "Only average accuracy" },
+      { "label": "C", "text": "Dataset representativeness" },
+      { "label": "D", "text": "Potential subgroup harms" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Ethical review spans privacy and fairness.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 143,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A team wants to prove an algorithm correct for all inputs, not only test samples. Which approach fits?",
+    "options": [
+      { "label": "A", "text": "One successful demonstration" },
+      { "label": "B", "text": "Mathematical proof" },
+      { "label": "C", "text": "A marketing survey" },
+      { "label": "D", "text": "Only plotting training accuracy" }
+    ],
+    "answers": ["B"],
+    "hint": "Formal proof establishes general properties.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 144,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A proposal needs a falsifiable hypothesis. Which example qualifies?",
+    "options": [
+      { "label": "A", "text": "Model A reduces median inference latency by at least 15% on specified hardware versus baseline B" },
+      { "label": "B", "text": "Model A is revolutionary" },
+      { "label": "C", "text": "This field is important" },
+      { "label": "D", "text": "We will collect some data eventually" }
+    ],
+    "answers": ["A"],
+    "hint": "A threshold and defined comparison can be tested.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 145,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A software performance experiment compares two models. Which controls matter?",
+    "options": [
+      { "label": "A", "text": "Matched data preprocessing" },
+      { "label": "B", "text": "Different test data chosen to favor one model" },
+      { "label": "C", "text": "Same hardware and load conditions" },
+      { "label": "D", "text": "Warm-up and repeated trials when relevant" }
+    ],
+    "answers": ["A", "C", "D"],
+    "hint": "Comparable conditions avoid measurement confounding.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 146,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A patent team wants to understand whether an idea has already been publicly disclosed. Which activity comes first?",
+    "options": [
+      { "label": "A", "text": "Publishing all claims before filing" },
+      { "label": "B", "text": "Prior-art search" },
+      { "label": "C", "text": "Deleting research records" },
+      { "label": "D", "text": "Choosing a brand color" }
+    ],
+    "answers": ["B"],
+    "hint": "Prior art is essential for novelty assessment.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 147,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A developer writes original source code. Which IP category generally protects its expression rather than an underlying abstract idea?",
+    "options": [
+      { "label": "A", "text": "Trade secret only" },
+      { "label": "B", "text": "Patent automatically" },
+      { "label": "C", "text": "Trademark only" },
+      { "label": "D", "text": "Copyright" }
+    ],
+    "answers": ["D"],
+    "hint": "Copyright covers original expression in code.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 25
+  },
+  {
+    "originalNumber": 148,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A university grants a startup permission to use a patented invention under conditions. This is a:",
+    "options": [
+      { "label": "A", "text": "Peer review" },
+      { "label": "B", "text": "License" },
+      { "label": "C", "text": "Cryptographic handshake" },
+      { "label": "D", "text": "Randomized trial" }
+    ],
+    "answers": ["B"],
+    "hint": "Licensing grants rights subject to terms.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 149,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A lab prepares an invention disclosure. Which records help?",
+    "options": [
+      { "label": "A", "text": "Intentional omission of relevant public disclosures" },
+      { "label": "B", "text": "Experiment and prototype evidence" },
+      { "label": "C", "text": "Inventor contributions" },
+      { "label": "D", "text": "Dated technical description" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "Document conception and development honestly.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 150,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A published baseline differs from a proposed model in training data and hardware. What is required for a meaningful efficiency comparison?",
+    "options": [
+      { "label": "A", "text": "Compare raw timings as fully controlled" },
+      { "label": "B", "text": "Use only one favorable workload" },
+      { "label": "C", "text": "Normalize conditions or clearly disclose differences" },
+      { "label": "D", "text": "Hide baseline preprocessing" }
+    ],
+    "answers": ["C"],
+    "hint": "Controlled comparisons need comparable resources.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 151,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A team reports 95% accuracy but never states class frequencies. Why is this a concern?",
+    "options": [
+      { "label": "A", "text": "Accuracy has no units" },
+      { "label": "B", "text": "Class imbalance may make accuracy misleading" },
+      { "label": "C", "text": "Balanced classes are guaranteed" },
+      { "label": "D", "text": "Accuracy can exceed 100%" }
+    ],
+    "answers": ["B"],
+    "hint": "Base rates affect interpretation.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 152,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "An engineering paper's limitations section should mention:",
+    "options": [
+      { "label": "A", "text": "Population or data restrictions" },
+      { "label": "B", "text": "Constraints on generalization" },
+      { "label": "C", "text": "Only successes with no boundary conditions" },
+      { "label": "D", "text": "Unmeasured failure modes" }
+    ],
+    "answers": ["A", "B", "D"],
+    "hint": "State where evidence may not carry over.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 153,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A study reports p=0.03. What does this mean under the assumed null model?",
+    "options": [
+      { "label": "A", "text": "The effect size is 3%" },
+      { "label": "B", "text": "There is a 97% chance the effect replicates" },
+      { "label": "C", "text": "The null hypothesis has probability 0.03 of being true" },
+      { "label": "D", "text": "A result at least as extreme has probability 0.03" }
+    ],
+    "answers": ["D"],
+    "hint": "A p-value conditions on the null, not vice versa.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 154,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A researcher chooses the test set after inspecting which samples the model solves. This creates:",
+    "options": [
+      { "label": "A", "text": "Guaranteed causal inference" },
+      { "label": "B", "text": "Grammar ambiguity" },
+      { "label": "C", "text": "Cryptographic key rotation" },
+      { "label": "D", "text": "Selection bias" }
+    ],
+    "answers": ["D"],
+    "hint": "Post hoc selection inflates apparent success.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 26
+  },
+  {
+    "originalNumber": 155,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A research proposal should specify:",
+    "options": [
+      { "label": "A", "text": "Guaranteed positive findings" },
+      { "label": "B", "text": "Methods and required data" },
+      { "label": "C", "text": "Research objective" },
+      { "label": "D", "text": "Expected evaluation criteria" }
+    ],
+    "answers": ["B", "C", "D"],
+    "hint": "A plan defines what and how to assess.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 27
+  },
+  {
+    "originalNumber": 156,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A product team argues an algorithm is novel because its source-code variable names differ. Why is this weak?",
+    "options": [
+      { "label": "A", "text": "Any public blog guarantees a patent" },
+      { "label": "B", "text": "Novelty concerns substantive technical ideas, not cosmetic renaming" },
+      { "label": "C", "text": "Novelty never matters" },
+      { "label": "D", "text": "Variable names always prove patentability" }
+    ],
+    "answers": ["B"],
+    "hint": "Cosmetic changes do not establish technical novelty.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 27
+  },
+  {
+    "originalNumber": 157,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "An AI model trained on consent-limited customer data is proposed for a new marketing purpose. What should the team check first?",
+    "options": [
+      { "label": "A", "text": "Whether a plot looks polished" },
+      { "label": "B", "text": "Whether the new use fits permissions and applicable ethics requirements" },
+      { "label": "C", "text": "Whether the test dataset is small" },
+      { "label": "D", "text": "Whether the weights have fewer layers" }
+    ],
+    "answers": ["B"],
+    "hint": "Secondary use must respect original permissions.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 27
+  },
+  {
+    "originalNumber": 158,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCMA",
+    "statement": "A literature review finds contradictory results. Which analyses help explain the disagreement?",
+    "options": [
+      { "label": "A", "text": "Ignore differences between reported metrics" },
+      { "label": "B", "text": "Compare datasets and evaluation protocols" },
+      { "label": "C", "text": "Assess study quality and limitations" },
+      { "label": "D", "text": "Delete papers that challenge the preferred hypothesis" }
+    ],
+    "answers": ["B", "C"],
+    "hint": "Study methods and quality can explain conflicting outcomes.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 27
+  },
+  {
+    "originalNumber": 159,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A startup asks whether public disclosure before filing affects patent options in different countries. Best response is:",
+    "options": [
+      { "label": "A", "text": "Publish everything because filing is unnecessary" },
+      { "label": "B", "text": "Register a domain as a patent" },
+      { "label": "C", "text": "Get jurisdiction-specific patent advice before disclosure" },
+      { "label": "D", "text": "Assume all jurisdictions grant an identical grace period" }
+    ],
+    "answers": ["C"],
+    "hint": "Patent filing and disclosure rules vary by jurisdiction.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 27
+  },
+  {
+    "originalNumber": 160,
+    "subjectSlug": "research-methodology",
+    "questionType": "MCSA",
+    "statement": "A research team uses 100 random seeds but reports the best seed only. What bias arises?",
+    "options": [
+      { "label": "A", "text": "Guaranteed external validity" },
+      { "label": "B", "text": "Elimination of variance" },
+      { "label": "C", "text": "Selection bias from cherry-picking" },
+      { "label": "D", "text": "Proof of robustness" }
+    ],
+    "answers": ["C"],
+    "hint": "Selecting a maximum over runs inflates performance.",
+    "sourcePdf": "Semester_5_Industry_Employability_250_Question_Sheet.pdf",
+    "sourcePage": 27
+  }
+]

@@ -1,0 +1,1451 @@
+[
+  {
+    "caseNumber": 21,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": null,
+    "title": "Security alert pattern matching versus stack parsing",
+    "description": "A security operations platform receives logs with tags such as LOGIN:OK, LOGIN:FAIL and MFA:FAIL. A regular-expression based filter flags any complete event with LOGIN:FAIL or MFA:FAIL, while an investigation service checks user history and permissions separately. A different log format includes nested BEGIN...END blocks produced by a tracing agent, and engineers realize that validating arbitrary nesting needs a different parser. The incident team measures match latency across millions of log lines and worries that an unsafe backtracking regex can take too long on malicious inputs. They create tests for a failed login with extra suffix, escaped separators, missing END and deep nesting. Analysts must choose the right recognizer for each language rather than describe every string task as a regex problem.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 18,
+    "questions": [
+      {
+        "originalNumber": 81,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which single event should the failed-login filter flag?",
+        "options": [
+          { "label": "A", "text": "LOGIN:FAIL" },
+          { "label": "B", "text": "MFA:OK" },
+          { "label": "C", "text": "LOGIN:OK" },
+          { "label": "D", "text": "LOGIN:PASS" }
+        ],
+        "answers": ["A"],
+        "explanation": "LOGIN:FAIL is explicitly flagged.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 82,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Arbitrary nested BEGIN/END balancing generally needs:",
+        "options": [
+          { "label": "A", "text": "no memory at all" },
+          { "label": "B", "text": "a fixed-state filter alone" },
+          { "label": "C", "text": "a cryptographic hash" },
+          { "label": "D", "text": "stack-like parsing" }
+        ],
+        "answers": ["D"],
+        "explanation": "Nesting requires matching depth.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 83,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "A complete-event match should reject LOGIN:FAIL:EXTRA when only exact tokens allowed because:",
+        "options": [
+          { "label": "A", "text": "EXTRA makes it safer" },
+          { "label": "B", "text": "case is unimportant" },
+          { "label": "C", "text": "extra suffix violates format" },
+          { "label": "D", "text": "all failed logins are valid" }
+        ],
+        "answers": ["C"],
+        "explanation": "Whole input must meet token pattern.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 84,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which measure tests regex runtime risk?",
+        "options": [
+          { "label": "A", "text": "compare ticket prices" },
+          { "label": "B", "text": "benchmark adversarial inputs" },
+          { "label": "C", "text": "count logo colors" },
+          { "label": "D", "text": "check only one short string" }
+        ],
+        "answers": ["B"],
+        "explanation": "Worst-case crafted inputs reveal backtracking costs.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 85,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "User-account ownership is checked by:",
+        "options": [
+          { "label": "A", "text": "investigation/authorization service" },
+          { "label": "B", "text": "a DFA accepting state necessarily" },
+          { "label": "C", "text": "the string length only" },
+          { "label": "D", "text": "regular token syntax alone" }
+        ],
+        "answers": ["A"],
+        "explanation": "Context comes from external state.",
+        "sourcePage": 18
+      },
+      {
+        "originalNumber": 86,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which event patterns are flagged under stated filter?",
+        "options": [
+          { "label": "A", "text": "LOGIN:OK" },
+          { "label": "B", "text": "LOGIN:FAIL:EXTRA" },
+          { "label": "C", "text": "LOGIN:FAIL" },
+          { "label": "D", "text": "MFA:FAIL" }
+        ],
+        "answers": ["C", "D"],
+        "explanation": "Only exact failure tokens match.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 87,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which tests cover parser boundaries?",
+        "options": [
+          { "label": "A", "text": "deep nesting" },
+          { "label": "B", "text": "missing END" },
+          { "label": "C", "text": "only simple valid LOGIN:OK" },
+          { "label": "D", "text": "extra suffix" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Malformed and adversarial inputs matter.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 88,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which distinctions are accurate?",
+        "options": [
+          { "label": "A", "text": "arbitrary nested blocks need more memory" },
+          { "label": "B", "text": "finite token set is regular" },
+          { "label": "C", "text": "syntax does not prove account history" },
+          { "label": "D", "text": "regex always guarantees linear execution for every implementation" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Unsafe backtracking regex can be slow.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 89,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which operational checks belong to deployment?",
+        "options": [
+          { "label": "A", "text": "log-volume throughput" },
+          { "label": "B", "text": "failure-rate monitoring" },
+          { "label": "C", "text": "worst-case matching latency" },
+          { "label": "D", "text": "assume malicious strings never occur" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Streaming systems face load and adversarial input.",
+        "sourcePage": 19
+      },
+      {
+        "originalNumber": 90,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which layers should remain separate?",
+        "options": [
+          { "label": "A", "text": "nested-block parser" },
+          { "label": "B", "text": "one regex must perform all three perfectly" },
+          { "label": "C", "text": "history and authorization checks" },
+          { "label": "D", "text": "token filter" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Different concerns require different tools.",
+        "sourcePage": 19
+      }
+    ]
+  },
+  {
+    "caseNumber": 22,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": null,
+    "title": "Connected ambulance telemetry and device identity",
+    "description": "A city ambulance fleet transmits patient vitals from vehicles to an emergency department. Each vehicle has a unique device certificate and uses mutual TLS to establish a channel. The telemetry record contains a trip ID, sequence number and measurements; the receiver rejects duplicate sequence numbers for the same trip. Operators also require strict access controls so a dispatch employee can view vehicle location without necessarily seeing medical values. A security audit discovers that several vehicles share an old image of the same private key, defeating per-device identity. The fleet team must rotate credentials without stopping emergency service, preserve an incident trail and decide how to handle messages that arrive out of order when connectivity drops. They must separate transport confidentiality from field-level authorization and data minimization.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 20,
+    "questions": [
+      {
+        "originalNumber": 91,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which problem results from multiple vehicles sharing one private key?",
+        "options": [
+          { "label": "A", "text": "loss of distinct device identity" },
+          { "label": "B", "text": "improved attribution" },
+          { "label": "C", "text": "automatic replay protection" },
+          { "label": "D", "text": "stronger isolation" }
+        ],
+        "answers": ["A"],
+        "explanation": "A shared key cannot uniquely identify a vehicle.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 92,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which record field chiefly supports duplicate-message detection?",
+        "options": [
+          { "label": "A", "text": "battery brand" },
+          { "label": "B", "text": "screen brightness" },
+          { "label": "C", "text": "vehicle paint" },
+          { "label": "D", "text": "sequence number per trip" }
+        ],
+        "answers": ["D"],
+        "explanation": "Repeated sequence indicates duplicate.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 93,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Mutual TLS authenticates:",
+        "options": [
+          { "label": "A", "text": "physical patient location" },
+          { "label": "B", "text": "neither endpoint" },
+          { "label": "C", "text": "both endpoints" },
+          { "label": "D", "text": "only the server" }
+        ],
+        "answers": ["C"],
+        "explanation": "Client and server present credentials.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 94,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Who should see medical values under stated role policy?",
+        "options": [
+          { "label": "A", "text": "all dispatch staff by default" },
+          { "label": "B", "text": "every vehicle mechanic" },
+          { "label": "C", "text": "authorized clinical staff" },
+          { "label": "D", "text": "everyone on Internet" }
+        ],
+        "answers": ["C"],
+        "explanation": "Least privilege restricts medical data.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 95,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A transport-encrypted channel alone guarantees:",
+        "options": [
+          { "label": "A", "text": "protected transit, not proper application authorization" },
+          { "label": "B", "text": "perfect patient consent" },
+          { "label": "C", "text": "no data retention" },
+          { "label": "D", "text": "all users have right permissions" }
+        ],
+        "answers": ["A"],
+        "explanation": "TLS cannot replace access controls.",
+        "sourcePage": 20
+      },
+      {
+        "originalNumber": 96,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which actions address duplicate or delayed packets?",
+        "options": [
+          { "label": "A", "text": "per-trip sequence checks" },
+          { "label": "B", "text": "accept any duplicate as a fresh measurement" },
+          { "label": "C", "text": "buffer or reconcile out-of-order data" },
+          { "label": "D", "text": "timestamped event logging" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Sequence and event policies manage delays.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 97,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which remediation steps follow key reuse?",
+        "options": [
+          { "label": "A", "text": "publish replacement private keys" },
+          { "label": "B", "text": "revoke compromised shared key safely" },
+          { "label": "C", "text": "investigate exposure window" },
+          { "label": "D", "text": "issue unique device credentials" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Restore distinct trusted identities.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 98,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which protections suit patient data?",
+        "options": [
+          { "label": "A", "text": "data minimization" },
+          { "label": "B", "text": "unrestricted dispatch access" },
+          { "label": "C", "text": "role-based access" },
+          { "label": "D", "text": "audit of clinical access" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Patient confidentiality needs application controls.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 99,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which assumptions must be revisited in disconnected operation?",
+        "options": [
+          { "label": "A", "text": "clock synchronization" },
+          { "label": "B", "text": "credential renewal connectivity" },
+          { "label": "C", "text": "TLS makes offline packets timely" },
+          { "label": "D", "text": "message arrival order" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Intermittent networks affect time and renewal.",
+        "sourcePage": 21
+      },
+      {
+        "originalNumber": 100,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which facts distinguish security properties?",
+        "options": [
+          { "label": "A", "text": "encryption proves a reading is medically accurate" },
+          { "label": "B", "text": "certificates establish device identity" },
+          { "label": "C", "text": "sequence IDs mitigate duplicates" },
+          { "label": "D", "text": "TLS protects transit" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Measurement correctness needs other controls.",
+        "sourcePage": 21
+      }
+    ]
+  },
+  {
+    "caseNumber": 23,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": null,
+    "title": "Open-source package signing in a build pipeline",
+    "description": "A software vendor assembles applications from open-source packages and publishes a signed build manifest. The manifest lists exact package digests and build version; a release service signs it with a protected private key. Developers can download dependencies from mirrors but must verify downloaded content against an authorized manifest. A build worker is suspected of fetching a malicious lookalike package whose filename is almost identical to the intended dependency. Security plans to review dependency lockfiles, isolate build credentials and reproduce the release build in a clean runner. The team distinguishes hash integrity from publisher authentication: an attacker controlling both a file and its plain digest can change both, whereas a verified signature anchored in a trusted key identifies authorized metadata. Rollback policy also checks signed version numbers.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 22,
+    "questions": [
+      {
+        "originalNumber": 101,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which artifact binds package digests to an authorized publisher?",
+        "options": [
+          { "label": "A", "text": "verified signed manifest" },
+          { "label": "B", "text": "filename spelling alone" },
+          { "label": "C", "text": "plain untrusted checksum alone" },
+          { "label": "D", "text": "mirror URL alone" }
+        ],
+        "answers": ["A"],
+        "explanation": "Trusted signature authenticates metadata.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 102,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "What helps detect a swapped package at download time?",
+        "options": [
+          { "label": "A", "text": "trust file size only" },
+          { "label": "B", "text": "compare digest to signed manifest" },
+          { "label": "C", "text": "ignore lockfile" },
+          { "label": "D", "text": "execute first and compare later" }
+        ],
+        "answers": ["B"],
+        "explanation": "Signed digest identifies authorized bytes.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 103,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "A near-identical malicious package name is a:",
+        "options": [
+          { "label": "A", "text": "TLS certificate" },
+          { "label": "B", "text": "hash collision necessarily" },
+          { "label": "C", "text": "proof of integrity" },
+          { "label": "D", "text": "dependency confusion or typosquatting risk" }
+        ],
+        "answers": ["D"],
+        "explanation": "Lookalike dependency names can trick selection.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 104,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which key must remain private for signing?",
+        "options": [
+          { "label": "A", "text": "release signing private key" },
+          { "label": "B", "text": "manifest version string" },
+          { "label": "C", "text": "package filename" },
+          { "label": "D", "text": "public verification key" }
+        ],
+        "answers": ["A"],
+        "explanation": "Private signing key authorizes releases.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 105,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which field helps prevent signed older releases being installed?",
+        "options": [
+          { "label": "A", "text": "authenticated version" },
+          { "label": "B", "text": "mirror bandwidth" },
+          { "label": "C", "text": "file size alone" },
+          { "label": "D", "text": "compiler font" }
+        ],
+        "answers": ["A"],
+        "explanation": "Version policy can reject rollback.",
+        "sourcePage": 22
+      },
+      {
+        "originalNumber": 106,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which build controls improve supply-chain integrity?",
+        "options": [
+          { "label": "A", "text": "accept newest mirror file without checking" },
+          { "label": "B", "text": "isolate build secrets" },
+          { "label": "C", "text": "verify signed metadata" },
+          { "label": "D", "text": "pin exact dependencies" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Pin, authenticate and protect secrets.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 107,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which facts distinguish hashes and signatures?",
+        "options": [
+          { "label": "A", "text": "signature verifies origin when key trusted" },
+          { "label": "B", "text": "a digest checks bytes against trusted reference" },
+          { "label": "C", "text": "plain digest alone proves publisher identity" },
+          { "label": "D", "text": "attacker can replace untrusted file and checksum" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Unkeyed hash cannot authenticate adversarial source.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 108,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which incident evidence should be retained?",
+        "options": [
+          { "label": "A", "text": "build logs" },
+          { "label": "B", "text": "dependency lockfile" },
+          { "label": "C", "text": "published signed manifest" },
+          { "label": "D", "text": "delete the only copy of suspicious artifact" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Preserved evidence supports analysis.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 109,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which checks matter for reproducible release?",
+        "options": [
+          { "label": "A", "text": "documented build inputs" },
+          { "label": "B", "text": "fixed package versions" },
+          { "label": "C", "text": "clean build environment" },
+          { "label": "D", "text": "changing dependencies silently after test" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Stable inputs aid reproduction.",
+        "sourcePage": 23
+      },
+      {
+        "originalNumber": 110,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which actions limit a compromised build worker?",
+        "options": [
+          { "label": "A", "text": "rotate exposed secrets" },
+          { "label": "B", "text": "review package provenance" },
+          { "label": "C", "text": "audit signed releases" },
+          { "label": "D", "text": "assume already signed releases are automatically malicious" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Assess scope and restore trust based on evidence.",
+        "sourcePage": 23
+      }
+    ]
+  },
+  {
+    "caseNumber": 24,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": null,
+    "title": "Smart-factory controller with secure boot",
+    "description": "An industrial automation company updates factory controllers over a maintenance network. At startup, the controller verifies a bootloader signature, then the bootloader verifies a signed firmware image. A hardware-rooted public key is provisioned during manufacturing. Firmware metadata contains product family and minimum permitted version. A technician finds a controller that accepts a validly signed image built for a different product family, which could make safety sensors behave incorrectly. The release team adds target-model checks and tests rollback rejection, while keeping a controlled recovery procedure for failed updates. They also plan how to rotate signing authority if a private key is lost or suspected stolen. The device's network is isolated, but that does not remove malicious USB or insider threats.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 24,
+    "questions": [
+      {
+        "originalNumber": 111,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which failure caused wrong-family firmware acceptance?",
+        "options": [
+          { "label": "A", "text": "slow bootloader" },
+          { "label": "B", "text": "missing target-model validation" },
+          { "label": "C", "text": "use of public keys" },
+          { "label": "D", "text": "lack of electricity" }
+        ],
+        "answers": ["B"],
+        "explanation": "Signature authenticity alone does not ensure correct target.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 112,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which root anchors the boot verification chain?",
+        "options": [
+          { "label": "A", "text": "network subnet" },
+          { "label": "B", "text": "firmware filename" },
+          { "label": "C", "text": "trusted provisioned public key" },
+          { "label": "D", "text": "log timestamp" }
+        ],
+        "answers": ["C"],
+        "explanation": "Trusted root key authenticates first stage.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 113,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which metadata field supports anti-rollback policy?",
+        "options": [
+          { "label": "A", "text": "minimum permitted version" },
+          { "label": "B", "text": "device color" },
+          { "label": "C", "text": "RAM manufacturer" },
+          { "label": "D", "text": "screen resolution" }
+        ],
+        "answers": ["A"],
+        "explanation": "Version floor blocks older images.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 114,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "If release private key is stolen, primary security risk is:",
+        "options": [
+          { "label": "A", "text": "attacker can sign malicious firmware" },
+          { "label": "B", "text": "every device immediately loses power" },
+          { "label": "C", "text": "attacker can change laser wavelength" },
+          { "label": "D", "text": "public keys become secret" }
+        ],
+        "answers": ["A"],
+        "explanation": "Compromised signing key authorizes forged images.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 115,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "An isolated maintenance network:",
+        "options": [
+          { "label": "A", "text": "replaces signatures" },
+          { "label": "B", "text": "proves correct device family" },
+          { "label": "C", "text": "guarantees no attacks" },
+          { "label": "D", "text": "does not remove USB and insider threats" }
+        ],
+        "answers": ["D"],
+        "explanation": "Isolation reduces some threats only.",
+        "sourcePage": 24
+      },
+      {
+        "originalNumber": 116,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which checks should boot chain enforce?",
+        "options": [
+          { "label": "A", "text": "firmware signature" },
+          { "label": "B", "text": "bootloader signature" },
+          { "label": "C", "text": "target product family" },
+          { "label": "D", "text": "trust any image with plausible filename" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Signature and target binding matter.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 117,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which recovery features are prudent?",
+        "options": [
+          { "label": "A", "text": "power-loss update testing" },
+          { "label": "B", "text": "documented rollback exceptions" },
+          { "label": "C", "text": "disable all signature checks for convenience" },
+          { "label": "D", "text": "signed fallback image" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Recovery must preserve authenticity.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 118,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which tests target the discovered flaw?",
+        "options": [
+          { "label": "A", "text": "only unsigned random bytes" },
+          { "label": "B", "text": "older signed version below floor" },
+          { "label": "C", "text": "wrong-family signed image" },
+          { "label": "D", "text": "authorized matching-family image" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Cross-target and version tests are critical.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 119,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which steps fit signing-key compromise?",
+        "options": [
+          { "label": "A", "text": "protect replacement key" },
+          { "label": "B", "text": "scope affected releases" },
+          { "label": "C", "text": "revoke or rotate trust" },
+          { "label": "D", "text": "assume network isolation repairs signature trust" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Trust recovery requires key management.",
+        "sourcePage": 25
+      },
+      {
+        "originalNumber": 120,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which statements about secure boot are valid?",
+        "options": [
+          { "label": "A", "text": "signed firmware is safe for every product automatically" },
+          { "label": "B", "text": "root public key verifies trusted stage" },
+          { "label": "C", "text": "version policy is distinct from signature validity" },
+          { "label": "D", "text": "chain verifies successive stages" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Signature alone lacks compatibility assurance.",
+        "sourcePage": 25
+      }
+    ]
+  },
+  {
+    "caseNumber": 25,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": null,
+    "title": "Healthcare portal password-reset abuse",
+    "description": "A hospital employee portal supports password reset by sending a short-lived single-use link to a verified contact channel. The reset endpoint rate-limits requests by account and network source, stores a hash of the reset token rather than the raw token, and invalidates all outstanding reset links after successful use. An internal test shows that the same link can be replayed twice when two requests arrive concurrently; the transaction must atomically mark the token consumed. Security logs reset attempts but excludes full tokens and clinical records. The threat review also covers phishing, account enumeration through error messages, and stolen email access. Operators want security controls that remain usable when a legitimate employee urgently needs portal access during a night shift.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 26,
+    "questions": [
+      {
+        "originalNumber": 121,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "What is the central defect when two requests reuse a link concurrently?",
+        "options": [
+          { "label": "A", "text": "valid TLS certificate" },
+          { "label": "B", "text": "lack of image resolution" },
+          { "label": "C", "text": "extra password length" },
+          { "label": "D", "text": "non-atomic single-use enforcement" }
+        ],
+        "answers": ["D"],
+        "explanation": "Consume token atomically to prevent replay.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 122,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Why store token hash rather than raw reset token?",
+        "options": [
+          { "label": "A", "text": "avoid expiration checks" },
+          { "label": "B", "text": "guarantee email security" },
+          { "label": "C", "text": "make token longer automatically" },
+          { "label": "D", "text": "reduce risk if token store is read" }
+        ],
+        "answers": ["D"],
+        "explanation": "Stored hash reduces raw token disclosure.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 123,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Rate limiting primarily reduces:",
+        "options": [
+          { "label": "A", "text": "disk usage to zero" },
+          { "label": "B", "text": "automated reset abuse" },
+          { "label": "C", "text": "all phishing risk" },
+          { "label": "D", "text": "password entropy requirement" }
+        ],
+        "answers": ["B"],
+        "explanation": "Limits request attempts.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 124,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Uniform public error messaging helps reduce:",
+        "options": [
+          { "label": "A", "text": "account enumeration" },
+          { "label": "B", "text": "image noise" },
+          { "label": "C", "text": "key length" },
+          { "label": "D", "text": "server clock drift" }
+        ],
+        "answers": ["A"],
+        "explanation": "Avoid revealing whether an account exists.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 125,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A reset link should become invalid:",
+        "options": [
+          { "label": "A", "text": "never" },
+          { "label": "B", "text": "only when a new account opens" },
+          { "label": "C", "text": "only after five uses" },
+          { "label": "D", "text": "after first successful use" }
+        ],
+        "answers": ["D"],
+        "explanation": "Single-use token policy.",
+        "sourcePage": 26
+      },
+      {
+        "originalNumber": 126,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which controls address token replay?",
+        "options": [
+          { "label": "A", "text": "single-use state" },
+          { "label": "B", "text": "accept concurrent second redemption" },
+          { "label": "C", "text": "atomic consume-and-update" },
+          { "label": "D", "text": "short expiration" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Atomicity, state and time window reduce replay.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 127,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which logs are appropriate?",
+        "options": [
+          { "label": "A", "text": "raw full reset token" },
+          { "label": "B", "text": "network source" },
+          { "label": "C", "text": "time and result" },
+          { "label": "D", "text": "account reference with controlled access" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Avoid secrets in logs.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 128,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which threat paths remain even with strong token storage?",
+        "options": [
+          { "label": "A", "text": "compromised email inbox" },
+          { "label": "B", "text": "hash storage proves no attacks possible" },
+          { "label": "C", "text": "social engineering" },
+          { "label": "D", "text": "phishing" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Token storage is one layer.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 129,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which usability measures fit security?",
+        "options": [
+          { "label": "A", "text": "reasonable expiration window" },
+          { "label": "B", "text": "emergency support route" },
+          { "label": "C", "text": "disable all identity checks for night shifts" },
+          { "label": "D", "text": "clear generic guidance" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Usable recovery retains verification.",
+        "sourcePage": 27
+      },
+      {
+        "originalNumber": 130,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which precautions support safe token handling?",
+        "options": [
+          { "label": "A", "text": "invalidate prior tokens on success" },
+          { "label": "B", "text": "hashed server-side token" },
+          { "label": "C", "text": "cryptographically random token" },
+          { "label": "D", "text": "predictable sequential token IDs" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Randomness and one-time checks matter.",
+        "sourcePage": 27
+      }
+    ]
+  },
+  {
+    "caseNumber": 26,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": null,
+    "title": "Electric-vehicle charging reservation service",
+    "description": "A charging-network provider lets drivers reserve a connector for a 20-minute arrival window. A Reservation moves from REQUESTED to HELD, then either CHECKED_IN, EXPIRED or CANCELLED; charging creates a separate Session with meter readings and billing records. The station may lose connectivity after granting a hold, and late mobile-app retries can send duplicate reservation requests. Product managers must decide whether a checked-in driver can cancel without a fee and how a conflicting walk-in is handled. Designers propose ReservationService, StationAvailability and BillingGateway interfaces with separate responsibilities, plus a state diagram and a sequence diagram for a successful charge. Operations must be able to trace a driver complaint from reservation ID to session and payment without exposing raw card details.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 28,
+    "questions": [
+      {
+        "originalNumber": 131,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which entity represents energy metering after check-in?",
+        "options": [
+          { "label": "A", "text": "UI theme" },
+          { "label": "B", "text": "Session" },
+          { "label": "C", "text": "Reservation alone" },
+          { "label": "D", "text": "driver photograph" }
+        ],
+        "answers": ["B"],
+        "explanation": "Charging Session holds meter readings.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 132,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "A hold that passes its arrival window without check-in becomes:",
+        "options": [
+          { "label": "A", "text": "CHECKED_IN" },
+          { "label": "B", "text": "EXPIRED" },
+          { "label": "C", "text": "CHARGED" },
+          { "label": "D", "text": "REQUESTED" }
+        ],
+        "answers": ["B"],
+        "explanation": "Window expiry is an explicit state.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 133,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which stable identifier supports retry deduplication?",
+        "options": [
+          { "label": "A", "text": "new ID for each retry" },
+          { "label": "B", "text": "driver language" },
+          { "label": "C", "text": "station paint color" },
+          { "label": "D", "text": "reservation request ID" }
+        ],
+        "answers": ["D"],
+        "explanation": "Stable request identity enables idempotency.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 134,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which diagram best shows reservation lifecycle?",
+        "options": [
+          { "label": "A", "text": "network packet dump" },
+          { "label": "B", "text": "only class inheritance chart" },
+          { "label": "C", "text": "state diagram" },
+          { "label": "D", "text": "invoice template" }
+        ],
+        "answers": ["C"],
+        "explanation": "State transitions are lifecycle behavior.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 135,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which design isolates billing-provider changes?",
+        "options": [
+          { "label": "A", "text": "hardcode provider calls in every class" },
+          { "label": "B", "text": "remove billing tests" },
+          { "label": "C", "text": "BillingGateway interface" },
+          { "label": "D", "text": "store raw card data in Reservation" }
+        ],
+        "answers": ["C"],
+        "explanation": "Gateway interface reduces coupling.",
+        "sourcePage": 28
+      },
+      {
+        "originalNumber": 136,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which business rules need clarification?",
+        "options": [
+          { "label": "A", "text": "late arrival" },
+          { "label": "B", "text": "walk-in conflict" },
+          { "label": "C", "text": "checked-in cancellation fee" },
+          { "label": "D", "text": "logo placement" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "These affect workflow semantics.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 137,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which models assist review?",
+        "options": [
+          { "label": "A", "text": "class responsibilities" },
+          { "label": "B", "text": "only a screenshot of marketing page" },
+          { "label": "C", "text": "sequence diagram" },
+          { "label": "D", "text": "state diagram" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Views clarify state, interactions and ownership.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 138,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which controls avoid duplicate holds?",
+        "options": [
+          { "label": "A", "text": "transactional capacity check" },
+          { "label": "B", "text": "duplicate-request detection" },
+          { "label": "C", "text": "stable idempotency key" },
+          { "label": "D", "text": "blindly insert every retry" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Concurrency requires stable identity and atomic capacity.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 139,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which records support complaint traceability?",
+        "options": [
+          { "label": "A", "text": "raw full card number in support logs" },
+          { "label": "B", "text": "session ID" },
+          { "label": "C", "text": "payment reference under access control" },
+          { "label": "D", "text": "reservation ID" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Traceability should not expose credentials.",
+        "sourcePage": 29
+      },
+      {
+        "originalNumber": 140,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which station failures need design treatment?",
+        "options": [
+          { "label": "A", "text": "lost connectivity after hold" },
+          { "label": "B", "text": "delayed check-in event" },
+          { "label": "C", "text": "outdated availability cache" },
+          { "label": "D", "text": "assume network always reliable" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Distributed connectivity makes state uncertain.",
+        "sourcePage": 29
+      }
+    ]
+  },
+  {
+    "caseNumber": 27,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": null,
+    "title": "Airport baggage exception tracking",
+    "description": "An airport's baggage platform tracks each bag from CHECKED_IN to SORTED, LOADED, ARRIVED and CLAIMED. An exception service adds MISROUTED or LOST investigations without erasing earlier scan history. Barcode scanners may resend a scan and a delayed SORTED event can arrive after LOADED. The airline needs one Bag identity, immutable ScanEvent records and separate Investigation ownership; customer-service staff should see where the bag was last confirmed without editing operational scans. Product owners decide when to label a bag lost and how to reopen an investigation when new evidence arrives. Designers review a state diagram for bag progress and a sequence diagram across scanner, event broker and customer dashboard. Because a wrong status misleads passengers, ordering and idempotency rules must be explicit.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 30,
+    "questions": [
+      {
+        "originalNumber": 141,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which object should preserve historical scan observations?",
+        "options": [
+          { "label": "A", "text": "current status string only" },
+          { "label": "B", "text": "customer password" },
+          { "label": "C", "text": "dashboard color" },
+          { "label": "D", "text": "immutable ScanEvent" }
+        ],
+        "answers": ["D"],
+        "explanation": "Events record past observations.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 142,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "A repeated scan message should be processed:",
+        "options": [
+          { "label": "A", "text": "as a new physical scan always" },
+          { "label": "B", "text": "by deleting bag record" },
+          { "label": "C", "text": "idempotently" },
+          { "label": "D", "text": "by resetting progress" }
+        ],
+        "answers": ["C"],
+        "explanation": "Duplicate delivery should not duplicate effects.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 143,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which event may be late relative to LOADED?",
+        "options": [
+          { "label": "A", "text": "new baggage ID" },
+          { "label": "B", "text": "CLAIMED only" },
+          { "label": "C", "text": "SORTED" },
+          { "label": "D", "text": "only payment callback" }
+        ],
+        "answers": ["C"],
+        "explanation": "Case states delayed SORTED after LOADED.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 144,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which diagram captures scanner-to-dashboard message order?",
+        "options": [
+          { "label": "A", "text": "only static inheritance" },
+          { "label": "B", "text": "building floor plan" },
+          { "label": "C", "text": "entity color legend" },
+          { "label": "D", "text": "sequence diagram" }
+        ],
+        "answers": ["D"],
+        "explanation": "Sequence shows interactions.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 145,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Who owns tracing lost-bag work in the proposed design?",
+        "options": [
+          { "label": "A", "text": "barcode font" },
+          { "label": "B", "text": "screen brightness" },
+          { "label": "C", "text": "Investigation service" },
+          { "label": "D", "text": "every ScanEvent object individually" }
+        ],
+        "answers": ["C"],
+        "explanation": "Separate Investigation responsibility.",
+        "sourcePage": 30
+      },
+      {
+        "originalNumber": 146,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which events require special handling?",
+        "options": [
+          { "label": "A", "text": "new evidence after LOST" },
+          { "label": "B", "text": "out-of-order SORTED" },
+          { "label": "C", "text": "duplicate scans" },
+          { "label": "D", "text": "only freshly printed labels" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Distributed event ordering and duplicates matter.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 147,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which records protect auditability?",
+        "options": [
+          { "label": "A", "text": "timestamped ScanEvents" },
+          { "label": "B", "text": "investigation history" },
+          { "label": "C", "text": "bag ID" },
+          { "label": "D", "text": "overwrite prior scans on every update" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Immutable history supports reconstruction.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 148,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which policies need product decisions?",
+        "options": [
+          { "label": "A", "text": "who can correct a scan" },
+          { "label": "B", "text": "investigation reopening" },
+          { "label": "C", "text": "lost threshold" },
+          { "label": "D", "text": "scanner logo color" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Operational semantics need agreement.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 149,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which design choices separate concerns?",
+        "options": [
+          { "label": "A", "text": "Investigation ownership" },
+          { "label": "B", "text": "all behavior in one unrelated UI class" },
+          { "label": "C", "text": "Bag identity" },
+          { "label": "D", "text": "dashboard read model" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Each component has a distinct responsibility.",
+        "sourcePage": 31
+      },
+      {
+        "originalNumber": 150,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which safeguards reduce misleading customer status?",
+        "options": [
+          { "label": "A", "text": "show last confirmed scan" },
+          { "label": "B", "text": "always apply last received event regardless of event time" },
+          { "label": "C", "text": "versioned progression" },
+          { "label": "D", "text": "late-event policy" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Out-of-order events need reconciliation.",
+        "sourcePage": 31
+      }
+    ]
+  },
+  {
+    "caseNumber": 28,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": null,
+    "title": "Insurance claim workflow with human review",
+    "description": "An insurer accepts claims with photos, receipts and a policy number. A Claim enters SUBMITTED, passes VALIDATION, then either needs HUMAN_REVIEW or becomes APPROVED or REJECTED; approved claims can proceed to PAID after a payment confirmation. The image-analysis vendor may report a provisional damage score, but it must not silently determine eligibility. A provider callback can be duplicated or delayed, and a customer may submit a corrected receipt while review is pending. The architecture separates Claim, Evidence, DecisionPolicy and PaymentGateway, with access rules that limit who can inspect sensitive photos. An audit event records every policy decision and evidence version. Designers seek a class model, state transitions and a sequence for the difficult corrected-receipt path, not just a happy-path mockup.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 32,
+    "questions": [
+      {
+        "originalNumber": 151,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which component should own eligibility decision rules?",
+        "options": [
+          { "label": "A", "text": "UI color scheme" },
+          { "label": "B", "text": "image score alone" },
+          { "label": "C", "text": "DecisionPolicy" },
+          { "label": "D", "text": "receipt filename" }
+        ],
+        "answers": ["C"],
+        "explanation": "Policy rules are separate from model score.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 152,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Payment confirmation moves an approved claim to:",
+        "options": [
+          { "label": "A", "text": "PAID" },
+          { "label": "B", "text": "VALIDATION" },
+          { "label": "C", "text": "SUBMITTED" },
+          { "label": "D", "text": "HUMAN_REVIEW" }
+        ],
+        "answers": ["A"],
+        "explanation": "PAID follows approved payment.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 153,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which record differentiates corrected receipt versions?",
+        "options": [
+          { "label": "A", "text": "Evidence version" },
+          { "label": "B", "text": "model logo" },
+          { "label": "C", "text": "screen resolution" },
+          { "label": "D", "text": "payment currency alone" }
+        ],
+        "answers": ["A"],
+        "explanation": "Version evidence to audit changes.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 154,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which diagram best shows allowed claim states?",
+        "options": [
+          { "label": "A", "text": "only ER diagram of customers" },
+          { "label": "B", "text": "network topology" },
+          { "label": "C", "text": "test coverage report" },
+          { "label": "D", "text": "state diagram" }
+        ],
+        "answers": ["D"],
+        "explanation": "State diagram expresses lifecycle.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 155,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which interface isolates a payment vendor?",
+        "options": [
+          { "label": "A", "text": "Evidence photo" },
+          { "label": "B", "text": "dashboard widget" },
+          { "label": "C", "text": "Claim ID" },
+          { "label": "D", "text": "PaymentGateway" }
+        ],
+        "answers": ["D"],
+        "explanation": "Gateway separates provider integration.",
+        "sourcePage": 32
+      },
+      {
+        "originalNumber": 156,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which edge cases need design?",
+        "options": [
+          { "label": "A", "text": "duplicate payment callback" },
+          { "label": "B", "text": "assume all messages perfectly ordered" },
+          { "label": "C", "text": "delayed vendor score" },
+          { "label": "D", "text": "corrected receipt while review pending" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Asynchronous events and revisions complicate state.",
+        "sourcePage": 33
+      },
+      {
+        "originalNumber": 157,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which audit details are valuable?",
+        "options": [
+          { "label": "A", "text": "policy version" },
+          { "label": "B", "text": "evidence version" },
+          { "label": "C", "text": "raw full credentials" },
+          { "label": "D", "text": "decision time" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Audit should show what was decided and on which data.",
+        "sourcePage": 33
+      },
+      {
+        "originalNumber": 158,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which privacy controls fit?",
+        "options": [
+          { "label": "A", "text": "access logging" },
+          { "label": "B", "text": "open public gallery of all claims" },
+          { "label": "C", "text": "retention policy" },
+          { "label": "D", "text": "role-limited photos" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Sensitive evidence needs restrictions.",
+        "sourcePage": 33
+      },
+      {
+        "originalNumber": 159,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which model views support implementation?",
+        "options": [
+          { "label": "A", "text": "class diagram" },
+          { "label": "B", "text": "only a marketing wireframe" },
+          { "label": "C", "text": "sequence diagram for corrections" },
+          { "label": "D", "text": "state diagram" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Complementary models capture structure and behavior.",
+        "sourcePage": 33
+      },
+      {
+        "originalNumber": 160,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which principles prevent a model score from silently ruling?",
+        "options": [
+          { "label": "A", "text": "human review for uncertain cases" },
+          { "label": "B", "text": "auditable decision" },
+          { "label": "C", "text": "explicit policy rules" },
+          { "label": "D", "text": "automatic approval solely from one image score" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Decisions require defined oversight.",
+        "sourcePage": 33
+      }
+    ]
+  },
+  {
+    "caseNumber": 29,
+    "subjectSlug": "object-oriented-analysis-design",
+    "difficulty": null,
+    "title": "Digital twin maintenance work orders",
+    "description": "A factory builds a digital twin of packaging machines. Telemetry creates Anomaly records; supervisors open WorkOrders, assign technicians, and record Repairs after inspection. A single anomaly may generate several observations but should not open duplicate work orders when the message broker retries. Technicians can mark a work order STARTED, PAUSED or COMPLETED; a safety manager must approve any restart that required lockout. The design separates real sensor readings from inferred fault predictions and preserves a timeline of who approved each change. An external parts supplier API may time out after an order is placed, leaving confirmation uncertain. Architects use class, state and sequence diagrams to clarify data ownership, idempotency and responsibilities across plant control and procurement.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 34,
+    "questions": [
+      {
+        "originalNumber": 161,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which object records raw abnormal observation?",
+        "options": [
+          { "label": "A", "text": "supplier logo" },
+          { "label": "B", "text": "Anomaly" },
+          { "label": "C", "text": "Repair invoice only" },
+          { "label": "D", "text": "UI font" }
+        ],
+        "answers": ["B"],
+        "explanation": "Anomaly represents detected event.",
+        "sourcePage": 34
+      },
+      {
+        "originalNumber": 162,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which object tracks technician assignment and status?",
+        "options": [
+          { "label": "A", "text": "machine serial number alone" },
+          { "label": "B", "text": "WorkOrder" },
+          { "label": "C", "text": "shipping label" },
+          { "label": "D", "text": "raw telemetry sample only" }
+        ],
+        "answers": ["B"],
+        "explanation": "WorkOrder owns maintenance task state.",
+        "sourcePage": 34
+      },
+      {
+        "originalNumber": 163,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "A retry should not create a second order because of:",
+        "options": [
+          { "label": "A", "text": "idempotent work-order creation" },
+          { "label": "B", "text": "more sensors" },
+          { "label": "C", "text": "higher screen resolution" },
+          { "label": "D", "text": "longer class names" }
+        ],
+        "answers": ["A"],
+        "explanation": "Deduplicate event-triggered side effects.",
+        "sourcePage": 34
+      },
+      {
+        "originalNumber": 164,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Who approves a lockout-related restart under stated rules?",
+        "options": [
+          { "label": "A", "text": "prediction model alone" },
+          { "label": "B", "text": "any anonymous viewer" },
+          { "label": "C", "text": "parts supplier" },
+          { "label": "D", "text": "safety manager" }
+        ],
+        "answers": ["D"],
+        "explanation": "Safety manager approval is specified.",
+        "sourcePage": 34
+      },
+      {
+        "originalNumber": 165,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A supplier timeout after request creates:",
+        "options": [
+          { "label": "A", "text": "uncertain external order outcome" },
+          { "label": "B", "text": "proof parts shipped" },
+          { "label": "C", "text": "automatic machine restart" },
+          { "label": "D", "text": "proof that order failed" }
+        ],
+        "answers": ["A"],
+        "explanation": "Timeout does not imply success or failure.",
+        "sourcePage": 34
+      },
+      {
+        "originalNumber": 166,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which records belong in maintenance audit?",
+        "options": [
+          { "label": "A", "text": "anomaly ID" },
+          { "label": "B", "text": "technician status changes" },
+          { "label": "C", "text": "discarded timeline" },
+          { "label": "D", "text": "restart approval" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Trace events and authorization.",
+        "sourcePage": 35
+      },
+      {
+        "originalNumber": 167,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which edge cases merit tests?",
+        "options": [
+          { "label": "A", "text": "supplier timeout" },
+          { "label": "B", "text": "only perfect sensor messages" },
+          { "label": "C", "text": "PAUSED to COMPLETED transition" },
+          { "label": "D", "text": "broker retry" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Distributed and lifecycle edge cases matter.",
+        "sourcePage": 35
+      },
+      {
+        "originalNumber": 168,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which responsibilities should be separated?",
+        "options": [
+          { "label": "A", "text": "sensor reading" },
+          { "label": "B", "text": "procurement order" },
+          { "label": "C", "text": "fault prediction" },
+          { "label": "D", "text": "single global class with all unrelated tasks" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Distinct concerns reduce coupling.",
+        "sourcePage": 35
+      },
+      {
+        "originalNumber": 169,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which diagrams help communicate design?",
+        "options": [
+          { "label": "A", "text": "supplier interaction sequence" },
+          { "label": "B", "text": "only equipment photograph" },
+          { "label": "C", "text": "class diagram" },
+          { "label": "D", "text": "work-order state diagram" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Static and dynamic views complement.",
+        "sourcePage": 35
+      },
+      {
+        "originalNumber": 170,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which checks limit unsafe restart?",
+        "options": [
+          { "label": "A", "text": "audit of approval" },
+          { "label": "B", "text": "approved lockout clearance" },
+          { "label": "C", "text": "trust any anomaly score as approval" },
+          { "label": "D", "text": "correct machine identification" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Restart requires authorization and traceability.",
+        "sourcePage": 35
+      }
+    ]
+  }
+]

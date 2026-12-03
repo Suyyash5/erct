@@ -1,0 +1,726 @@
+[
+  {
+    "caseNumber": 52,
+    "subjectSlug": "deep-learning",
+    "difficulty": "DIFFICULT",
+    "title": "AI-Powered Hospital Monitoring and Emergency Prediction",
+    "description": "AsterCare operates a hospital monitoring platform that receives observations from bedside devices and produces a deterioration-risk score every five minutes. The training archive contains 80,000 observations from 4,000 patients. A random row-wise split was used: 70% training, 15% validation and 15% testing. The model is a three-layer feed-forward network with ReLU hidden units and a sigmoid output, trained using binary cross-entropy and Adam. Deterioration occurs in 4% of records. The report gives 96% test accuracy, 91% recall and 28% precision. The validation loss reached its minimum at epoch 18 but the epoch-40 checkpoint was deployed. A reliability review finds that predicted probabilities are systematically higher than observed event frequencies. The system is decomposed into device-ingest, inference and alert services. A sequence diagram shows alert delivery, while a state machine models each alert as generated, acknowledged, escalated or closed. Device-to-server traffic uses TLS, but an API credential is stored in plaintext in a server-side configuration file. The alert service calls three independent downstream services; each is available with probability 0.98, and all three must respond for an alert to be delivered.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 2,
+    "questions": [
+      {
+        "originalNumber": 1,
+        "caseOrder": 1,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.1 (Section 1): Given the 4% positive prevalence, what accuracy would a classifier obtain by predicting 'no deterioration' for every observation?",
+        "options": [
+          { "label": "A", "text": "4%" },
+          { "label": "B", "text": "28%" },
+          { "label": "C", "text": "91%" },
+          { "label": "D", "text": "96%" }
+        ],
+        "answers": ["D"],
+        "explanation": "It would be correct on the 96% negative observations. The reported accuracy alone therefore does not demonstrate useful detection.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 2,
+        "caseOrder": 2,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.2 (Section 1): Which conclusions are supported by the evaluation design and reported metrics?",
+        "options": [
+          { "label": "A", "text": "Row-wise splitting can place observations from the same patient in training and test sets." },
+          { "label": "B", "text": "A 96% accuracy is strong evidence of clinical utility despite the 4% prevalence." },
+          { "label": "C", "text": "Precision of 28% means most positive alerts are false positives." },
+          { "label": "D", "text": "Recall of 91% means 91% of all alerts are correct." }
+        ],
+        "answers": ["A", "C"],
+        "explanation": "Repeated observations from a patient can leak patient-specific patterns across splits. Precision describes the fraction of predicted positives that are true positives; recall describes the fraction of actual positives detected.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 3,
+        "caseOrder": 3,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 1.3 (Section 1): The validation loss bottoms at epoch 18 and rises through epoch 40 while training loss continues to fall. Which diagnosis is most defensible?",
+        "options": [
+          { "label": "A", "text": "Underfitting" },
+          { "label": "B", "text": "Overfitting" },
+          { "label": "C", "text": "Vanishing gradients" },
+          { "label": "D", "text": "A proof that the test set is corrupted" }
+        ],
+        "answers": ["B"],
+        "explanation": "A widening training-validation gap with rising validation loss is characteristic of overfitting; the best validation checkpoint should be considered.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 4,
+        "caseOrder": 4,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 1.4 (Section 1): Which actions would directly address the probability-quality and deployment concerns?",
+        "options": [
+          { "label": "A", "text": "Evaluate calibration using a reliability diagram or a calibration error measure." },
+          { "label": "B", "text": "Choose an operating threshold using clinical costs of false negatives and false positives." },
+          { "label": "C", "text": "Assume TLS protects the credential after it is stored on the server." },
+          { "label": "D", "text": "Move the credential to a protected secret store and rotate it if exposure is plausible." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Calibration is distinct from discrimination. Thresholds should reflect error costs. TLS protects data in transit, not secrets stored in plaintext at rest.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 5,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 2.1 (Section 2): The three downstream services must all be available. If their availabilities are independent and each is 0.98, what is the end-to-end availability?",
+        "options": [
+          { "label": "A", "text": "0.940" },
+          { "label": "B", "text": "0.960" },
+          { "label": "C", "text": "0.980" },
+          { "label": "D", "text": "0.999" }
+        ],
+        "answers": ["A"],
+        "explanation": "For a series system, all components must work: 0.98³ = 0.941192, approximately 0.940.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 6,
+        "caseOrder": 6,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 2.2 (Section 2): Which statements about the model's output and learning setup are correct?",
+        "options": [
+          { "label": "A", "text": "A sigmoid output can represent a binary-class probability-like score." },
+          { "label": "B", "text": "Binary cross-entropy is a natural loss for binary classification." },
+          { "label": "C", "text": "Adam is a parameter initialization method rather than an optimizer." },
+          { "label": "D", "text": "The learning rate is a hyperparameter, whereas learned weights are parameters." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Sigmoid and binary cross-entropy are commonly paired for binary classification. Adam is an optimizer. Weights are learned parameters; learning rate is a hyperparameter.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 7,
+        "caseOrder": 7,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 2.3 (Section 2): Which UML diagram best captures the time-ordered messages between device-ingest, inference and alert services for one prediction?",
+        "options": [
+          { "label": "A", "text": "Class diagram" },
+          { "label": "B", "text": "Sequence diagram" },
+          { "label": "C", "text": "Deployment diagram" },
+          { "label": "D", "text": "Object diagram" }
+        ],
+        "answers": ["B"],
+        "explanation": "A sequence diagram represents participating lifelines and the ordering of messages over time.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 8,
+        "caseOrder": 8,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 2.4 (Section 2): Which statements about the alert lifecycle model are defensible?",
+        "options": [
+          { "label": "A", "text": "A state machine is suitable for modelling generated, acknowledged, escalated and closed states." },
+          { "label": "B", "text": "A transition should be associated with an event or guard where appropriate." },
+          { "label": "C", "text": "A class diagram alone captures the full temporal ordering of alert-state changes." },
+          { "label": "D", "text": "A state machine can help expose missing or invalid transitions." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "State machines model lifecycle states and transitions. Class diagrams show static structure rather than the full temporal behaviour.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 9,
+        "caseOrder": 9,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 3.1 (Section 3): A predicted risk of 0.80 is observed to correspond to an event frequency near 0.45 among comparable predictions. What is the primary issue?",
+        "options": [
+          { "label": "A", "text": "Poor calibration" },
+          { "label": "B", "text": "Low model capacity by definition" },
+          { "label": "C", "text": "A non-regular language" },
+          { "label": "D", "text": "High precision" }
+        ],
+        "answers": ["A"],
+        "explanation": "A calibrated model's predictions should agree with empirical event frequencies over groups of similar predictions.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 10,
+        "caseOrder": 10,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 3.2 (Section 3): Which statements about the alert pipeline's security and architecture are correct?",
+        "options": [
+          { "label": "A", "text": "TLS protects the communication channel but does not make plaintext server-side secrets safe." },
+          { "label": "B", "text": "The inference service should authenticate and authorize callers independently of network location." },
+          { "label": "C", "text": "A component diagram can show the ingest, inference and alert components and their interfaces." },
+          { "label": "D", "text": "A deployment diagram is the best artefact for showing the exact message order in one prediction." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "TLS does not protect stored credentials. Authentication and authorization remain necessary. Component diagrams show software components and interfaces; sequence diagrams show message order.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 11,
+        "caseOrder": 11,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 3.3 (Section 3): Which metric measures the overlap between predicted and reference lesion regions?",
+        "options": [
+          { "label": "A", "text": "Dice coefficient" },
+          { "label": "B", "text": "Learning rate" },
+          { "label": "C", "text": "Specificity alone" },
+          { "label": "D", "text": "Token lifetime" }
+        ],
+        "answers": ["A"],
+        "explanation": "The Dice coefficient measures overlap between predicted and ground-truth regions.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 12,
+        "caseOrder": 12,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 3.4 (Section 3): Which probability rule applies when all three independent downstream services must succeed?",
+        "options": [
+          { "label": "A", "text": "Addition rule for mutually exclusive events" },
+          { "label": "B", "text": "Product rule for independent events" },
+          { "label": "C", "text": "Bayes' theorem without prior information" },
+          { "label": "D", "text": "The complement of a union" }
+        ],
+        "answers": ["B"],
+        "explanation": "For independent events that must all occur, multiply their probabilities.",
+        "sourcePage": 4
+      }
+    ]
+  },
+  {
+    "caseNumber": 53,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "DIFFICULT",
+    "title": "Cloud-Based Digital Identity and Payment Infrastructure",
+    "description": "CivicPay is replacing a monolithic identity-and-payment application with independently deployable identity, risk and settlement services. A payment request contains a fixed-format header followed by a nested JSON payload. The header is described by regular expressions; the payload may contain arbitrarily nested objects and arrays. The parser team proposes validating balanced braces in the same DFA used for header tokens. The payment lifecycle is modelled as created, authenticated, authorised, settled, reversed and disputed. A sequence diagram is intended to document the identity-to-settlement exchange, and a deployment diagram places services in two regions. Service-to-service tokens use HS256 with one shared secret distributed to all three services; the documented token lifetime is 10 minutes, while production configuration is 12 hours. A certificate inventory lists RSA-2048, but a recent endpoint capture presents an RSA-3072 certificate. The release process publishes SHA-256 checksums, but the deployment agent verifies only that downloaded archives decompress. A research report claims that the new design reduces fraud by 35%, based on one week of traffic without a control group or a documented sampling method.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 5,
+    "questions": [
+      {
+        "originalNumber": 13,
+        "caseOrder": 1,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 4.1 (Section 4): Why is the proposal to check arbitrarily deep balanced braces using the header DFA theoretically unsound?",
+        "options": [
+          { "label": "A", "text": "A DFA cannot recognise arbitrary nested matching because it has finite memory." },
+          { "label": "B", "text": "A DFA cannot recognise any punctuation symbols." },
+          { "label": "C", "text": "Regular expressions cannot express concatenation." },
+          { "label": "D", "text": "The header contains a cryptographic signature." }
+        ],
+        "answers": ["A"],
+        "explanation": "Arbitrary nesting requires unbounded stack-like memory; balanced delimiters are not a regular-language property.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 14,
+        "caseOrder": 2,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 4.2 (Section 4): Which statements about the parser boundary are correct?",
+        "options": [
+          { "label": "A", "text": "A fixed header format can be recognised by a finite automaton if its syntax is regular." },
+          { "label": "B", "text": "A pushdown automaton is an appropriate model for nested context-free structure." },
+          { "label": "C", "text": "The use of JSON guarantees that every possible payload grammar is regular." },
+          { "label": "D", "text": "Separating lexical token recognition from nested syntactic parsing is a sound design." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Regular token patterns and nested syntactic structure have different formal-language requirements.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 15,
+        "caseOrder": 3,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 4.3 (Section 4): Which UML diagram best documents the ordered request, token validation, risk check and settlement messages?",
+        "options": [
+          { "label": "A", "text": "State machine" },
+          { "label": "B", "text": "Sequence diagram" },
+          { "label": "C", "text": "Package diagram" },
+          { "label": "D", "text": "Component diagram" }
+        ],
+        "answers": ["B"],
+        "explanation": "A sequence diagram is designed to show time-ordered interactions among participants.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 16,
+        "caseOrder": 4,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 4.4 (Section 4): The payment lifecycle has states created, authenticated, authorised, settled, reversed and disputed. Which modelling choices are appropriate?",
+        "options": [
+          { "label": "A", "text": "Use a state machine to represent permitted transitions." },
+          { "label": "B", "text": "Use guards where a transition depends on a condition such as risk approval." },
+          { "label": "C", "text": "Use a deployment diagram as the primary representation of lifecycle transitions." },
+          { "label": "D", "text": "Check that reversal and dispute transitions are consistent with business rules." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "State machines represent lifecycle behaviour; deployment diagrams represent runtime nodes and allocation.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 17,
+        "caseOrder": 5,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 5.1 (Section 5): What is the principal security consequence of using the same HS256 secret across identity, risk and settlement services?",
+        "options": [
+          { "label": "A", "text": "Any service holding the secret can potentially mint tokens as well as verify them." },
+          { "label": "B", "text": "Only the identity service can verify tokens." },
+          { "label": "C", "text": "The token payload becomes encrypted automatically." },
+          { "label": "D", "text": "The secret makes token expiration unnecessary." }
+        ],
+        "answers": ["A"],
+        "explanation": "HMAC is symmetric: holders of the shared key can generate valid MACs and therefore forge tokens.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 18,
+        "caseOrder": 6,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 5.2 (Section 5): Which conclusions follow from the token and certificate evidence?",
+        "options": [
+          { "label": "A", "text": "The 12-hour deployed lifetime conflicts with the documented 10-minute policy." },
+          { "label": "B", "text": "The certificate discrepancy should be resolved by inspecting the live endpoint and validating its chain." },
+          { "label": "C", "text": "The larger RSA key size proves that the endpoint is correctly configured in every other respect." },
+          { "label": "D", "text": "A short token lifetime reduces the window in which a stolen bearer token can be reused." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Configuration and documentation conflict. Live evidence is needed. Key size alone does not establish correct identity, trust or configuration.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 19,
+        "caseOrder": 7,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 5.3 (Section 5): The deployment agent checks only successful decompression. What is the key missing control?",
+        "options": [
+          { "label": "A", "text": "Signature verification against a trusted release key" },
+          { "label": "B", "text": "A larger compression dictionary" },
+          { "label": "C", "text": "A class diagram" },
+          { "label": "D", "text": "A longer token lifetime" }
+        ],
+        "answers": ["A"],
+        "explanation": "A checksum or decompression check is not proof of publisher authenticity. Signature verification establishes origin and integrity under a trusted key.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 20,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 5.4 (Section 5): Which actions would make the fraud-reduction claim more defensible?",
+        "options": [
+          { "label": "A", "text": "Define the population, sampling frame and observation window." },
+          { "label": "B", "text": "Use an appropriate comparison or control strategy to support causal attribution." },
+          { "label": "C", "text": "Report uncertainty and relevant confounders rather than only a point estimate." },
+          { "label": "D", "text": "Treat one week of traffic as sufficient because the sample contains real transactions." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "A short observational window without a comparison strategy does not establish that the architecture caused the reduction.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 21,
+        "caseOrder": 9,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 6.1 (Section 6): Which statement best describes the role of a SHA-256 checksum published with an archive?",
+        "options": [
+          { "label": "A", "text": "It can detect changes relative to a trusted checksum but does not by itself authenticate the publisher." },
+          { "label": "B", "text": "It proves the archive was produced by CivicPay." },
+          { "label": "C", "text": "It encrypts the archive contents." },
+          { "label": "D", "text": "It prevents an attacker from replacing both the archive and an unauthenticated checksum." }
+        ],
+        "answers": ["A"],
+        "explanation": "A checksum supports integrity comparison only when the reference checksum is trusted; a digital signature can authenticate origin.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 22,
+        "caseOrder": 10,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 6.2 (Section 6): The report's 35% fraud-reduction claim is being reviewed. Which research practices are appropriate?",
+        "options": [
+          { "label": "A", "text": "Distinguish association from causation." },
+          { "label": "B", "text": "Document the metric definition and baseline." },
+          { "label": "C", "text": "Disclose limitations of the one-week observation window." },
+          { "label": "D", "text": "Remove transactions that contradict the claimed reduction before analysis." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Transparent definitions, baselines and limitations are necessary. Removing inconvenient observations is selective reporting.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 23,
+        "caseOrder": 11,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 6.3 (Section 6): Which cryptographic primitive provides a digital signature with a private signing key and public verification key?",
+        "options": [
+          { "label": "A", "text": "HMAC" },
+          { "label": "B", "text": "Ed25519" },
+          { "label": "C", "text": "AES-CBC" },
+          { "label": "D", "text": "Diffie–Hellman alone" }
+        ],
+        "answers": ["B"],
+        "explanation": "Ed25519 is a public-key digital signature scheme.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 24,
+        "caseOrder": 12,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 6.4 (Section 6): A claim based on an uncontrolled before-and-after comparison is most vulnerable to which inference problem?",
+        "options": [
+          { "label": "A", "text": "Confounding and inability to isolate causal effect" },
+          { "label": "B", "text": "DFA state explosion" },
+          { "label": "C", "text": "Perfect calibration" },
+          { "label": "D", "text": "Guaranteed random sampling" }
+        ],
+        "answers": ["A"],
+        "explanation": "Without a suitable comparison strategy, other changes may explain the observed difference.",
+        "sourcePage": 7
+      }
+    ]
+  },
+  {
+    "caseNumber": 54,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": "DIFFICULT",
+    "title": "Autonomous Warehouse Robotics and Task Scheduling",
+    "description": "Northstar Logistics operates 240 autonomous warehouse robots. Each robot receives a task program written in a domain-specific language. The lexer is generated from regular expressions and converted from an NFA to a DFA. The grammar permits nested conditional blocks and loops. A proposed static checker is claimed to determine whether every possible task program terminates. A separate safety controller is modelled as a finite state machine with idle, assigned, moving, obstructed, charging and stopped states. A camera model detects pallet obstructions using a CNN. The dataset contains images from 12 camera locations, but the split was performed by image rather than camera location. The obstruction prevalence is 8%; a model reports 92% accuracy. In simulation, each robot has independent probability 0.97 of completing a task without interruption. A fleet run requires all five robots in a team to finish before a joint loading operation can proceed. The team estimates completion time using 20,000 Monte Carlo runs and a pseudo-random generator.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 8,
+    "questions": [
+      {
+        "originalNumber": 25,
+        "caseOrder": 1,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 7.1 (Section 7): Which formal model is appropriate for recognising the nested conditional-block syntax?",
+        "options": [
+          { "label": "A", "text": "DFA only" },
+          { "label": "B", "text": "Pushdown automaton" },
+          { "label": "C", "text": "Mealy machine only" },
+          { "label": "D", "text": "Unrestricted finite automaton" }
+        ],
+        "answers": ["B"],
+        "explanation": "Nested context-free structure requires stack-like memory, which a pushdown automaton provides.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 26,
+        "caseOrder": 2,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 7.2 (Section 7): Which statements about the lexer and parser are correct?",
+        "options": [
+          { "label": "A", "text": "Regular expressions are suitable for token patterns such as identifiers and numeric literals." },
+          { "label": "B", "text": "A DFA and an equivalent NFA recognise the same class of languages." },
+          { "label": "C", "text": "Subset construction can produce exponentially many DFA states in the worst case." },
+          { "label": "D", "text": "A finite-state lexer can count arbitrarily deep balanced nesting without additional memory." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "DFA and NFA are equivalent in expressive power. Subset construction has an exponential worst-case bound. Arbitrary nesting is not regular.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 27,
+        "caseOrder": 3,
+        "subjectSlug": "formal-languages-automata",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 7.3 (Section 7): The checker claims to decide termination for every possible task program in a sufficiently expressive language. Which theoretical issue applies?",
+        "options": [
+          { "label": "A", "text": "The halting problem is undecidable in general." },
+          { "label": "B", "text": "Every context-free language is finite." },
+          { "label": "C", "text": "A larger DFA always decides program termination." },
+          { "label": "D", "text": "Termination is equivalent to lexical validity." }
+        ],
+        "answers": ["A"],
+        "explanation": "A general algorithm deciding termination for all programs cannot exist; practical analysers must restrict the problem or be conservative.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 28,
+        "caseOrder": 4,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 7.4 (Section 7): Which design decisions are appropriate for the robot controller?",
+        "options": [
+          { "label": "A", "text": "Represent operational modes and event-triggered transitions with a state machine." },
+          { "label": "B", "text": "Use guards for battery or obstacle conditions that control transitions." },
+          { "label": "C", "text": "Use a class diagram to show static relationships among Robot, Task and Sensor." },
+          { "label": "D", "text": "Use a state machine as the sole artefact for showing physical deployment nodes." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "State and class diagrams capture complementary behavioural and structural views; deployment requires a deployment diagram.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 29,
+        "caseOrder": 5,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 8.1 (Section 8): A classifier always predicts 'no obstruction'. With an obstruction prevalence of 8%, what accuracy would it achieve?",
+        "options": [
+          { "label": "A", "text": "8%" },
+          { "label": "B", "text": "50%" },
+          { "label": "C", "text": "92%" },
+          { "label": "D", "text": "100%" }
+        ],
+        "answers": ["C"],
+        "explanation": "It correctly classifies the 92% of images without obstruction.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 30,
+        "caseOrder": 6,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 8.2 (Section 8): Which conclusions are supported by the dataset and simulation design?",
+        "options": [
+          { "label": "A", "text": "Splitting by camera location can better test generalisation to unseen camera viewpoints." },
+          { "label": "B", "text": "A 92% accuracy may be achieved by the majority-class baseline." },
+          { "label": "C", "text": "For five independent robots all required to finish, team success probability is 0.97⁵." },
+          { "label": "D", "text": "Monte Carlo estimates become exact after 20,000 runs." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "The series success probability is 0.97⁵ ≈ 0.859. Monte Carlo estimates have sampling error and do not become exact at a finite run count.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 31,
+        "caseOrder": 7,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 8.3 (Section 8): A robot has a 0.97 probability of completing a task. What is the probability it fails to complete the task?",
+        "options": [
+          { "label": "A", "text": "0.03" },
+          { "label": "B", "text": "0.97" },
+          { "label": "C", "text": "1.03" },
+          { "label": "D", "text": "0.91" }
+        ],
+        "answers": ["A"],
+        "explanation": "The failure probability is the complement, 1 − 0.97 = 0.03.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 32,
+        "caseOrder": 8,
+        "subjectSlug": "object-oriented-analysis-design",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 8.4 (Section 8): Which diagram is most suitable for showing how a robot is physically allocated to a controller node and sensor hardware?",
+        "options": [
+          { "label": "A", "text": "Deployment diagram" },
+          { "label": "B", "text": "Sequence diagram" },
+          { "label": "C", "text": "Use-case diagram" },
+          { "label": "D", "text": "Communication diagram" }
+        ],
+        "answers": ["A"],
+        "explanation": "A deployment diagram shows runtime nodes and the allocation of software artefacts.",
+        "sourcePage": 9
+      }
+    ]
+  },
+  {
+    "caseNumber": 55,
+    "subjectSlug": "cryptography-network-security",
+    "difficulty": "DIFFICULT",
+    "title": "Satellite Communication and Predictive Maintenance",
+    "description": "OrbitalLink monitors a constellation of 60 satellites. Telemetry is transmitted to a ground station through a mutually authenticated TLS channel. The design uses Diffie–Hellman for key agreement and X.509 certificates for identity. An engineering note incorrectly states that Diffie–Hellman alone authenticates the satellite. Message integrity is implemented with HMAC-SHA256. A satellite's private key is copied to a shared operations directory readable by 14 engineers. The maintenance team models component failures as a Poisson process with mean 2 failures per satellite-year. A satellite remains operational if at least one of two redundant power controllers is available; each controller has availability 0.94, independently. A deep network predicts battery degradation from telemetry sequences. Training loss falls steadily, while validation loss begins increasing after epoch 24; the epoch-50 model is selected. A research paper reports a 30% improvement over the prior maintenance policy but omits the test period and excludes satellites that lost telemetry.",
+    "sourcePdf": "Proposed_ERCT_Sem5_AIML_Practice_Paper.pdf",
+    "sourcePage": 10,
+    "questions": [
+      {
+        "originalNumber": 33,
+        "caseOrder": 1,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 9.1 (Section 9): What does unauthenticated Diffie–Hellman provide by itself?",
+        "options": [
+          { "label": "A", "text": "A shared secret, but not assurance of the peer's identity." },
+          { "label": "B", "text": "A signed certificate for each peer." },
+          { "label": "C", "text": "A guaranteed collision-resistant message digest." },
+          { "label": "D", "text": "A public-key encryption of all telemetry." }
+        ],
+        "answers": ["A"],
+        "explanation": "Basic Diffie–Hellman establishes a shared secret but is vulnerable to man-in-the-middle attacks without authentication.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 34,
+        "caseOrder": 2,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 9.2 (Section 9): Which statements about the channel security are correct?",
+        "options": [
+          { "label": "A", "text": "The certificate check binds a public key to an authenticated identity under a trust framework." },
+          { "label": "B", "text": "HMAC-SHA256 provides message authentication and integrity when the key remains secret." },
+          { "label": "C", "text": "TLS makes private-key access controls unnecessary on the ground station." },
+          { "label": "D", "text": "A private key readable by 14 engineers weakens the exclusivity of the satellite identity." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Certificate validation authenticates identity; HMAC provides keyed integrity. Broad private-key access enables impersonation.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 35,
+        "caseOrder": 3,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 9.3 (Section 9): The satellite private key is readable by the operations group. Which control is most directly compromised?",
+        "options": [
+          { "label": "A", "text": "Exclusive control of the satellite's cryptographic identity" },
+          { "label": "B", "text": "Availability of the Poisson process" },
+          { "label": "C", "text": "Entropy of battery measurements" },
+          { "label": "D", "text": "The grammar of telemetry packets" }
+        ],
+        "answers": ["A"],
+        "explanation": "Anyone with the private key may be able to impersonate the satellite or sign as it, depending on key usage.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 36,
+        "caseOrder": 4,
+        "subjectSlug": "cryptography-network-security",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 9.4 (Section 9): Which statement best describes HMAC-SHA256?",
+        "options": [
+          { "label": "A", "text": "A keyed message authentication construction based on a hash function" },
+          { "label": "B", "text": "A public-key encryption algorithm" },
+          { "label": "C", "text": "A compression format" },
+          { "label": "D", "text": "A certificate authority" }
+        ],
+        "answers": ["A"],
+        "explanation": "HMAC combines a secret key with a hash function to provide message authentication and integrity.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 37,
+        "caseOrder": 5,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 10.1 (Section 10): If failures follow a Poisson process with rate 2 per satellite-year, what is the probability of zero failures in one year?",
+        "options": [
+          { "label": "A", "text": "e⁻² ≈ 0.1353" },
+          { "label": "B", "text": "2e⁻² ≈ 0.2707" },
+          { "label": "C", "text": "1 − e⁻² ≈ 0.8647" },
+          { "label": "D", "text": "0.5" }
+        ],
+        "answers": ["A"],
+        "explanation": "For a Poisson random variable with λ=2, P(X=0)=e⁻².",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 38,
+        "caseOrder": 6,
+        "subjectSlug": "deep-learning",
+        "questionType": "MCMA",
+        "maxMarks": 1,
+        "statement": "Q 10.2 (Section 10): Which conclusions follow from the reliability and model-training details?",
+        "options": [
+          { "label": "A", "text": "The two-controller parallel availability is 1 − (0.06)² = 0.9964." },
+          { "label": "B", "text": "The rising validation loss after epoch 24 is consistent with overfitting." },
+          { "label": "C", "text": "The epoch-50 checkpoint is necessarily best because it has trained longest." },
+          { "label": "D", "text": "The excluded telemetry-loss cases may introduce selection bias into the reported improvement." }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Parallel availability is one minus the probability both fail. Rising validation loss suggests overfitting. Excluding cases can bias comparisons.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 39,
+        "caseOrder": 7,
+        "subjectSlug": "probability-entropy-monte-carlo",
+        "questionType": "MCSA",
+        "maxMarks": 1,
+        "statement": "Q 10.3 (Section 10): Which probability distribution models the number of independent failures in a fixed interval under a constant rate assumption?",
+        "options": [
+          { "label": "A", "text": "Poisson" },
+          { "label": "B", "text": "Normal only" },
+          { "label": "C", "text": "Geometric" },
+          { "label": "D", "text": "Uniform" }
+        ],
+        "answers": ["A"],
+        "explanation": "The Poisson distribution models event counts over a fixed interval under a constant-rate independent-event model.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 40,
+        "caseOrder": 8,
+        "subjectSlug": "research-methodology",
+        "questionType": "MCMA",
+        "maxMarks": 2,
+        "statement": "Q 10.4 (Section 10): What should be reported to make the maintenance study more reproducible and credible?",
+        "options": [
+          { "label": "A", "text": "The exact evaluation period and inclusion/exclusion criteria." },
+          { "label": "B", "text": "A comparison against a clearly defined baseline policy." },
+          { "label": "C", "text": "Uncertainty estimates and sensitivity to missing telemetry." },
+          { "label": "D", "text": "Only the best-performing satellite subset, to reduce variance." }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "A transparent evaluation protocol and uncertainty analysis are needed; selecting only favourable units is biased.",
+        "sourcePage": 11
+      }
+    ]
+  }
+]

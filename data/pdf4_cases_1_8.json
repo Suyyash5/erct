@@ -1,0 +1,1290 @@
+[
+  {
+    "caseNumber": 13,
+    "subjectSlug": "deep-learning",
+    "difficulty": null,
+    "title": "Satellite flood mapping for emergency response",
+    "description": "A disaster-response company receives satellite images after a flood and must identify inundated roads before dispatching rescue vehicles. Its segmentation model predicts a mask for each image tile. On a held-out region, the flood class has 720 true-positive pixels, 180 false-negative pixels, and 100 false-positive pixels. Different satellites and cloud cover may shift image appearance, so the company evaluates both per-pixel scores and whether the resulting map preserves usable road routes. An analyst proposes augmenting the test tiles and moving copies into training; the validation lead rejects this because geographic leakage would inflate performance. For urgent deployment, the map must carry uncertainty indicators and a manual verification step for bridges, where a single incorrect pixel group can affect an entire route.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 2,
+    "questions": [
+      {
+        "originalNumber": 1,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Flood-class recall is:",
+        "options": [
+          { "label": "A", "text": "0.88" },
+          { "label": "B", "text": "0.80" },
+          { "label": "C", "text": "0.72" },
+          { "label": "D", "text": "0.90" }
+        ],
+        "answers": ["B"],
+        "explanation": "720/(720+180)=.80.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 2,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Flood-class precision is approximately:",
+        "options": [
+          { "label": "A", "text": "0.878" },
+          { "label": "B", "text": "0.80" },
+          { "label": "C", "text": "0.90" },
+          { "label": "D", "text": "0.72" }
+        ],
+        "answers": ["A"],
+        "explanation": "720/(720+100)=.878.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 3,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Flood-class intersection-over-union is:",
+        "options": [
+          { "label": "A", "text": "0.80" },
+          { "label": "B", "text": "0.88" },
+          { "label": "C", "text": "0.72" },
+          { "label": "D", "text": "0.90" }
+        ],
+        "answers": ["C"],
+        "explanation": "720/(720+180+100)=.72.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 4,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Number of actual flood pixels in the held-out evaluation is:",
+        "options": [
+          { "label": "A", "text": "1000" },
+          { "label": "B", "text": "720" },
+          { "label": "C", "text": "820" },
+          { "label": "D", "text": "900" }
+        ],
+        "answers": ["D"],
+        "explanation": "TP+FN=900.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 5,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which output is best suited to flood-area localization?",
+        "options": [
+          { "label": "A", "text": "pixelwise segmentation mask" },
+          { "label": "B", "text": "scalar building count alone" },
+          { "label": "C", "text": "one global yes/no image label" },
+          { "label": "D", "text": "speech transcript" }
+        ],
+        "answers": ["A"],
+        "explanation": "Segmentation provides spatial flood mask.",
+        "sourcePage": 2
+      },
+      {
+        "originalNumber": 6,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which checks matter for route decisions?",
+        "options": [
+          { "label": "A", "text": "road connectivity after masking" },
+          { "label": "B", "text": "bridge-level inspection" },
+          { "label": "C", "text": "pixel score as sole safety guarantee" },
+          { "label": "D", "text": "manual review of uncertain tiles" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Routes depend on critical geometry.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 7,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which practices reduce geographic leakage?",
+        "options": [
+          { "label": "A", "text": "tune repeatedly on final test geography" },
+          { "label": "B", "text": "keep nearby duplicate tiles together" },
+          { "label": "C", "text": "avoid augmenting held-out tiles into training" },
+          { "label": "D", "text": "split by geographic region" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Region grouping avoids nearby-scene leakage.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 8,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which conditions may cause distribution shift?",
+        "options": [
+          { "label": "A", "text": "different terrain or season" },
+          { "label": "B", "text": "cloud cover" },
+          { "label": "C", "text": "identical repeated image pixels only" },
+          { "label": "D", "text": "new satellite" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Acquisition and geography vary.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 9,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which statements match the counts?",
+        "options": [
+          { "label": "A", "text": "TP=720" },
+          { "label": "B", "text": "actual positives=820" },
+          { "label": "C", "text": "FP=100" },
+          { "label": "D", "text": "FN=180" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Actual positives=900.",
+        "sourcePage": 3
+      },
+      {
+        "originalNumber": 10,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which reporting choices are responsible?",
+        "options": [
+          { "label": "A", "text": "state mapping uncertainty" },
+          { "label": "B", "text": "claim all roads safe from IoU alone" },
+          { "label": "C", "text": "report per-region performance" },
+          { "label": "D", "text": "state verification limits" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Map uncertainty matters for rescue routes.",
+        "sourcePage": 3
+      }
+    ]
+  },
+  {
+    "caseNumber": 14,
+    "subjectSlug": "deep-learning",
+    "difficulty": null,
+    "title": "Wind-turbine gearbox sound monitoring",
+    "description": "A renewable-energy operator records ten-second sound clips from turbine gearboxes. A model predicts whether a bearing needs inspection. In a field trial, 40 bearings truly need inspection; the system flags 32 of them and misses 8. It also flags 24 healthy gearboxes, forcing technicians to travel to remote sites. Each clip is sampled at 8 kHz, and wind speed changes the background sound. A deployment plan compares performance across wind conditions and turbine models, estimates inspection workload, and requires a human technician to confirm a repair. All recordings from a turbine are kept within one dataset partition so the model cannot learn the same machine's characteristic noise in both train and test.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 4,
+    "questions": [
+      {
+        "originalNumber": 11,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Recall for bearings needing inspection is:",
+        "options": [
+          { "label": "A", "text": "0.57" },
+          { "label": "B", "text": "0.75" },
+          { "label": "C", "text": "0.80" },
+          { "label": "D", "text": "0.60" }
+        ],
+        "answers": ["C"],
+        "explanation": "32/40=.8.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 12,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Precision of inspection flags is approximately:",
+        "options": [
+          { "label": "A", "text": "0.80" },
+          { "label": "B", "text": "0.429" },
+          { "label": "C", "text": "0.75" },
+          { "label": "D", "text": "0.571" }
+        ],
+        "answers": ["D"],
+        "explanation": "32/(32+24)=32/56=.571.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 13,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "A ten-second 8 kHz clip contains:",
+        "options": [
+          { "label": "A", "text": "800000 samples" },
+          { "label": "B", "text": "8000 samples" },
+          { "label": "C", "text": "80000 samples" },
+          { "label": "D", "text": "18000 samples" }
+        ],
+        "answers": ["C"],
+        "explanation": "8000 samples/s x10s.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 14,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Total flagged gearboxes in the trial are:",
+        "options": [
+          { "label": "A", "text": "32" },
+          { "label": "B", "text": "56" },
+          { "label": "C", "text": "64" },
+          { "label": "D", "text": "40" }
+        ],
+        "answers": ["B"],
+        "explanation": "TP+FP=32+24=56.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 15,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which split most directly prevents turbine-identity leakage?",
+        "options": [
+          { "label": "A", "text": "random split individual clips from same turbine" },
+          { "label": "B", "text": "train and test with identical clips" },
+          { "label": "C", "text": "split by file extension" },
+          { "label": "D", "text": "group all clips by turbine" }
+        ],
+        "answers": ["D"],
+        "explanation": "Group-level split isolates machines.",
+        "sourcePage": 4
+      },
+      {
+        "originalNumber": 16,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which operating conditions merit slice checks?",
+        "options": [
+          { "label": "A", "text": "high wind" },
+          { "label": "B", "text": "turbine model" },
+          { "label": "C", "text": "only training epoch number" },
+          { "label": "D", "text": "microphone placement" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Acoustics change across conditions.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 17,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which costs belong in the threshold decision?",
+        "options": [
+          { "label": "A", "text": "missed bearing damage" },
+          { "label": "B", "text": "only model file size" },
+          { "label": "C", "text": "inspection capacity" },
+          { "label": "D", "text": "unnecessary technician trips" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Both errors and workload matter.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 18,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which figures follow from the trial?",
+        "options": [
+          { "label": "A", "text": "24 false alarms" },
+          { "label": "B", "text": "56 inspection alerts" },
+          { "label": "C", "text": "8 missed faulty gearboxes" },
+          { "label": "D", "text": "zero false negatives" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "FN=8.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 19,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which practices support safe maintenance?",
+        "options": [
+          { "label": "A", "text": "automatically replace gearboxes without inspection" },
+          { "label": "B", "text": "monitor drift" },
+          { "label": "C", "text": "technician confirmation" },
+          { "label": "D", "text": "record model confidence" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Human inspection and monitoring are important.",
+        "sourcePage": 5
+      },
+      {
+        "originalNumber": 20,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which test-design choices reduce optimism?",
+        "options": [
+          { "label": "A", "text": "document labeling method" },
+          { "label": "B", "text": "hold out entire turbines" },
+          { "label": "C", "text": "include varied wind" },
+          { "label": "D", "text": "evaluate only on familiar turbines" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "External variation tests generalization.",
+        "sourcePage": 5
+      }
+    ]
+  },
+  {
+    "caseNumber": 15,
+    "subjectSlug": "deep-learning",
+    "difficulty": null,
+    "title": "Multilingual complaint routing for a telecom firm",
+    "description": "A telecom company receives support messages in Hindi, English and mixed-language text. A transformer predicts one of billing, connectivity, fraud or other, then routes the ticket to a specialist. In a pilot of 500 fraud complaints, 400 are routed correctly and 100 are missed; 50 nonfraud tickets are wrongly sent to fraud agents. A team monitors regional dialects, ticket length and new slang, and it sets an abstention rule for uncertain predictions. Personally identifying message content must be removed from analytics exports. Managers measure both model performance and the queue time created by sending false alerts to a scarce fraud team. The team wants per-language evaluation rather than a pooled score that hides failures for mixed-language customers.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 6,
+    "questions": [
+      {
+        "originalNumber": 21,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Fraud recall in the pilot is:",
+        "options": [
+          { "label": "A", "text": "0.89" },
+          { "label": "B", "text": "0.80" },
+          { "label": "C", "text": "0.90" },
+          { "label": "D", "text": "0.50" }
+        ],
+        "answers": ["B"],
+        "explanation": "400/500=.8.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 22,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Fraud precision among tickets sent to fraud agents is:",
+        "options": [
+          { "label": "A", "text": "0.889" },
+          { "label": "B", "text": "0.75" },
+          { "label": "C", "text": "0.50" },
+          { "label": "D", "text": "0.80" }
+        ],
+        "answers": ["A"],
+        "explanation": "400/(400+50)=.889.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 23,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Number of fraud-agent tickets due to these predictions is:",
+        "options": [
+          { "label": "A", "text": "550" },
+          { "label": "B", "text": "450" },
+          { "label": "C", "text": "400" },
+          { "label": "D", "text": "500" }
+        ],
+        "answers": ["B"],
+        "explanation": "400 correct routes+50 false routes.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 24,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which output is required for four ticket categories?",
+        "options": [
+          { "label": "A", "text": "multiclass routing prediction" },
+          { "label": "B", "text": "waveform decoder only" },
+          { "label": "C", "text": "binary image mask" },
+          { "label": "D", "text": "edge-detection filter" }
+        ],
+        "answers": ["A"],
+        "explanation": "Four categories form a multiclass task.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 25,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "An abstention rule chiefly routes uncertain cases to:",
+        "options": [
+          { "label": "A", "text": "automatic deletion" },
+          { "label": "B", "text": "manual or fallback review" },
+          { "label": "C", "text": "fraud without checking" },
+          { "label": "D", "text": "customer billing automatically" }
+        ],
+        "answers": ["B"],
+        "explanation": "Abstain reduces risky automatic assignments.",
+        "sourcePage": 6
+      },
+      {
+        "originalNumber": 26,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which slices should be measured?",
+        "options": [
+          { "label": "A", "text": "mixed-language" },
+          { "label": "B", "text": "only average across all languages" },
+          { "label": "C", "text": "English" },
+          { "label": "D", "text": "Hindi" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Language-specific errors can differ.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 27,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which risks arise from false fraud routing?",
+        "options": [
+          { "label": "A", "text": "customer friction" },
+          { "label": "B", "text": "agent workload" },
+          { "label": "C", "text": "guaranteed higher recall for all classes" },
+          { "label": "D", "text": "delayed genuine investigations" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Wrong routing consumes scarce capacity.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 28,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which privacy controls suit exported analytics?",
+        "options": [
+          { "label": "A", "text": "aggregate reporting where feasible" },
+          { "label": "B", "text": "publish full raw messages" },
+          { "label": "C", "text": "remove direct identifiers" },
+          { "label": "D", "text": "restrict access" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Ticket text can contain personal data.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 29,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which changes may produce drift?",
+        "options": [
+          { "label": "A", "text": "service-policy changes" },
+          { "label": "B", "text": "new slang" },
+          { "label": "C", "text": "the fixed label names alone" },
+          { "label": "D", "text": "regional dialect mix" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Language and service processes evolve.",
+        "sourcePage": 7
+      },
+      {
+        "originalNumber": 30,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which values follow from fraud counts?",
+        "options": [
+          { "label": "A", "text": "FN=100" },
+          { "label": "B", "text": "predicted fraud positives=500" },
+          { "label": "C", "text": "FP=50" },
+          { "label": "D", "text": "TP=400" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Predicted positives=450.",
+        "sourcePage": 7
+      }
+    ]
+  },
+  {
+    "caseNumber": 16,
+    "subjectSlug": "deep-learning",
+    "difficulty": null,
+    "title": "Warehouse robotics visual depth estimation",
+    "description": "A robotics integrator trains a depth-estimation network for autonomous pallet handling. The stereo cameras observe racks at multiple distances; one deployment warehouse adds reflective shrink-wrap and narrow aisles that were absent from training. At 15 frames per second, a frame arrives roughly every 66.7 ms. The current end-to-end pipeline takes 80 ms per frame on one processor, while an optimized version takes 50 ms. Operators care about near-range distance errors more than average error over distant empty aisles, because a close collision could stop production or injure a worker. The team compares model output with calibrated physical measurements, measures worst-case latency, and provides an emergency-stop path independent of the learned prediction.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 8,
+    "questions": [
+      {
+        "originalNumber": 31,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which pipeline can keep up with 15 fps under serial steady processing?",
+        "options": [
+          { "label": "A", "text": "neither" },
+          { "label": "B", "text": "80 ms" },
+          { "label": "C", "text": "both" },
+          { "label": "D", "text": "50 ms" }
+        ],
+        "answers": ["D"],
+        "explanation": "Frame period about66.7 ms; 50 fits.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 32,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "An 80 ms/frame serial pipeline can process at most:",
+        "options": [
+          { "label": "A", "text": "12.5 fps" },
+          { "label": "B", "text": "15 fps" },
+          { "label": "C", "text": "20 fps" },
+          { "label": "D", "text": "80 fps" }
+        ],
+        "answers": ["A"],
+        "explanation": "1000/80=12.5.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 33,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "A 50 ms/frame serial pipeline can process at most:",
+        "options": [
+          { "label": "A", "text": "10 fps" },
+          { "label": "B", "text": "50 fps" },
+          { "label": "C", "text": "15 fps" },
+          { "label": "D", "text": "20 fps" }
+        ],
+        "answers": ["D"],
+        "explanation": "1000/50=20.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 34,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which environment change is explicit distribution shift?",
+        "options": [
+          { "label": "A", "text": "model's filename" },
+          { "label": "B", "text": "reflective wrap in new warehouse" },
+          { "label": "C", "text": "same calibrated rack photograph" },
+          { "label": "D", "text": "unchanged training warehouse" }
+        ],
+        "answers": ["B"],
+        "explanation": "Reflective wrap was absent in training.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 35,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which safety mechanism should be independent of the depth network?",
+        "options": [
+          { "label": "A", "text": "marketing dashboard" },
+          { "label": "B", "text": "image crop only" },
+          { "label": "C", "text": "training optimizer" },
+          { "label": "D", "text": "emergency stop" }
+        ],
+        "answers": ["D"],
+        "explanation": "Independent stop provides fallback.",
+        "sourcePage": 8
+      },
+      {
+        "originalNumber": 36,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which tests directly address worker safety?",
+        "options": [
+          { "label": "A", "text": "near-range depth error" },
+          { "label": "B", "text": "reflective-wrap cases" },
+          { "label": "C", "text": "only mean error on empty distant aisles" },
+          { "label": "D", "text": "worst-case latency" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Critical obstacles need targeted tests.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 37,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which end-to-end stages can affect latency?",
+        "options": [
+          { "label": "A", "text": "camera capture" },
+          { "label": "B", "text": "inference and actuation" },
+          { "label": "C", "text": "only offline model training" },
+          { "label": "D", "text": "preprocessing" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Physical response includes pipeline stages.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 38,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which checks improve depth reliability?",
+        "options": [
+          { "label": "A", "text": "assume training accuracy transfers perfectly" },
+          { "label": "B", "text": "compare with calibrated distances" },
+          { "label": "C", "text": "monitor camera calibration" },
+          { "label": "D", "text": "test narrow aisles" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Field validation matters.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 39,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which statements follow from timing data?",
+        "options": [
+          { "label": "A", "text": "80 ms is faster than 50 ms" },
+          { "label": "B", "text": "arrival interval about66.7 ms" },
+          { "label": "C", "text": "50 ms can keep pace" },
+          { "label": "D", "text": "80 ms causes sustained backlog serially" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "80 exceeds interval; 50 below.",
+        "sourcePage": 9
+      },
+      {
+        "originalNumber": 40,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which controls reduce operational risk?",
+        "options": [
+          { "label": "A", "text": "human oversight during pilot" },
+          { "label": "B", "text": "speed reduction near obstacles" },
+          { "label": "C", "text": "emergency stop" },
+          { "label": "D", "text": "remove collision sensors to simplify design" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Fallback and cautious rollout matter.",
+        "sourcePage": 9
+      }
+    ]
+  },
+  {
+    "caseNumber": 17,
+    "subjectSlug": "deep-learning",
+    "difficulty": null,
+    "title": "Federated keyboard model and privacy accounting",
+    "description": "A mobile-keyboard vendor trains a next-word model using federated updates from user devices. A central server collects model updates rather than raw typed messages, but analysts recognize that updates can still leak information and that privacy is not automatic. One design clips each client update and adds calibrated noise before aggregation; the team evaluates predictive accuracy separately for less-common languages. Devices differ in available memory and battery, so training is scheduled under user-friendly conditions and a rollback option exists if latency rises after a model update. In an internal test, 800 devices are selected, 600 finish the round, and the aggregate is formed from those completed updates. The privacy lead asks the team to document the threat model, consent and retention policy before claiming a privacy benefit.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 10,
+    "questions": [
+      {
+        "originalNumber": 41,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Round completion fraction is:",
+        "options": [
+          { "label": "A", "text": "0.80" },
+          { "label": "B", "text": "0.75" },
+          { "label": "C", "text": "0.60" },
+          { "label": "D", "text": "0.25" }
+        ],
+        "answers": ["B"],
+        "explanation": "600/800=.75.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 42,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Selected devices not finishing the round number:",
+        "options": [
+          { "label": "A", "text": "800" },
+          { "label": "B", "text": "200" },
+          { "label": "C", "text": "400" },
+          { "label": "D", "text": "600" }
+        ],
+        "answers": ["B"],
+        "explanation": "800-600=200.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 43,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Which information reaches the server under the stated design?",
+        "options": [
+          { "label": "A", "text": "model updates" },
+          { "label": "B", "text": "no information at all" },
+          { "label": "C", "text": "only screen brightness" },
+          { "label": "D", "text": "all raw typed messages by default" }
+        ],
+        "answers": ["A"],
+        "explanation": "Server receives client updates.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 44,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Which statement about federated training is accurate?",
+        "options": [
+          { "label": "A", "text": "updates guarantee perfect secrecy" },
+          { "label": "B", "text": "clipping removes every risk" },
+          { "label": "C", "text": "consent is irrelevant" },
+          { "label": "D", "text": "updates may still leak information" }
+        ],
+        "answers": ["D"],
+        "explanation": "Gradient/update leakage is possible.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 45,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Which technique bounds individual update magnitude before noise?",
+        "options": [
+          { "label": "A", "text": "clipping" },
+          { "label": "B", "text": "batch renaming" },
+          { "label": "C", "text": "longer passwords" },
+          { "label": "D", "text": "JPEG compression only" }
+        ],
+        "answers": ["A"],
+        "explanation": "Clipping limits contribution norm.",
+        "sourcePage": 10
+      },
+      {
+        "originalNumber": 46,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which checks support responsible privacy claims?",
+        "options": [
+          { "label": "A", "text": "consent" },
+          { "label": "B", "text": "assume federated means anonymous" },
+          { "label": "C", "text": "retention policy" },
+          { "label": "D", "text": "threat model" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Privacy requires explicit safeguards.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 47,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which metrics belong to deployment review?",
+        "options": [
+          { "label": "A", "text": "only total parameter count" },
+          { "label": "B", "text": "device battery impact" },
+          { "label": "C", "text": "latency after update" },
+          { "label": "D", "text": "less-common-language accuracy" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Quality and device experience matter.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 48,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which statements follow from device counts?",
+        "options": [
+          { "label": "A", "text": "100% completion" },
+          { "label": "B", "text": "600 updates complete" },
+          { "label": "C", "text": "200 devices drop out" },
+          { "label": "D", "text": "75% completion" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "600/800=.75.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 49,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which mechanisms appear in the stated privacy approach?",
+        "options": [
+          { "label": "A", "text": "calibrated noise" },
+          { "label": "B", "text": "aggregation" },
+          { "label": "C", "text": "raw-message upload for every device" },
+          { "label": "D", "text": "per-client clipping" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "These are the specified controls.",
+        "sourcePage": 11
+      },
+      {
+        "originalNumber": 50,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which rollout practices are appropriate?",
+        "options": [
+          { "label": "A", "text": "pilot on diverse devices" },
+          { "label": "B", "text": "force training during low battery always" },
+          { "label": "C", "text": "rollback path" },
+          { "label": "D", "text": "monitor language slices" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Careful rollout protects users.",
+        "sourcePage": 11
+      }
+    ]
+  },
+  {
+    "caseNumber": 18,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": null,
+    "title": "Smart-meter telemetry protocol validator",
+    "description": "A utility company streams telemetry records using a fixed header ST, followed by four hexadecimal characters and a terminal semicolon. Devices with weak processors validate the complete record locally before forwarding it. Examples include ST0A2F; as valid and ST0A2G; as invalid, because G is not hexadecimal. The validator is a deterministic finite automaton with a rejecting sink for illegal input; an upstream service separately checks whether the meter ID is registered and whether the measurement is plausible. Engineers test truncated records, extra trailing symbols and lowercase input, which the specification does not currently allow. During a firmware update, the team must prove that a record that reaches an accepting state too early does not cause extra bytes to be ignored.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 12,
+    "questions": [
+      {
+        "originalNumber": 51,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which record is syntactically valid?",
+        "options": [
+          { "label": "A", "text": "ST0A2G;" },
+          { "label": "B", "text": "ST0A2F;;" },
+          { "label": "C", "text": "ST0A2F" },
+          { "label": "D", "text": "ST0A2F;" }
+        ],
+        "answers": ["D"],
+        "explanation": "Exact header, four hex chars, semicolon.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 52,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "ST0A2G; fails because:",
+        "options": [
+          { "label": "A", "text": "meter is unregistered" },
+          { "label": "B", "text": "header is too long" },
+          { "label": "C", "text": "G is not hexadecimal" },
+          { "label": "D", "text": "semicolon is misplaced only" }
+        ],
+        "answers": ["C"],
+        "explanation": "Hex alphabet excludes G.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 53,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Membership testing of an n-character record by DFA takes:",
+        "options": [
+          { "label": "A", "text": "O(1) regardless of n" },
+          { "label": "B", "text": "O(n squared) necessarily" },
+          { "label": "C", "text": "O(2^n)" },
+          { "label": "D", "text": "O(n)" }
+        ],
+        "answers": ["D"],
+        "explanation": "One transition per input character.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 54,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "Checking registered meter ID is:",
+        "options": [
+          { "label": "A", "text": "a delimiter count" },
+          { "label": "B", "text": "a regex uppercase check" },
+          { "label": "C", "text": "separate semantic/business check" },
+          { "label": "D", "text": "automatically proved by syntax" }
+        ],
+        "answers": ["C"],
+        "explanation": "Format cannot prove database membership.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 55,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "The rejecting sink should:",
+        "options": [
+          { "label": "A", "text": "erase all earlier bytes" },
+          { "label": "B", "text": "accept any final symbol" },
+          { "label": "C", "text": "ignore the record silently as valid" },
+          { "label": "D", "text": "remain rejecting for additional input" }
+        ],
+        "answers": ["D"],
+        "explanation": "Invalid prefix cannot become valid in strict format.",
+        "sourcePage": 12
+      },
+      {
+        "originalNumber": 56,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which records violate the specification?",
+        "options": [
+          { "label": "A", "text": "ST0A2F;;" },
+          { "label": "B", "text": "ST0A2F;" },
+          { "label": "C", "text": "ST0A2F" },
+          { "label": "D", "text": "ST0A2G;" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "G, missing semicolon and extra semicolon invalidate.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 57,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which tests find acceptance-boundary errors?",
+        "options": [
+          { "label": "A", "text": "truncated record" },
+          { "label": "B", "text": "lowercase letter in hex region" },
+          { "label": "C", "text": "valid record plus suffix" },
+          { "label": "D", "text": "only one valid record" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Boundary tests reveal premature acceptance.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 58,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which facts about DFA validation hold?",
+        "options": [
+          { "label": "A", "text": "bounded number of states" },
+          { "label": "B", "text": "linear processing time" },
+          { "label": "C", "text": "whole input consumed" },
+          { "label": "D", "text": "proves a reading is physically plausible" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Physical plausibility is separate.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 59,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which protocol features are explicit?",
+        "options": [
+          { "label": "A", "text": "four hex characters" },
+          { "label": "B", "text": "two-letter ST header" },
+          { "label": "C", "text": "one terminal semicolon" },
+          { "label": "D", "text": "arbitrary extra bytes allowed" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Exact format disallows extra bytes.",
+        "sourcePage": 13
+      },
+      {
+        "originalNumber": 60,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which additional checks are outside the finite format checker?",
+        "options": [
+          { "label": "A", "text": "meter registration" },
+          { "label": "B", "text": "number of header letters" },
+          { "label": "C", "text": "account permissions" },
+          { "label": "D", "text": "measurement range" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Business state needs external information.",
+        "sourcePage": 13
+      }
+    ]
+  },
+  {
+    "caseNumber": 19,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": null,
+    "title": "Payment gateway event stream and finite states",
+    "description": "A payment gateway emits status tokens NEW, AUTH, CAPTURE or FAIL. A transaction's simplified permitted path is NEW then AUTH then CAPTURE, or NEW then FAIL; after CAPTURE or FAIL no more token is accepted for that transaction. An event-stream checker consumes one complete token at a time and records its current state. Two duplicate CAPTURE messages must not be interpreted as a valid extra transition; a separate handler may treat them idempotently after verifying the event identifier. The gateway also stores a transaction ID to associate events with a real payment, so syntax alone does not establish that the merchant owns it. Engineers generate test streams that stop early, reverse AUTH and NEW, or send CAPTURE before AUTH.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 14,
+    "questions": [
+      {
+        "originalNumber": 61,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Which sequence is accepted as completed success?",
+        "options": [
+          { "label": "A", "text": "NEW AUTH CAPTURE" },
+          { "label": "B", "text": "AUTH NEW CAPTURE" },
+          { "label": "C", "text": "NEW CAPTURE" },
+          { "label": "D", "text": "NEW AUTH CAPTURE CAPTURE" }
+        ],
+        "answers": ["A"],
+        "explanation": "Success path follows NEW, AUTH, CAPTURE exactly.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 62,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "Which sequence is accepted as completed failure?",
+        "options": [
+          { "label": "A", "text": "NEW FAIL" },
+          { "label": "B", "text": "AUTH FAIL" },
+          { "label": "C", "text": "FAIL NEW" },
+          { "label": "D", "text": "NEW CAPTURE FAIL" }
+        ],
+        "answers": ["A"],
+        "explanation": "Specified failure path is NEW, FAIL.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 63,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Immediately after NEW on successful path, expected token is:",
+        "options": [
+          { "label": "A", "text": "FAIL only" },
+          { "label": "B", "text": "NEW" },
+          { "label": "C", "text": "CAPTURE" },
+          { "label": "D", "text": "AUTH" }
+        ],
+        "answers": ["D"],
+        "explanation": "Successful transition from NEW to AUTH.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 64,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "CAPTURE immediately after NEW is:",
+        "options": [
+          { "label": "A", "text": "invalid under given automaton" },
+          { "label": "B", "text": "valid success" },
+          { "label": "C", "text": "valid failure" },
+          { "label": "D", "text": "an empty stream" }
+        ],
+        "answers": ["A"],
+        "explanation": "AUTH must precede CAPTURE.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 65,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "Checking merchant ownership of transaction ID requires:",
+        "options": [
+          { "label": "A", "text": "only capitalization" },
+          { "label": "B", "text": "only DFA accepting state" },
+          { "label": "C", "text": "external authorization lookup" },
+          { "label": "D", "text": "only token grammar" }
+        ],
+        "answers": ["C"],
+        "explanation": "Token sequence does not prove ownership.",
+        "sourcePage": 14
+      },
+      {
+        "originalNumber": 66,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which streams must be rejected?",
+        "options": [
+          { "label": "A", "text": "NEW FAIL" },
+          { "label": "B", "text": "NEW CAPTURE" },
+          { "label": "C", "text": "NEW AUTH CAPTURE CAPTURE" },
+          { "label": "D", "text": "AUTH NEW CAPTURE" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "They violate required ordering or terminal state.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 67,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which states are useful for an event checker?",
+        "options": [
+          { "label": "A", "text": "start" },
+          { "label": "B", "text": "after AUTH" },
+          { "label": "C", "text": "after NEW" },
+          { "label": "D", "text": "after any word always accept" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "States track progression.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 68,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which facts distinguish validator and handler?",
+        "options": [
+          { "label": "A", "text": "validator guarantees the payment settled in the bank" },
+          { "label": "B", "text": "authorization checks transaction ownership" },
+          { "label": "C", "text": "handler may deduplicate repeated event ID" },
+          { "label": "D", "text": "validator checks allowed order" }
+        ],
+        "answers": ["B", "C", "D"],
+        "explanation": "Grammar does not prove settlement.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 69,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which test cases exercise terminal behavior?",
+        "options": [
+          { "label": "A", "text": "extra AUTH after failure" },
+          { "label": "B", "text": "extra CAPTURE after success" },
+          { "label": "C", "text": "only canonical success" },
+          { "label": "D", "text": "end immediately after AUTH" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Terminal and partial streams matter.",
+        "sourcePage": 15
+      },
+      {
+        "originalNumber": 70,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which properties make this simplified language regular?",
+        "options": [
+          { "label": "A", "text": "bounded token alternatives" },
+          { "label": "B", "text": "finite number of states" },
+          { "label": "C", "text": "no arbitrary nested delimiters" },
+          { "label": "D", "text": "need unbounded stack for this exact path" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Finite workflow path is DFA-recognizable.",
+        "sourcePage": 15
+      }
+    ]
+  },
+  {
+    "caseNumber": 20,
+    "subjectSlug": "formal-languages-automata",
+    "difficulty": null,
+    "title": "Compiler DSL for robotic pick instructions",
+    "description": "A warehouse-robot vendor designs a small instruction language. A command is PICK(item) or MOVE(zone); blocks may nest as REPEAT(n){ commands }, where commands can contain further REPEAT blocks. A parser checks balanced braces and parentheses and constructs an abstract syntax tree; a semantic pass confirms that item and zone names exist and that n is within a safe bound. The engineering manager proposes a simple regex for all nested blocks because the first prototype handles depth two. A reviewer explains that a hard depth cap changes the operational language, while arbitrary-depth balancing in general needs stack-like memory. Malformed instructions must fail before any robot actuates, and fuzz testing exercises oversized strings and mismatched delimiters.",
+    "sourcePdf": "ERCT_Year3_25_Fresh_Industry_Challenges.pdf",
+    "sourcePage": 16,
+    "questions": [
+      {
+        "originalNumber": 71,
+        "caseOrder": 1,
+        "questionType": "MCSA",
+        "statement": "Arbitrary nesting of REPEAT blocks generally requires:",
+        "options": [
+          { "label": "A", "text": "a binary image mask" },
+          { "label": "B", "text": "stack-like memory" },
+          { "label": "C", "text": "a checksum" },
+          { "label": "D", "text": "only a fixed DFA" }
+        ],
+        "answers": ["B"],
+        "explanation": "Unbounded balanced nesting is not regular.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 72,
+        "caseOrder": 2,
+        "questionType": "MCSA",
+        "statement": "An abstract syntax tree primarily captures:",
+        "options": [
+          { "label": "A", "text": "hierarchical instruction structure" },
+          { "label": "B", "text": "user font preference" },
+          { "label": "C", "text": "network MAC" },
+          { "label": "D", "text": "robot battery voltage" }
+        ],
+        "answers": ["A"],
+        "explanation": "AST represents parse structure.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 73,
+        "caseOrder": 3,
+        "questionType": "MCSA",
+        "statement": "Verifying zone name exists is:",
+        "options": [
+          { "label": "A", "text": "always a lexical error" },
+          { "label": "B", "text": "a letter-count check" },
+          { "label": "C", "text": "semantic check" },
+          { "label": "D", "text": "only delimiter matching" }
+        ],
+        "answers": ["C"],
+        "explanation": "Identifiers may be syntactically valid but unknown.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 74,
+        "caseOrder": 4,
+        "questionType": "MCSA",
+        "statement": "What should happen before any robot actuates?",
+        "options": [
+          { "label": "A", "text": "assume all inputs safe" },
+          { "label": "B", "text": "execute partial prefix" },
+          { "label": "C", "text": "parse and validate full instruction" },
+          { "label": "D", "text": "ignore bad suffix" }
+        ],
+        "answers": ["C"],
+        "explanation": "Fail closed before physical action.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 75,
+        "caseOrder": 5,
+        "questionType": "MCSA",
+        "statement": "A depth cap primarily helps:",
+        "options": [
+          { "label": "A", "text": "replace authorization" },
+          { "label": "B", "text": "guarantee zero software bugs" },
+          { "label": "C", "text": "prove arbitrary nesting regular" },
+          { "label": "D", "text": "bound resource use" }
+        ],
+        "answers": ["D"],
+        "explanation": "Limits mitigate resource exhaustion.",
+        "sourcePage": 16
+      },
+      {
+        "originalNumber": 76,
+        "caseOrder": 6,
+        "questionType": "MCMA",
+        "statement": "Which tasks belong to syntax analysis?",
+        "options": [
+          { "label": "A", "text": "complete input consumption" },
+          { "label": "B", "text": "checking whether real zone exists" },
+          { "label": "C", "text": "balanced braces" },
+          { "label": "D", "text": "valid command-token order" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Zone existence is semantic.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 77,
+        "caseOrder": 7,
+        "questionType": "MCMA",
+        "statement": "Which tests are valuable?",
+        "options": [
+          { "label": "A", "text": "nested valid block" },
+          { "label": "B", "text": "oversized input" },
+          { "label": "C", "text": "mismatched braces" },
+          { "label": "D", "text": "only one flat PICK command" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Positive, negative and resource tests needed.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 78,
+        "caseOrder": 8,
+        "questionType": "MCMA",
+        "statement": "Which semantic checks belong after parsing?",
+        "options": [
+          { "label": "A", "text": "safe repetition limit" },
+          { "label": "B", "text": "known zone identifier" },
+          { "label": "C", "text": "matched parentheses alone" },
+          { "label": "D", "text": "known item identifier" }
+        ],
+        "answers": ["A", "B", "D"],
+        "explanation": "Semantic validity checks names and range.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 79,
+        "caseOrder": 9,
+        "questionType": "MCMA",
+        "statement": "Which claims are justified?",
+        "options": [
+          { "label": "A", "text": "arbitrary nesting generally needs stack" },
+          { "label": "B", "text": "fixed bounded nesting can be recognized by finite states" },
+          { "label": "C", "text": "operational cap can be intentional" },
+          { "label": "D", "text": "regex prototype at depth two proves all depths" }
+        ],
+        "answers": ["A", "B", "C"],
+        "explanation": "Depth-two success does not prove general parser.",
+        "sourcePage": 17
+      },
+      {
+        "originalNumber": 80,
+        "caseOrder": 10,
+        "questionType": "MCMA",
+        "statement": "Which safety controls fit the robot?",
+        "options": [
+          { "label": "A", "text": "log validation errors" },
+          { "label": "B", "text": "run invalid commands to see what happens in production" },
+          { "label": "C", "text": "limit repetition count" },
+          { "label": "D", "text": "reject malformed program before actuation" }
+        ],
+        "answers": ["A", "C", "D"],
+        "explanation": "Validation before execution limits hazards.",
+        "sourcePage": 17
+      }
+    ]
+  }
+]
