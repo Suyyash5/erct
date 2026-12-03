@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "erct",
   "main": ".open-next/worker.js",
+  "build": {
+    "command": "npx opennextjs-cloudflare build --openNextConfigPath ./open-next.cloudflare.ts"
+  },
   "compatibility_date": "2026-11-29",
   "compatibility_flags": [
     "nodejs_compat",
