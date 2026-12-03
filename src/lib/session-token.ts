@@ -1,24 +1,12 @@
 import crypto from "crypto";
+import {
+  COOKIE_NAME,
+  SESSION_TTL_SECONDS,
+  getAuthSecret,
+  type SessionTokenPayload,
+} from "./session-token-edge";
 
-export const COOKIE_NAME = "erct_session";
-export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
-
-export interface SessionTokenPayload {
-  userId: string;
-  role: string;
-  exp: number;
-}
-
-function getSecret(): string {
-  const cfContext = (
-    globalThis as unknown as Record<symbol, { env?: { AUTH_SECRET?: string } } | undefined>
-  )[Symbol.for("__cloudflare-context__")];
-  return (
-    cfContext?.env?.AUTH_SECRET ||
-    process.env.AUTH_SECRET ||
-    "erct-portal-dev-secret-change-in-production-2026"
-  );
-}
+export { COOKIE_NAME, SESSION_TTL_SECONDS, type SessionTokenPayload };
 
 export function signSessionToken(payload: Omit<SessionTokenPayload, "exp">): string {
   const fullPayload: SessionTokenPayload = {
@@ -26,7 +14,7 @@ export function signSessionToken(payload: Omit<SessionTokenPayload, "exp">): str
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
   };
   const encoded = Buffer.from(JSON.stringify(fullPayload), "utf8").toString("base64url");
-  const sig = crypto.createHmac("sha256", getSecret()).update(encoded).digest("base64url");
+  const sig = crypto.createHmac("sha256", getAuthSecret()).update(encoded).digest("base64url");
   return `${encoded}.${sig}`;
 }
 
@@ -34,7 +22,7 @@ export function verifySessionToken(token: string): SessionTokenPayload | null {
   try {
     const [encoded, sig] = token.split(".");
     if (!encoded || !sig) return null;
-    const expected = crypto.createHmac("sha256", getSecret()).update(encoded).digest("base64url");
+    const expected = crypto.createHmac("sha256", getAuthSecret()).update(encoded).digest("base64url");
     if (sig.length !== expected.length) return null;
     if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
     const parsed = JSON.parse(

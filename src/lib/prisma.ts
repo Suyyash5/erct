@@ -17,11 +17,14 @@ function isWorkerdRuntime(): boolean {
   );
 }
 
-function getWorkerContext(): { ctx?: object; env?: { DB?: D1Database } } | null {
+function getWorkerContext(): {
+  ctx?: object;
+  env?: { DB?: D1Database; erct_db?: D1Database };
+} | null {
   try {
     return getCloudflareContext({ async: false }) as unknown as {
       ctx?: object;
-      env?: { DB?: D1Database };
+      env?: { DB?: D1Database; erct_db?: D1Database };
     };
   } catch {
     return null;
@@ -30,7 +33,7 @@ function getWorkerContext(): { ctx?: object; env?: { DB?: D1Database } } | null 
 
 export function getPrismaClient(): PrismaClient {
   const cfCtx = getWorkerContext();
-  const d1 = cfCtx?.env?.DB;
+  const d1 = cfCtx?.env?.DB ?? cfCtx?.env?.erct_db;
 
   if (cfCtx && d1) {
     // Reuse within the same Worker request context, never across requests.
@@ -48,7 +51,7 @@ export function getPrismaClient(): PrismaClient {
 
   if (isWorkerdRuntime()) {
     throw new Error(
-      "Cloudflare D1 binding 'DB' is missing. Create a D1 database and add it to d1_databases (binding: 'DB') in wrangler.jsonc."
+      "Cloudflare D1 binding ('DB' or 'erct_db') is missing. Create a D1 database and add it to d1_databases in wrangler.jsonc."
     );
   }
 

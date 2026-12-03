@@ -1,23 +1,31 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "erct",
-  "main": ".open-next/worker.js",
-  "compatibility_date": "2026-11-29",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public"
-  ],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "erct"
-    }
-  ],
-  "images": {
-    "binding": "IMAGES"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "erct",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-29",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "erct"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"d1_databases": [
+		{
+			"binding": "erct_db",
+			"database_name": "erct-db",
+			"database_id": "787a4123-6f94-4f4e-b3cd-b433dec69c17",
+			"remote": true
+		}
+	]
 }
