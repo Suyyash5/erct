@@ -10,7 +10,14 @@ export interface SessionTokenPayload {
 }
 
 function getSecret(): string {
-  return process.env.AUTH_SECRET || "erct-portal-dev-secret-change-in-production-2026";
+  const cfContext = (
+    globalThis as unknown as Record<symbol, { env?: { AUTH_SECRET?: string } } | undefined>
+  )[Symbol.for("__cloudflare-context__")];
+  return (
+    cfContext?.env?.AUTH_SECRET ||
+    process.env.AUTH_SECRET ||
+    "erct-portal-dev-secret-change-in-production-2026"
+  );
 }
 
 export function signSessionToken(payload: Omit<SessionTokenPayload, "exp">): string {

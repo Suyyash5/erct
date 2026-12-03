@@ -1,14 +1,14 @@
 import crypto from "crypto";
-import fs from "fs/promises";
-import os from "os";
-import path from "path";
-import { execFile } from "child_process";
-import { promisify } from "util";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 
-const execFileAsync = promisify(execFile);
+function isWorkerdRuntime(): boolean {
+  return (
+    typeof (globalThis as { WebSocketPair?: unknown }).WebSocketPair !== "undefined" ||
+    (typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers")
+  );
+}
 
 export async function GET() {
   try {
@@ -31,8 +31,30 @@ export async function GET() {
 
 export async function POST(req: Request) {
   let tempPath: string | null = null;
+  let unlinkFile: ((p: string) => Promise<void>) | null = null;
   try {
     const admin = await requireAdmin();
+
+    if (isWorkerdRuntime()) {
+      return NextResponse.json(
+        {
+          error:
+            "PDF CLI extraction via Python is unavailable in the Cloudflare Workers runtime. Import PDFs locally and sync to D1.",
+        },
+        { status: 501 }
+      );
+    }
+
+    const [fs, os, path, { execFile }, { promisify }] = await Promise.all([
+      import("fs/promises"),
+      import("os"),
+      import("path"),
+      import("child_process"),
+      import("util"),
+    ]);
+    unlinkFile = fs.unlink;
+    const execFileAsync = promisify(execFile);
+
     const formData = await req.formData();
     const file = formData.get("file");
     const mode = String(formData.get("mode") || "commit"); // "preview" | "commit"
@@ -210,8 +232,8 @@ export async function POST(req: Request) {
     console.error("PDF import error:", err);
     return NextResponse.json({ error: "Failed to process PDF file." }, { status: 500 });
   } finally {
-    if (tempPath) {
-      await fs.unlink(tempPath).catch(() => {});
+    if (tempPath && unlinkFile) {
+      await unlinkFile(tempPath).catch(() => {});
     }
   }
 }
