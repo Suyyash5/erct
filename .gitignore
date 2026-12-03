@@ -44,3 +44,7 @@ next-env.d.ts
 # sqlite runtime database
 prisma/*.db
 prisma/*.db-*
+
+# cloudflare / opennext
+/.open-next/
+.dev.vars
